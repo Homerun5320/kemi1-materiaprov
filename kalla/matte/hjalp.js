@@ -259,28 +259,51 @@ function helpAsk(raw) {
   $('help-clear-row').hidden = false;
   $('help-live').textContent = hPlain(a.h).slice(0, 300);
 }
-function helpOpen(qid) {
+// På dator (bred skärm) blir hjälpen en panel till höger så att uppgiften och facit syns bredvid.
+// På mobil är den en ruta över sidan.
+function helpWide() { return !!(window.matchMedia && window.matchMedia('(min-width: 1100px)').matches); }
+function helpOpen(qid, ask) {
   var q = qid ? qById(qid) : null;
   if (!q && run && !$('screen-quiz').hidden) q = run.items[run.i].q;
   if (q !== helpQ) { $('help-log').innerHTML = ''; $('help-clear-row').hidden = true; }
   helpSetCtx(q);
-  var d = $('help-dlg');
-  document.documentElement.classList.add('help-open');
-  if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute('open', '');
+  var d = $('help-dlg'), root = document.documentElement;
+  if (!d.open) {
+    if (helpWide()) {
+      d.classList.add('side'); root.classList.add('help-side');
+      if (d.show) d.show(); else d.setAttribute('open', '');
+    } else {
+      d.classList.remove('side'); root.classList.add('help-open');
+      if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+    }
+  }
+  if (ask) helpAsk(ask);
   var touch = window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
-  if (!touch) $('help-q').focus();
+  if (!touch && !ask) $('help-q').focus({preventScroll: true});
 }
 function helpClose() {
   var d = $('help-dlg');
   if (d.close && d.open) d.close(); else d.removeAttribute('open');
-  document.documentElement.classList.remove('help-open');
+  document.documentElement.classList.remove('help-open', 'help-side');
+  d.classList.remove('side');
+}
+// när panelen är öppen följer den med till nästa uppgift
+function helpSync() {
+  var d = $('help-dlg');
+  if (!d || !d.open || !d.classList.contains('side') || !run || $('screen-quiz').hidden) return;
+  var q = run.items[run.i].q;
+  if (q !== helpQ) { $('help-log').innerHTML = ''; $('help-clear-row').hidden = true; helpSetCtx(q); }
+  else helpChips();
 }
 document.addEventListener('click', function (e) {
   var b = e.target.closest ? e.target.closest('[data-help-open]') : null;
-  if (b) helpOpen(b.getAttribute('data-qid'));
+  if (b) helpOpen(b.getAttribute('data-qid'), b.getAttribute('data-ask'));
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && $('help-dlg').open && $('help-dlg').classList.contains('side')) helpClose();
 });
 $('help-close').addEventListener('click', helpClose);
-$('help-dlg').addEventListener('close', function () { document.documentElement.classList.remove('help-open'); });
+$('help-dlg').addEventListener('close', function () { document.documentElement.classList.remove('help-open', 'help-side'); this.classList.remove('side'); });
 $('help-dlg').addEventListener('click', function (e) { if (e.target === this) helpClose(); });
 $('help-form').addEventListener('submit', function (e) {
   e.preventDefault();

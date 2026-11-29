@@ -57,7 +57,7 @@ async function overflow(page, what) {
       ok(await page.locator('#q-facit .ans').count() === 1, 'svarsrad ' + q.id);
     } else { await page.fill('#ans-text', 'mitt svar'); await page.click('#btn-reveal'); }
     ok(await page.locator('#q-facit ol.steps li').count() === q.n, 'steg i facit ' + q.id);
-    ok(await page.locator('#q-facit [data-help-open][data-qid="' + q.id + '"]').count() === 1, 'AI-knapp ' + q.id);
+    ok(await page.locator('#q-facit .askrow [data-help-open][data-qid="' + q.id + '"]').count() === 1, 'AI-knapp ' + q.id);
     ok(await page.locator('#q-hint').isHidden(), 'ledtråden göms när facit visas ' + q.id);
     await overflow(page, 'facit ' + q.id);
     await page.click('#btn-next');
@@ -92,7 +92,7 @@ async function overflow(page, what) {
   const qa = await cur(page);
   if (qa.ty === 'num') await page.fill('#ans-num', '1'); else await page.fill('#ans-text', 'x');
   await page.click('#btn-reveal');
-  await page.click('#q-facit [data-help-open]');
+  await page.click('#q-facit .askrow [data-help-open]');
   ok(await page.locator('#help-dlg[open]').count() === 1, 'hjälpen öppnas');
   ok(await page.locator('#help-ctx').isVisible(), 'uppgiften visas i hjälpen');
   await page.click('#help-chips .chip >> nth=0');

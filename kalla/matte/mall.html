@@ -506,6 +506,21 @@ ol.steps li::marker{font-weight:700;color:var(--muted)}
 .help-ctx b{display:block;margin-bottom:.15rem;font-size:.82rem;color:var(--muted);font-weight:600}
 .help-a ol.steps{margin-bottom:.5rem}
 .help-a .calcres{font-size:1.1rem}
+
+/* ---------- frågeknapp vid varje steg ---------- */
+ol.steps li .st{margin-right:.15rem}
+.stepask{display:inline-flex;align-items:center;justify-content:center;width:1.55rem;height:1.55rem;margin-left:.1rem;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--accent);font-size:.85rem;font-weight:700;line-height:1;vertical-align:.1em;cursor:pointer}
+@media (hover:hover){.stepask:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}}
+@media (pointer:coarse){.stepask{width:2rem;height:2rem}}
+@media print{.stepask{display:none}}
+
+/* ---------- dator: hjälpen som panel till höger, sidan flyttas åt vänster ---------- */
+@media (min-width:1100px){
+  dialog.help.side{position:fixed;inset:0 0 0 auto;z-index:40;width:27rem;height:100vh;height:100dvh;max-height:none;margin:0;border-width:0 0 0 1px;border-radius:0;box-shadow:-6px 0 24px rgba(0,0,0,.1)}
+  html.help-side body{padding-right:27rem}
+  html.help-side .help-fab{visibility:hidden}
+  main>section{max-width:46rem}
+}
 </style>
 </head>
 <body>
@@ -897,9 +912,16 @@ function ansText(q) { return (q.show || fmtNum(q.ans)) + (q.unit ? sep(q) + q.un
 function askBtn(q) {
   return '<p class="askrow"><button class="btn" type="button" data-help-open data-qid="' + q.id + '">Fråga AI-hjälpen om facit</button></p>';
 }
+// varje steg har en knapp som frågar AI-hjälpen om just det steget
+function stepList(q, n) {
+  return '<ol class="steps">' + q.steps.slice(0, n).map(function (st, i) {
+    return '<li><span class="st">' + st + '</span> <button class="stepask" type="button" data-help-open data-qid="' + q.id + '" data-ask="Förklara steg ' + (i + 1) +
+      '" title="Fråga AI-hjälpen om steg ' + (i + 1) + '" aria-label="Fråga AI-hjälpen om steg ' + (i + 1) + '">?</button></li>';
+  }).join('') + '</ol>';
+}
 // facit: korta numrerade steg och svaret sist
 function stepsHtml(q, head) {
-  return '<h3>' + head + '</h3><ol class="steps">' + q.steps.map(function (st) { return '<li>' + st + '</li>'; }).join('') + '</ol>' +
+  return '<h3>' + head + '</h3>' + stepList(q, q.steps.length) +
     (q.ty === 'num' ? '<p class="ans"><b>Svar:</b> ' + ansText(q) + '</p>' : '') + askBtn(q);
 }
 function calcChip(q) {
@@ -1127,6 +1149,7 @@ function renderQ(focus) {
   $('q-reveal').hidden = !(run.mode === 'train' && !it.done);
   renderHint(it);
   renderFacit(it);
+  helpSync();
   $('q-warn').hidden = true;
   renderNav();
   $('btn-prev').disabled = (run.i === 0);
@@ -1205,7 +1228,7 @@ function renderHint(it) {
   b.hidden = max === 0 || n >= max;
   b.textContent = n ? 'Visa nästa steg (' + (n + 1) + ' av ' + q.steps.length + ')' : 'Visa ett steg';
   if (it.done || !n) { box.hidden = true; box.innerHTML = ''; return; }
-  box.innerHTML = '<h3>Ledtråd</h3><ol class="steps">' + q.steps.slice(0, n).map(function (st) { return '<li>' + st + '</li>'; }).join('') + '</ol>';
+  box.innerHTML = '<h3>Ledtråd</h3>' + stepList(q, n);
   box.hidden = false;
 }
 

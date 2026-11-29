@@ -90,3 +90,18 @@ ol.steps li::marker{font-weight:700;color:var(--muted)}
 .help-ctx b{display:block;margin-bottom:.15rem;font-size:.82rem;color:var(--muted);font-weight:600}
 .help-a ol.steps{margin-bottom:.5rem}
 .help-a .calcres{font-size:1.1rem}
+
+/* ---------- frågeknapp vid varje steg ---------- */
+ol.steps li .st{margin-right:.15rem}
+.stepask{display:inline-flex;align-items:center;justify-content:center;width:1.55rem;height:1.55rem;margin-left:.1rem;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--accent);font-size:.85rem;font-weight:700;line-height:1;vertical-align:.1em;cursor:pointer}
+@media (hover:hover){.stepask:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}}
+@media (pointer:coarse){.stepask{width:2rem;height:2rem}}
+@media print{.stepask{display:none}}
+
+/* ---------- dator: hjälpen som panel till höger, sidan flyttas åt vänster ---------- */
+@media (min-width:1100px){
+  dialog.help.side{position:fixed;inset:0 0 0 auto;z-index:40;width:27rem;height:100vh;height:100dvh;max-height:none;margin:0;border-width:0 0 0 1px;border-radius:0;box-shadow:-6px 0 24px rgba(0,0,0,.1)}
+  html.help-side body{padding-right:27rem}
+  html.help-side .help-fab{visibility:hidden}
+  main>section{max-width:46rem}
+}

@@ -80,9 +80,16 @@ function ansText(q) { return (q.show || fmtNum(q.ans)) + (q.unit ? sep(q) + q.un
 function askBtn(q) {
   return '<p class="askrow"><button class="btn" type="button" data-help-open data-qid="' + q.id + '">Fråga AI-hjälpen om facit</button></p>';
 }
+// varje steg har en knapp som frågar AI-hjälpen om just det steget
+function stepList(q, n) {
+  return '<ol class="steps">' + q.steps.slice(0, n).map(function (st, i) {
+    return '<li><span class="st">' + st + '</span> <button class="stepask" type="button" data-help-open data-qid="' + q.id + '" data-ask="Förklara steg ' + (i + 1) +
+      '" title="Fråga AI-hjälpen om steg ' + (i + 1) + '" aria-label="Fråga AI-hjälpen om steg ' + (i + 1) + '">?</button></li>';
+  }).join('') + '</ol>';
+}
 // facit: korta numrerade steg och svaret sist
 function stepsHtml(q, head) {
-  return '<h3>' + head + '</h3><ol class="steps">' + q.steps.map(function (st) { return '<li>' + st + '</li>'; }).join('') + '</ol>' +
+  return '<h3>' + head + '</h3>' + stepList(q, q.steps.length) +
     (q.ty === 'num' ? '<p class="ans"><b>Svar:</b> ' + ansText(q) + '</p>' : '') + askBtn(q);
 }
 function calcChip(q) {
@@ -110,14 +117,15 @@ rep("""  $('q-meta').innerHTML = '<span class="tchip t-' + q.t + '">' + TOPICS[q
 rep("""  $('q-reveal').hidden = !(run.mode === 'train' && !it.done);
   renderFacit(it);""", """  $('q-reveal').hidden = !(run.mode === 'train' && !it.done);
   renderHint(it);
-  renderFacit(it);""")
+  renderFacit(it);
+  helpSync();""")
 rep('''function gradeSummary(it) {''', '''// Ledtrådar: stegen i facit visas ett i taget innan man öppnar facit (det sista steget visas bara i facit).
 function renderHint(it) {
   var box = $('q-hint'), b = $('btn-step'), q = it.q, n = it.hs || 0, max = Math.max(0, q.steps.length - 1);
   b.hidden = max === 0 || n >= max;
   b.textContent = n ? 'Visa nästa steg (' + (n + 1) + ' av ' + q.steps.length + ')' : 'Visa ett steg';
   if (it.done || !n) { box.hidden = true; box.innerHTML = ''; return; }
-  box.innerHTML = '<h3>Ledtråd</h3><ol class="steps">' + q.steps.slice(0, n).map(function (st) { return '<li>' + st + '</li>'; }).join('') + '</ol>';
+  box.innerHTML = '<h3>Ledtråd</h3>' + stepList(q, n);
   box.hidden = false;
 }
 

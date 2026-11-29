@@ -85,7 +85,7 @@ RULES = [  # (tagg, regex på stegets LaTeX-text i gemener)
     ('perm', r'ordningen spelar roll|p\(\d|p\(n|i ordning'),
     ('komb', r'ordningen spelar ingen roll|välj \d+ av|kombination'),
     ('binom', r'\\binom'),
-    ('lika', r'lika|två gånger var|förekommer två'),
+    ('lika', r'(?<!som )lika|två gånger var|förekommer två'),
     ('block', r'block'),
     ('rund', r'fixera|rotation|runt bordet'),
     ('villkor', r'villkor|inte är 0|inte vara 0|första siffran'),
