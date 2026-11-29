@@ -1,0 +1,26 @@
+<button class="help-fab" id="help-fab" type="button" data-help-open aria-haspopup="dialog" title="Joels AI-hjälp">
+  <svg class="help-fab-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.6 4 5v12.5c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5z"/><path d="M12 6.5V19"/></g></svg>
+  <span class="help-fab-text">Joels AI-hjälp</span>
+</button>
+
+<dialog id="help-dlg" class="help" aria-labelledby="help-title">
+  <div class="help-head">
+    <h2 id="help-title">Joels AI-hjälp</h2>
+    <button class="help-x" id="help-close" type="button" aria-label="Stäng">&#x2715;</button>
+  </div>
+  <div class="help-body" id="help-body">
+    <p class="muted small">Förklarar stegen i facit, metoderna och begreppen i Matte 5, och räknar ut uttryck som <b>10 över 3</b>, <b>8!/5!</b> eller <b>P(12,5)</b>. Svaren är inbyggda i sidan, så inget du skriver skickas någonstans.</p>
+    <div class="help-ctx" id="help-ctx" hidden></div>
+    <form id="help-form" autocomplete="off" novalidate>
+      <label class="sr" for="help-q">Din fråga om matte</label>
+      <div class="help-input">
+        <input id="help-q" type="text" maxlength="200" enterkeyhint="send" placeholder="Fråga om facit, en metod eller räkna något" autocomplete="off" autocapitalize="sentences" spellcheck="false" lang="sv">
+        <button class="btn primary" type="submit">Fråga</button>
+      </div>
+    </form>
+    <div class="chips" id="help-chips"></div>
+    <p class="help-clear-row" id="help-clear-row" hidden><button class="linkbtn" id="help-clear" type="button">Rensa svaren</button></p>
+    <div id="help-log"></div>
+    <div class="sr" id="help-live" aria-live="polite"></div>
+  </div>
+</dialog>

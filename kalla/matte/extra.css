@@ -1,0 +1,92 @@
+/* ---------- AI-hjälpen (samma utseende som i Historia) ---------- */
+body{padding-bottom:96px}
+.helpfoot{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line)}
+.helpfoot p{margin:0 0 .6rem}
+.statsnote{margin-top:1.25rem;margin-bottom:0}
+
+/* Den flytande knappen: syns på alla skärmar. På smalare skärmar krymper den till bara en ikon när man scrollat ned. */
+.help-fab{
+  position:fixed;z-index:30;
+  right:max(16px,env(safe-area-inset-right,0px));
+  bottom:max(16px,env(safe-area-inset-bottom,0px));
+  display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  min-width:48px;min-height:48px;padding:.6rem 1.15rem .6rem .85rem;
+  border:1px solid var(--accent);border-radius:6px;background:var(--accent);color:var(--accent-ink);
+  font-size:.95rem;font-weight:650;line-height:1.2;white-space:nowrap;
+  box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;
+}
+.help-fab svg{flex:none;display:block}
+@media (hover:hover){.help-fab:hover{filter:brightness(1.1)}}
+html.help-open .help-fab{visibility:hidden}
+@media (max-width:1140px){
+  .help-fab.mini{width:48px;padding:0}
+  .help-fab.mini .help-fab-text{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+}
+@media (pointer:coarse){body:has(textarea:focus,input[type=text]:focus,input.num:focus) .help-fab{display:none}}
+@media print{.help-fab,.helpfoot{display:none}}
+html.help-open{overflow:hidden;scrollbar-gutter:stable}
+[data-help-open],dialog.help button{-webkit-tap-highlight-color:transparent}
+
+dialog.help{
+  width:min(38rem,calc(100vw - 24px));max-width:none;
+  max-height:90vh;max-height:min(90dvh,46rem);
+  margin:auto;padding:0;overflow:hidden;
+  border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);
+  box-shadow:0 12px 40px rgba(0,0,0,.28);
+}
+dialog.help:not([open]){display:none}
+dialog.help[open]{display:flex;flex-direction:column}
+dialog.help::backdrop{background:rgba(0,0,0,.5)}
+.help-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.4rem .4rem .1rem 1.1rem}
+.help-head h2{margin:0;font-size:1.15rem}
+.help-x{flex:none;min-width:44px;min-height:44px;border:0;border-radius:6px;background:none;color:var(--muted);font-size:1.2rem;line-height:1;cursor:pointer}
+.help-tabs{display:flex;gap:.25rem;padding:0 .8rem;border-bottom:1px solid var(--line)}
+.help-tabs [role=tab]{min-height:44px;padding:.5rem .9rem;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font-weight:600;cursor:pointer}
+.help-tabs [role=tab][aria-selected=true]{color:var(--text);border-bottom-color:var(--accent)}
+.help-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:1rem 1.1rem 1.2rem}
+.help-body p{margin-bottom:.8rem}
+
+.help-input{display:flex;gap:.5rem;margin-bottom:.9rem}
+.help-input input{flex:1 1 auto;min-width:0;min-height:44px;padding:.55rem .8rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 .6rem}
+.chip{min-height:38px;padding:.3rem .8rem;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--text);font-size:.92rem;line-height:1.3;text-align:left;cursor:pointer}
+@media (pointer:coarse){.chip{min-height:44px}}
+@media (hover:hover){.chip:hover{background:var(--subtle)}}
+.help-clear-row{margin:0 0 .2rem;text-align:right}
+
+.help-turn{margin:1rem 0 0}
+.help-you{margin:0 0 .35rem;font-weight:600;overflow-wrap:anywhere}
+.help-you::before{content:"Du: ";color:var(--muted);font-weight:400}
+.help-a{padding:.75rem 1rem .5rem;background:var(--subtle);border-left:3px solid var(--line);border-radius:6px}
+.help-a h3{margin:0 0 .3rem;font-size:1rem}
+.help-topic{color:var(--muted);font-weight:400;font-size:.9rem}
+.help-a p{margin:0 0 .6rem}
+.help-a p.help-rel{margin:.1rem 0 .3rem}
+.help-a .chips{margin:0 0 .4rem}
+.help-a.k-kb,.help-a.k-calc{border-left-color:var(--accent)}
+.help-a .linkbtn{display:block;min-height:36px}
+
+@media (max-width:480px){
+  dialog.help{width:calc(100vw - 16px);margin:8px auto auto;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}
+  .help-body{padding:.9rem .9rem 1.1rem}
+}
+
+/* ---------- Matte 5: miniräknare, steg för steg, ledtrådar och lösta uppgifter ---------- */
+.calc,.solved{display:inline-block;margin-left:.15rem;padding:.05rem .5rem;border:1px solid var(--line);border-radius:4px;font-size:.82rem;font-weight:600;line-height:1.5;white-space:nowrap;vertical-align:baseline}
+.calc.no{color:var(--bad);border-color:currentColor}
+.calc.yes{color:var(--ok);border-color:currentColor}
+.solved{color:var(--muted)}
+ol.steps{margin:.2rem 0 .8rem;padding-left:1.6rem}
+ol.steps li{margin:0 0 .45rem;padding-left:.2rem}
+ol.steps li::marker{font-weight:700;color:var(--muted)}
+.facit .ans{margin:.2rem 0 .8rem;font-size:1.05rem}
+.askrow{margin:.4rem 0 1rem}
+.stephint{margin:1rem 0;padding:.75rem 1rem .3rem;background:var(--subtle);border-left:3px solid var(--accent);border-radius:6px}
+.stephint h3{margin:0 0 .4rem;font-size:1rem}
+#q-reveal{display:flex;flex-wrap:wrap;gap:.6rem}
+#q-reveal[hidden]{display:none}
+.solvedrow{margin:.4rem 0 0}
+.help-ctx{margin:0 0 .8rem;padding:.5rem .8rem;border:1px solid var(--line);border-radius:6px;font-size:.92rem}
+.help-ctx b{display:block;margin-bottom:.15rem;font-size:.82rem;color:var(--muted);font-weight:600}
+.help-a ol.steps{margin-bottom:.5rem}
+.help-a .calcres{font-size:1.1rem}

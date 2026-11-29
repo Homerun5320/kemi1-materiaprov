@@ -1,0 +1,3425 @@
+[
+{
+"id": "mu1",
+"l": "E",
+"t": "MUL",
+"ty": "num",
+"calc": false,
+"q": "En restaurang har 3 förrätter, 4 varmrätter och 2 efterrätter. Hur många olika middagar med en rätt av varje sort kan man välja?",
+"ans": 24,
+"tol": 0,
+"unit": "middagar",
+"steps": [
+"Ett val i varje steg: förrätt, varmrätt och efterrätt.",
+"Multiplikationsprincipen: $3 \\cdot 4 \\cdot 2 = 24$."
+],
+"tg": [
+[],
+[
+"mult",
+"lika"
+]
+]
+},
+{
+"id": "mu2",
+"l": "E",
+"t": "MUL",
+"ty": "num",
+"calc": false,
+"q": "En kod består av fyra siffror (0 till 9), och siffror får upprepas. Hur många olika koder finns det?",
+"ans": 10000,
+"tol": 0,
+"unit": "koder",
+"steps": [
+"Fyra positioner med 10 möjliga siffror på varje.",
+"$10 \\cdot 10 \\cdot 10 \\cdot 10 = 10^4 = 10\\,000$."
+],
+"tg": [
+[],
+[
+"mult"
+]
+]
+},
+{
+"id": "mu3",
+"l": "E",
+"t": "MUL",
+"ty": "num",
+"calc": false,
+"q": "Klass A har 28 elever och klass B har 24 elever. På hur många sätt kan man välja en representant som går i A eller B?",
+"ans": 52,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"Representanten kommer från A eller från B, inte båda.",
+"Additionsprincipen: $28 + 24 = 52$."
+],
+"tg": [
+[],
+[
+"add"
+]
+]
+},
+{
+"id": "mu4",
+"l": "C",
+"t": "MUL",
+"ty": "num",
+"calc": true,
+"q": "En registreringsskylt har tre bokstäver följda av tre siffror. Det finns 23 bokstäver och 10 siffror att välja bland, och tecken får upprepas. Hur många skyltar finns det?",
+"ans": 12167000,
+"tol": 0,
+"unit": "skyltar",
+"steps": [
+"Bokstäverna: $23^3$ sätt. Siffrorna: $10^3$ sätt.",
+"$23^3 \\cdot 10^3 = 12\\,167 \\cdot 1\\,000 = 12\\,167\\,000$."
+],
+"tg": [
+[],
+[
+"mult"
+]
+]
+},
+{
+"id": "mu5",
+"l": "C",
+"t": "MUL",
+"ty": "num",
+"calc": false,
+"q": "Hur många tresiffriga tal (100 till 999) är jämna?",
+"ans": 450,
+"tol": 0,
+"unit": "tal",
+"steps": [
+"Första siffran: 1 till 9, alltså 9 sätt.",
+"Mittsiffran: 0 till 9, alltså 10 sätt.",
+"Sista siffran: 0, 2, 4, 6 eller 8, alltså 5 sätt.",
+"$9 \\cdot 10 \\cdot 5 = 450$."
+],
+"tg": [
+[
+"villkor"
+],
+[],
+[],
+[
+"mult"
+]
+]
+},
+{
+"id": "mu6",
+"l": "C",
+"t": "MUL",
+"ty": "num",
+"calc": false,
+"q": "Hur många positiva delare har talet 360? Ledtråd: $360 = 2^3 \\cdot 3^2 \\cdot 5$.",
+"ans": 24,
+"tol": 0,
+"unit": "delare",
+"steps": [
+"En delare har formen $2^a \\cdot 3^b \\cdot 5^c$.",
+"$a$: 0 till 3 (4 val), $b$: 0 till 2 (3 val), $c$: 0 till 1 (2 val).",
+"$4 \\cdot 3 \\cdot 2 = 24$."
+],
+"tg": [
+[],
+[],
+[
+"mult"
+]
+]
+},
+{
+"id": "mu7",
+"l": "C",
+"t": "MUL",
+"ty": "num",
+"calc": false,
+"q": "Man kastar två vanliga tärningar. Hur många av de 36 utfallen ger summan 7 eller summan 11?",
+"ans": 8,
+"tol": 0,
+"unit": "utfall",
+"steps": [
+"Summan 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1), alltså 6 utfall.",
+"Summan 11: (5,6) och (6,5), alltså 2 utfall.",
+"Additionsprincipen: $6 + 2 = 8$."
+],
+"tg": [
+[],
+[],
+[
+"add"
+]
+]
+},
+{
+"id": "mu8",
+"l": "C",
+"t": "MUL",
+"ty": "num",
+"calc": false,
+"q": "Hur många fyrsiffriga tal (1000 till 9999) är delbara med 5?",
+"ans": 1800,
+"tol": 0,
+"unit": "tal",
+"steps": [
+"Delbart med 5: sista siffran är 0 eller 5, alltså 2 sätt.",
+"Första siffran: 9 sätt. De två mittersta: 10 sätt var.",
+"$9 \\cdot 10 \\cdot 10 \\cdot 2 = 1\\,800$."
+],
+"tg": [
+[],
+[
+"villkor"
+],
+[
+"mult"
+]
+]
+},
+{
+"id": "mu9",
+"l": "C",
+"t": "MUL",
+"ty": "num",
+"calc": false,
+"q": "Ett lag har 12 spelare. På hur många sätt kan man välja en kapten och en vicekapten (olika personer)?",
+"ans": 132,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"Kapten: 12 sätt. Vicekapten: 11 sätt, eftersom det är en annan person.",
+"$12 \\cdot 11 = 132$."
+],
+"tg": [
+[],
+[
+"mult"
+]
+]
+},
+{
+"id": "mu10",
+"l": "C",
+"t": "MUL",
+"ty": "num",
+"calc": false,
+"q": "Hur många av heltalen 1 till 999 innehåller minst en siffra 7?",
+"ans": 271,
+"tol": 0,
+"unit": "tal",
+"steps": [
+"Räkna med komplementet: tal utan någon 7:a.",
+"Skriv talen som 000 till 999. Varje siffra kan väljas på 9 sätt (inte 7): $9^3 = 729$.",
+"Ta bort 000, som inte är med: $729 - 1 = 728$ tal utan 7:a.",
+"Med minst en 7:a: $999 - 728 = 271$."
+],
+"tg": [
+[
+"kompl"
+],
+[],
+[
+"kompl"
+],
+[]
+]
+},
+{
+"id": "mu11",
+"l": "C",
+"t": "MUL",
+"ty": "num",
+"calc": false,
+"q": "Hur många av de positiva delarna till 720 är jämna? Ledtråd: $720 = 2^4 \\cdot 3^2 \\cdot 5$.",
+"ans": 24,
+"tol": 0,
+"unit": "delare",
+"steps": [
+"En delare har formen $2^a \\cdot 3^b \\cdot 5^c$.",
+"Jämn delare: $a \\geq 1$, alltså $a$ = 1 till 4 (4 val).",
+"$b$: 3 val och $c$: 2 val.",
+"$4 \\cdot 3 \\cdot 2 = 24$."
+],
+"tg": [
+[],
+[],
+[],
+[
+"mult"
+]
+]
+},
+{
+"id": "mu12",
+"l": "C",
+"t": "MUL",
+"ty": "num",
+"calc": false,
+"q": "Hur många fyrsiffriga tal (1000 till 9999) har minst två likadana siffror?",
+"ans": 4464,
+"tol": 0,
+"unit": "tal",
+"steps": [
+"Räkna med komplementet: tal med fyra olika siffror.",
+"Fyra olika siffror: $9 \\cdot 9 \\cdot 8 \\cdot 7 = 4\\,536$ (första siffran är inte 0).",
+"Alla fyrsiffriga tal: $9\\,000$.",
+"$9\\,000 - 4\\,536 = 4\\,464$."
+],
+"tg": [
+[
+"kompl",
+"lika"
+],
+[
+"mult",
+"lika",
+"villkor"
+],
+[],
+[]
+]
+},
+{
+"id": "mu13",
+"l": "A",
+"t": "MUL",
+"ty": "num",
+"calc": false,
+"q": "Hur många av heltalen 1 till 10 000 innehåller siffran 1 exakt en gång?",
+"ans": 2917,
+"tol": 0,
+"unit": "tal",
+"steps": [
+"Skriv talen 0 till 9999 med fyra siffror, 0000 till 9999.",
+"Välj positionen för 1:an: 4 sätt.",
+"De tre andra positionerna: vilken siffra som helst utom 1, $9^3 = 729$ sätt.",
+"$4 \\cdot 729 = 2\\,916$. Talet 0000 har ingen 1:a och påverkar inte.",
+"10 000 har också exakt en 1:a: $2\\,916 + 1 = 2\\,917$."
+],
+"tg": [
+[],
+[],
+[],
+[
+"mult"
+],
+[
+"add"
+]
+]
+},
+{
+"id": "mu14",
+"l": "A",
+"t": "MUL",
+"ty": "num",
+"calc": false,
+"q": "En trappa har 10 steg. Du tar ett eller två steg åt gången. På hur många sätt kan du gå upp för trappan?",
+"ans": 89,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"Dela upp i fall efter antalet dubbelsteg $k$. Då tar man $10 - k$ kliv totalt.",
+"Välj vilka av de $10 - k$ kliven som är dubbla: $\\binom{10-k}{k}$ sätt.",
+"$k = 0, 1, 2, 3, 4, 5$ ger $1 + 9 + 28 + 35 + 15 + 1$.",
+"Additionsprincipen: $89$."
+],
+"tg": [
+[
+"add"
+],
+[
+"binom"
+],
+[
+"add"
+],
+[
+"add"
+]
+]
+},
+{
+"id": "mu15",
+"l": "C",
+"t": "MUL",
+"ty": "num",
+"calc": false,
+"q": "En kod består av fyra siffror (0 till 9), och siffror får upprepas. Hur många koder innehåller minst en nolla?",
+"ans": 3439,
+"tol": 0,
+"unit": "koder",
+"steps": [
+"Räkna med komplementet: koder utan nolla.",
+"Alla koder: $10^4 = 10\\,000$. Utan nolla: $9^4 = 6\\,561$.",
+"$10\\,000 - 6\\,561 = 3\\,439$."
+],
+"tg": [
+[
+"kompl"
+],
+[],
+[]
+]
+},
+{
+"id": "re1",
+"l": "C",
+"t": "MUL",
+"ty": "open",
+"calc": false,
+"q": "Förklara additionsprincipen och multiplikationsprincipen med var sitt eget exempel. Hur vet man vilken som ska användas?",
+"steps": [
+"Additionsprincipen: ett val mellan alternativ som utesluter varandra (\"eller\"). Exempel: en av 5 böcker eller en av 3 filmer ger $5 + 3 = 8$ val.",
+"Multiplikationsprincipen: flera val efter varandra (\"och\"). Exempel: en av 4 tröjor och en av 3 byxor ger $4 \\cdot 3 = 12$ kombinationer.",
+"Ett val av en sort eller en annan ger addition. Flera val i steg ger multiplikation."
+],
+"p": [
+"Förklarar additionsprincipen (eller, alternativ som utesluter varandra) med exempel",
+"Förklarar multiplikationsprincipen (och, val i steg) med exempel",
+"Förklarar hur man avgör vilken som ska användas"
+],
+"tg": [
+[
+"add"
+],
+[
+"mult",
+"komb",
+"lika"
+],
+[
+"lika"
+]
+]
+},
+{
+"id": "pe1",
+"l": "E",
+"t": "PER",
+"ty": "num",
+"calc": false,
+"q": "På hur många olika sätt kan 5 personer stå på rad?",
+"ans": 120,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"5 olika personer ordnas: $5!$.",
+"$5! = 5 \\cdot 4 \\cdot 3 \\cdot 2 \\cdot 1 = 120$."
+],
+"tg": [
+[
+"fak",
+"lika"
+],
+[
+"mult",
+"fak"
+]
+]
+},
+{
+"id": "pe2",
+"l": "E",
+"t": "PER",
+"ty": "num",
+"calc": false,
+"q": "Åtta löpare springer ett lopp utan dött lopp. På hur många olika sätt kan guld, silver och brons delas ut?",
+"ans": 336,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"Ordningen spelar roll: guld, sedan silver, sedan brons.",
+"$8 \\cdot 7 \\cdot 6 = 336$."
+],
+"tg": [
+[
+"perm"
+],
+[
+"mult"
+]
+]
+},
+{
+"id": "pe3",
+"l": "E",
+"t": "PER",
+"ty": "num",
+"calc": false,
+"q": "I en förening med 10 medlemmar ska man välja ordförande, sekreterare och kassör (olika personer). På hur många sätt kan det göras?",
+"ans": 720,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"Posterna är olika, så ordningen spelar roll.",
+"$10 \\cdot 9 \\cdot 8 = 720$."
+],
+"tg": [
+[
+"perm",
+"lika"
+],
+[
+"mult"
+]
+]
+},
+{
+"id": "pe4",
+"l": "C",
+"t": "PER",
+"ty": "num",
+"calc": false,
+"q": "Hur många olika ord (även utan betydelse) kan man bilda av bokstäverna i ordet BANAN?",
+"ans": 30,
+"tol": 0,
+"unit": "ord",
+"steps": [
+"5 bokstäver, varav två A och två N.",
+"Dividera med ordningarna av de lika bokstäverna: $\\dfrac{5!}{2! \\cdot 2!} = \\dfrac{120}{4} = 30$."
+],
+"tg": [
+[],
+[
+"fak",
+"lika"
+]
+]
+},
+{
+"id": "pe5",
+"l": "C",
+"t": "PER",
+"ty": "num",
+"calc": false,
+"q": "Fem personer ska stå på rad, och två av dem, Alma och Bo, vill stå bredvid varandra. På hur många sätt kan de ställa sig?",
+"ans": 48,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"Låt Alma och Bo bilda ett block. Då ordnas 4 enheter: $4! = 24$.",
+"Inom blocket finns 2 ordningar.",
+"$24 \\cdot 2 = 48$."
+],
+"tg": [
+[
+"fak",
+"block"
+],
+[
+"block"
+],
+[
+"mult"
+]
+]
+},
+{
+"id": "pe6",
+"l": "C",
+"t": "PER",
+"ty": "num",
+"calc": false,
+"q": "Hur många femsiffriga tal kan bildas av siffrorna 1, 2, 3, 4, 5 och 6 om ingen siffra används mer än en gång och talet ska vara udda?",
+"ans": 360,
+"tol": 0,
+"unit": "tal",
+"steps": [
+"Udda tal: sista siffran är 1, 3 eller 5, alltså 3 sätt.",
+"De fyra första platserna fylls med 4 av de 5 siffror som är kvar: $5 \\cdot 4 \\cdot 3 \\cdot 2 = 120$.",
+"$3 \\cdot 120 = 360$."
+],
+"tg": [
+[],
+[
+"mult"
+],
+[
+"mult"
+]
+]
+},
+{
+"id": "pe7",
+"l": "C",
+"t": "PER",
+"ty": "num",
+"calc": false,
+"q": "Sex personer ska sitta vid ett runt bord. Placeringar som bara skiljer sig genom en rotation räknas som lika. Hur många placeringar finns det?",
+"ans": 120,
+"tol": 0,
+"unit": "placeringar",
+"steps": [
+"Rotationer räknas som lika, så fixera en person.",
+"De andra 5 ordnas: $5! = 120$."
+],
+"tg": [
+[
+"lika",
+"rund"
+],
+[
+"fak"
+]
+]
+},
+{
+"id": "pe8",
+"l": "C",
+"t": "PER",
+"ty": "num",
+"calc": true,
+"q": "Hur många olika ord kan man bilda av alla bokstäverna i MATEMATIK? Bokstäverna M, A och T finns två gånger var.",
+"ans": 45360,
+"tol": 0,
+"unit": "ord",
+"steps": [
+"9 bokstäver där M, A och T finns två gånger var.",
+"$\\dfrac{9!}{2! \\cdot 2! \\cdot 2!} = \\dfrac{362\\,880}{8} = 45\\,360$."
+],
+"tg": [
+[
+"lika"
+],
+[
+"fak"
+]
+]
+},
+{
+"id": "pe9",
+"l": "E",
+"t": "PER",
+"ty": "num",
+"calc": false,
+"q": "Beräkna $\\dfrac{10!}{8!}$.",
+"ans": 90,
+"tol": 0,
+"unit": "",
+"steps": [
+"Skriv $10! = 10 \\cdot 9 \\cdot 8!$.",
+"Förkorta bort $8!$: $10 \\cdot 9 = 90$."
+],
+"tg": [
+[
+"mult",
+"fak"
+],
+[
+"mult",
+"kompl",
+"fak"
+]
+]
+},
+{
+"id": "pe10",
+"l": "E",
+"t": "PER",
+"ty": "num",
+"calc": false,
+"q": "På hur många sätt kan man ställa 7 olika böcker i rad i en bokhylla?",
+"ans": 5040,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"Alla 7 böcker ordnas: $7!$.",
+"$7! = 5\\,040$."
+],
+"tg": [
+[
+"fak"
+],
+[
+"fak"
+]
+]
+},
+{
+"id": "pe11",
+"l": "E",
+"t": "PER",
+"ty": "num",
+"calc": true,
+"q": "Ett band har 12 låtar och ska spela 5 av dem på en konsert. Hur många låtlistor finns det, om ordningen spelar roll?",
+"ans": 95040,
+"tol": 0,
+"unit": "låtlistor",
+"steps": [
+"Ordningen spelar roll och ingen låt spelas två gånger: $P(12,5)$.",
+"$12 \\cdot 11 \\cdot 10 \\cdot 9 \\cdot 8 = 95\\,040$."
+],
+"tg": [
+[
+"perm"
+],
+[
+"mult"
+]
+]
+},
+{
+"id": "pe12",
+"l": "C",
+"t": "PER",
+"ty": "num",
+"calc": false,
+"q": "Bestäm det positiva heltalet $n$ som uppfyller $\\dfrac{n!}{(n-2)!} = 56$.",
+"ans": 8,
+"tol": 0,
+"unit": "",
+"steps": [
+"Förkorta: $\\dfrac{n!}{(n-2)!} = n(n-1)$.",
+"$n(n-1) = 56$ ger $n^2 - n - 56 = 0$.",
+"$n = 8$ eller $n = -7$. Positivt: $n = 8$."
+],
+"tg": [
+[
+"fak"
+],
+[
+"ekv"
+],
+[]
+]
+},
+{
+"id": "pe13",
+"l": "C",
+"t": "PER",
+"ty": "num",
+"calc": true,
+"q": "Hur många olika ord (även utan betydelse) kan man bilda av alla bokstäverna i ordet ABRAKADABRA?",
+"ans": 83160,
+"tol": 0,
+"unit": "ord",
+"steps": [
+"11 bokstäver: fem A, två B, två R, ett K och ett D.",
+"$\\dfrac{11!}{5! \\cdot 2! \\cdot 2!} = \\dfrac{39\\,916\\,800}{480} = 83\\,160$."
+],
+"tg": [
+[],
+[
+"fak"
+]
+]
+},
+{
+"id": "pe14",
+"l": "C",
+"t": "PER",
+"ty": "num",
+"calc": false,
+"q": "Sju personer, bland dem Anna och Ben, ska stå i en kö. På hur många sätt kan de ställa sig om Anna och Ben inte får stå bredvid varandra?",
+"ans": 3600,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"Räkna med komplementet: alla köer minus köerna där de står bredvid varandra.",
+"Alla köer: $7! = 5\\,040$.",
+"Bredvid varandra (block): $6! \\cdot 2 = 1\\,440$.",
+"$5\\,040 - 1\\,440 = 3\\,600$."
+],
+"tg": [
+[
+"kompl"
+],
+[
+"fak"
+],
+[
+"fak",
+"block"
+],
+[]
+]
+},
+{
+"id": "pe15",
+"l": "C",
+"t": "PER",
+"ty": "num",
+"calc": false,
+"q": "Fem pojkar och tre flickor ska sitta på en bänkrad med åtta platser. På hur många sätt kan de sätta sig om de tre flickorna ska sitta bredvid varandra?",
+"ans": 4320,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"Flickorna bildar ett block. 6 enheter ordnas: $6! = 720$.",
+"Inom blocket: $3! = 6$ ordningar.",
+"$720 \\cdot 6 = 4\\,320$."
+],
+"tg": [
+[
+"fak",
+"block"
+],
+[
+"fak",
+"block"
+],
+[
+"mult"
+]
+]
+},
+{
+"id": "pe16",
+"l": "C",
+"t": "PER",
+"ty": "num",
+"calc": false,
+"q": "Hur många fyrsiffriga tal (1000 till 9999) har fyra olika siffror?",
+"ans": 4536,
+"tol": 0,
+"unit": "tal",
+"steps": [
+"Börja med villkoret: första siffran är inte 0, alltså 9 sätt.",
+"Andra siffran: 9 sätt (nu får 0 användas). Tredje: 8. Fjärde: 7.",
+"$9 \\cdot 9 \\cdot 8 \\cdot 7 = 4\\,536$."
+],
+"tg": [
+[
+"villkor"
+],
+[],
+[
+"mult"
+]
+]
+},
+{
+"id": "pe17",
+"l": "C",
+"t": "PER",
+"ty": "num",
+"calc": false,
+"q": "Hur många fyrsiffriga tal med fyra olika siffror är större än 5000?",
+"ans": 2520,
+"tol": 0,
+"unit": "tal",
+"steps": [
+"Första siffran är 5, 6, 7, 8 eller 9, alltså 5 sätt.",
+"De tre andra väljs i ordning bland de 9 siffror som är kvar: $9 \\cdot 8 \\cdot 7$.",
+"$5 \\cdot 9 \\cdot 8 \\cdot 7 = 2\\,520$."
+],
+"tg": [
+[
+"villkor"
+],
+[
+"mult",
+"perm"
+],
+[
+"mult"
+]
+]
+},
+{
+"id": "pe18",
+"l": "C",
+"t": "PER",
+"ty": "num",
+"calc": false,
+"q": "Sex personer, bland dem ett par, ska sitta vid ett runt bord. Placeringar som bara skiljer sig genom en rotation räknas som lika. På hur många sätt kan de sitta om paret ska sitta bredvid varandra?",
+"ans": 48,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"Paret bildar ett block. 5 enheter runt bordet: $(5-1)! = 24$.",
+"Inom blocket: 2 ordningar.",
+"$24 \\cdot 2 = 48$."
+],
+"tg": [
+[
+"block",
+"rund"
+],
+[
+"block"
+],
+[
+"mult"
+]
+]
+},
+{
+"id": "pe19",
+"l": "C",
+"t": "PER",
+"ty": "num",
+"calc": false,
+"q": "Tio löpare tävlar om guld, silver och brons, och dött lopp förekommer inte. På hur många sätt kan medaljerna fördelas om Lisa, en av löparna, får en medalj?",
+"ans": 216,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"Lisas medalj: 3 sätt.",
+"De två andra medaljerna i ordning bland de 9 andra: $9 \\cdot 8 = 72$.",
+"$3 \\cdot 72 = 216$."
+],
+"tg": [
+[],
+[
+"mult",
+"perm"
+],
+[
+"mult"
+]
+]
+},
+{
+"id": "pe20",
+"l": "C",
+"t": "PER",
+"ty": "num",
+"calc": false,
+"q": "Man har 3 röda, 2 blå och 1 gul flagga, och flaggor med samma färg ser likadana ut. Hur många olika signaler kan man göra genom att hänga upp alla sex i en rad?",
+"ans": 60,
+"tol": 0,
+"unit": "signaler",
+"steps": [
+"6 flaggor: 3 lika röda, 2 lika blå och 1 gul.",
+"$\\dfrac{6!}{3! \\cdot 2! \\cdot 1!} = \\dfrac{720}{12} = 60$."
+],
+"tg": [
+[
+"lika"
+],
+[
+"fak"
+]
+]
+},
+{
+"id": "pe21",
+"l": "A",
+"t": "PER",
+"ty": "num",
+"calc": false,
+"q": "Hur många olika ord kan man bilda av alla bokstäverna i MISSISSIPPI om de fyra S:en ska stå tillsammans?",
+"ans": 840,
+"tol": 0,
+"unit": "ord",
+"steps": [
+"Bokstäverna: ett M, fyra I, fyra S och två P. Låt SSSS vara ett block.",
+"Enheterna är M, fyra I, två P och blocket, totalt 8.",
+"$\\dfrac{8!}{4! \\cdot 2!} = \\dfrac{40\\,320}{48} = 840$."
+],
+"tg": [
+[
+"block"
+],
+[
+"block"
+],
+[
+"fak"
+]
+]
+},
+{
+"id": "pe22",
+"l": "A",
+"t": "PER",
+"ty": "num",
+"calc": false,
+"q": "Fyra par, alltså åtta personer, ska sitta på en rad. På hur många sätt kan de sitta om varje par ska sitta bredvid varandra?",
+"ans": 384,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"Varje par blir ett block: 4 block ger $4! = 24$ ordningar.",
+"Varje par kan sitta på 2 sätt: $2^4 = 16$.",
+"$24 \\cdot 16 = 384$."
+],
+"tg": [
+[
+"fak",
+"block"
+],
+[],
+[
+"mult"
+]
+]
+},
+{
+"id": "pe23",
+"l": "A",
+"t": "PER",
+"ty": "num",
+"calc": false,
+"q": "Siffrorna 1, 2, 3, 4 och 5 ordnas i en följd. I hur många följder står 1 någonstans före 2 (inte nödvändigtvis direkt före)?",
+"ans": 60,
+"tol": 0,
+"unit": "följder",
+"steps": [
+"Alla följder: $5! = 120$.",
+"Byt plats på 1 och 2: varje följd med 1 före 2 hör ihop med exakt en följd med 2 före 1.",
+"Därför är det hälften: $120 / 2 = 60$."
+],
+"tg": [
+[
+"fak"
+],
+[],
+[]
+]
+},
+{
+"id": "pe24",
+"l": "A",
+"t": "PER",
+"ty": "num",
+"calc": false,
+"q": "Hur många femsiffriga tal med fem olika siffror är delbara med 5?",
+"ans": 5712,
+"tol": 0,
+"unit": "tal",
+"steps": [
+"Delbart med 5: sista siffran är 0 eller 5. Dela upp i två fall.",
+"Sista siffran 0: de fyra första väljs bland 1 till 9: $9 \\cdot 8 \\cdot 7 \\cdot 6 = 3\\,024$.",
+"Sista siffran 5: första siffran får inte vara 0 eller 5 (8 sätt), sedan $8 \\cdot 7 \\cdot 6$: $8 \\cdot 8 \\cdot 7 \\cdot 6 = 2\\,688$.",
+"Addera fallen: $3\\,024 + 2\\,688 = 5\\,712$."
+],
+"tg": [
+[
+"add"
+],
+[
+"mult"
+],
+[
+"mult",
+"villkor"
+],
+[
+"add"
+]
+]
+},
+{
+"id": "pe25",
+"l": "A",
+"t": "PER",
+"ty": "open",
+"calc": false,
+"q": "Förklara varför $n$ personer kan placeras på $(n-1)!$ sätt runt ett runt bord, om placeringar som bara skiljer sig genom en rotation räknas som lika. Förklara också varför man definierar $0! = 1$.",
+"steps": [
+"I en rad kan $n$ personer ordnas på $n!$ sätt.",
+"Varje bordsplacering motsvarar $n$ radordningar, en för varje rotation: $\\dfrac{n!}{n} = (n-1)!$.",
+"$P(n,n) = \\dfrac{n!}{0!}$ ska vara $n!$ och $\\binom{n}{0} = \\dfrac{n!}{0! \\cdot n!}$ ska vara 1. Båda kräver $0! = 1$.",
+"Det stämmer också med $n! = n \\cdot (n-1)!$ för $n = 1$: $1! = 1 \\cdot 0!$."
+],
+"p": [
+"Förklarar att varje bordsplacering motsvarar $n$ rotationer, så att $n!/n = (n-1)!$, eller fixerar en person",
+"Visar att $0! = 1$ behövs för att formler som $P(n,n)$ eller $\\binom{n}{0}$ ska stämma",
+"Ger ett konkret exempel eller använder sambandet $n! = n \\cdot (n-1)!$"
+],
+"tg": [
+[
+"fak"
+],
+[
+"fak",
+"rund"
+],
+[
+"fak",
+"perm",
+"binom"
+],
+[
+"mult",
+"fak"
+]
+]
+},
+{
+"id": "pe26",
+"l": "A",
+"t": "PER",
+"ty": "num",
+"calc": true,
+"q": "På hur många sätt kan bokstäverna i KOMBINATORIK ordnas så att de två K:na inte står bredvid varandra?",
+"ans": 49896000,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"12 bokstäver där K, O och I finns två gånger var.",
+"Alla ordningar: $\\dfrac{12!}{2! \\cdot 2! \\cdot 2!} = 59\\,875\\,200$.",
+"K:na bredvid varandra (block KK, 11 enheter): $\\dfrac{11!}{2! \\cdot 2!} = 9\\,979\\,200$.",
+"$59\\,875\\,200 - 9\\,979\\,200 = 49\\,896\\,000$."
+],
+"tg": [
+[
+"lika"
+],
+[
+"fak"
+],
+[
+"fak",
+"block"
+],
+[]
+]
+},
+{
+"id": "pe27",
+"l": "C",
+"t": "PER",
+"ty": "num",
+"calc": false,
+"q": "Fem pojkar och fem flickor ska stå i en rad så att pojkar och flickor står varannan. På hur många sätt kan det göras?",
+"ans": 28800,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"Raden kan börja med en pojke eller en flicka: 2 sätt.",
+"Pojkarna på sina platser: $5! = 120$. Flickorna: $5! = 120$.",
+"$2 \\cdot 120 \\cdot 120 = 28\\,800$."
+],
+"tg": [
+[],
+[
+"fak"
+],
+[
+"mult"
+]
+]
+},
+{
+"id": "pe28",
+"l": "A",
+"t": "PER",
+"ty": "num",
+"calc": false,
+"q": "Fyra pojkar och fyra flickor ska sitta runt ett runt bord så att pojkar och flickor sitter varannan. Placeringar som bara skiljer sig genom en rotation räknas som lika. Hur många placeringar finns det?",
+"ans": 144,
+"tol": 0,
+"unit": "placeringar",
+"steps": [
+"Fixera en pojke. De tre andra pojkarna på varannan plats: $3! = 6$.",
+"Flickorna på platserna emellan: $4! = 24$.",
+"$6 \\cdot 24 = 144$."
+],
+"tg": [
+[
+"fak",
+"rund"
+],
+[
+"fak"
+],
+[
+"mult"
+]
+]
+},
+{
+"id": "ko1",
+"l": "E",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "På hur många sätt kan man välja 3 elever av 10 till en grupp?",
+"ans": 120,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"Ordningen spelar ingen roll: $\\binom{10}{3}$.",
+"$\\binom{10}{3} = \\dfrac{10 \\cdot 9 \\cdot 8}{3 \\cdot 2 \\cdot 1} = 120$."
+],
+"tg": [
+[
+"komb",
+"binom"
+],
+[
+"mult",
+"binom"
+]
+]
+},
+{
+"id": "ko2",
+"l": "E",
+"t": "KOM",
+"ty": "num",
+"calc": true,
+"q": "I lotto väljer man 7 nummer av 35. Hur många olika rader kan man spela?",
+"ans": 6724520,
+"tol": 0,
+"unit": "rader",
+"steps": [
+"Ordningen spelar ingen roll: $\\binom{35}{7}$.",
+"$\\binom{35}{7} = 6\\,724\\,520$."
+],
+"tg": [
+[
+"komb",
+"binom"
+],
+[
+"binom"
+]
+]
+},
+{
+"id": "ko3",
+"l": "C",
+"t": "KOM",
+"ty": "num",
+"calc": true,
+"q": "Hur många olika pokerhänder med 5 kort kan man få ur en vanlig kortlek med 52 kort?",
+"ans": 2598960,
+"tol": 0,
+"unit": "händer",
+"steps": [
+"5 av 52 kort, och ordningen spelar ingen roll.",
+"$\\binom{52}{5} = 2\\,598\\,960$."
+],
+"tg": [
+[
+"komb"
+],
+[
+"binom"
+]
+]
+},
+{
+"id": "ko4",
+"l": "C",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "En kommitté med 4 personer ska väljas bland 6 män och 5 kvinnor. Hur många kommittéer har minst en kvinna?",
+"ans": 315,
+"tol": 0,
+"unit": "kommittéer",
+"steps": [
+"Räkna med komplementet: alla kommittéer minus de utan kvinnor.",
+"Alla: $\\binom{11}{4} = 330$. Bara män: $\\binom{6}{4} = 15$.",
+"$330 - 15 = 315$."
+],
+"tg": [
+[
+"kompl"
+],
+[
+"binom"
+],
+[]
+]
+},
+{
+"id": "ko5",
+"l": "C",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "Hur många pokerhänder med 5 kort innehåller exakt tre ess?",
+"ans": 4512,
+"tol": 0,
+"unit": "händer",
+"steps": [
+"Tre av de fyra essen: $\\binom{4}{3} = 4$.",
+"Två kort bland de 48 som inte är ess: $\\binom{48}{2} = 1\\,128$.",
+"$4 \\cdot 1\\,128 = 4\\,512$."
+],
+"tg": [
+[
+"binom"
+],
+[
+"binom"
+],
+[
+"mult"
+]
+]
+},
+{
+"id": "ko6",
+"l": "C",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "Tolv personer träffas och alla skakar hand med alla andra exakt en gång. Hur många handskakningar blir det?",
+"ans": 66,
+"tol": 0,
+"unit": "handskakningar",
+"steps": [
+"En handskakning är ett val av 2 personer av 12.",
+"$\\binom{12}{2} = \\dfrac{12 \\cdot 11}{2} = 66$."
+],
+"tg": [
+[],
+[
+"mult",
+"binom"
+]
+]
+},
+{
+"id": "ko7",
+"l": "C",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "Hur många diagonaler har en konvex tiohörning?",
+"ans": 35,
+"tol": 0,
+"unit": "diagonaler",
+"steps": [
+"Sträckor mellan två hörn: $\\binom{10}{2} = 45$.",
+"10 av dem är sidor: $45 - 10 = 35$."
+],
+"tg": [
+[
+"binom"
+],
+[
+"diag"
+]
+]
+},
+{
+"id": "ko8",
+"l": "C",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "Beräkna $\\binom{8}{3} + \\binom{8}{4}$ med hjälp av Pascals triangel.",
+"ans": 126,
+"tol": 0,
+"unit": "",
+"steps": [
+"Pascals regel: $\\binom{n}{k} + \\binom{n}{k+1} = \\binom{n+1}{k+1}$.",
+"$\\binom{8}{3} + \\binom{8}{4} = \\binom{9}{4} = 126$."
+],
+"tg": [
+[
+"binom",
+"pascal"
+],
+[
+"binom"
+]
+]
+},
+{
+"id": "ko9",
+"l": "C",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "Hur många pokerhänder är färg, det vill säga 5 kort i samma färg? Räkna med alla sådana händer, även färgstegar.",
+"ans": 5148,
+"tol": 0,
+"unit": "händer",
+"steps": [
+"Välj färg: 4 sätt.",
+"Välj 5 av färgens 13 kort: $\\binom{13}{5} = 1\\,287$.",
+"$4 \\cdot 1\\,287 = 5\\,148$."
+],
+"tg": [
+[],
+[
+"komb",
+"binom"
+],
+[
+"mult"
+]
+]
+},
+{
+"id": "ko10",
+"l": "A",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "Tio personer ska delas in i två grupper med fem i varje. Grupperna har inga namn. På hur många sätt kan det göras?",
+"ans": 126,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"Välj den ena gruppen: $\\binom{10}{5} = 252$.",
+"Grupperna saknar namn, så varje uppdelning räknas 2 gånger.",
+"$252 / 2 = 126$."
+],
+"tg": [
+[
+"binom"
+],
+[
+"grupper"
+],
+[]
+]
+},
+{
+"id": "ko11",
+"l": "A",
+"t": "KOM",
+"ty": "num",
+"calc": true,
+"q": "Hur många pokerhänder innehåller exakt ett par (två kort med samma valör, och de tre andra korten har olika valörer som också skiljer sig från parets)?",
+"ans": 1098240,
+"tol": 0,
+"unit": "händer",
+"steps": [
+"Parets valör: 13 sätt. Parets färger: $\\binom{4}{2} = 6$.",
+"Tre andra valörer: $\\binom{12}{3} = 220$. En färg till var: $4^3 = 64$.",
+"$13 \\cdot 6 \\cdot 220 \\cdot 64 = 1\\,098\\,240$."
+],
+"tg": [
+[
+"binom"
+],
+[
+"binom"
+],
+[
+"mult"
+]
+]
+},
+{
+"id": "ko12",
+"l": "E",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "En glassbar har 7 smaker. På hur många sätt kan man välja 2 olika smaker till en strut, om ordningen inte spelar roll?",
+"ans": 21,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"Ordningen spelar ingen roll: $\\binom{7}{2}$.",
+"$\\binom{7}{2} = \\dfrac{7 \\cdot 6}{2} = 21$."
+],
+"tg": [
+[
+"komb",
+"binom"
+],
+[
+"mult",
+"binom"
+]
+]
+},
+{
+"id": "ko13",
+"l": "E",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "En klass har 25 elever. På hur många sätt kan man välja 2 elever till elevrådet?",
+"ans": 300,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"De två har samma uppdrag, så ordningen spelar ingen roll.",
+"$\\binom{25}{2} = \\dfrac{25 \\cdot 24}{2} = 300$."
+],
+"tg": [
+[
+"komb"
+],
+[
+"mult",
+"binom"
+]
+]
+},
+{
+"id": "ko14",
+"l": "E",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "Beräkna $\\binom{20}{18}$.",
+"ans": 190,
+"tol": 0,
+"unit": "",
+"steps": [
+"Symmetri: $\\binom{20}{18} = \\binom{20}{2}$.",
+"$\\binom{20}{2} = \\dfrac{20 \\cdot 19}{2} = 190$."
+],
+"tg": [
+[
+"binom",
+"sym"
+],
+[
+"mult",
+"binom"
+]
+]
+},
+{
+"id": "ko15",
+"l": "E",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "En pizzeria har 9 tillbehör. Hur många olika pizzor med exakt 3 tillbehör kan man beställa?",
+"ans": 84,
+"tol": 0,
+"unit": "pizzor",
+"steps": [
+"Ordningen på tillbehören spelar ingen roll: $\\binom{9}{3}$.",
+"$\\binom{9}{3} = \\dfrac{9 \\cdot 8 \\cdot 7}{3 \\cdot 2 \\cdot 1} = 84$."
+],
+"tg": [
+[
+"binom"
+],
+[
+"mult",
+"binom"
+]
+]
+},
+{
+"id": "ko16",
+"l": "C",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "Ett lag med 5 spelare ska tas ut bland 8 tjejer och 6 killar. Laget ska ha 3 tjejer och 2 killar. Hur många lag finns det?",
+"ans": 840,
+"tol": 0,
+"unit": "lag",
+"steps": [
+"Tjejerna: $\\binom{8}{3} = 56$. Killarna: $\\binom{6}{2} = 15$.",
+"Multiplikationsprincipen: $56 \\cdot 15 = 840$."
+],
+"tg": [
+[
+"binom"
+],
+[
+"mult",
+"lika"
+]
+]
+},
+{
+"id": "ko17",
+"l": "C",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "Ett lag med 5 spelare ska tas ut bland 8 tjejer och 6 killar. Hur många lag har högst en kille?",
+"ans": 476,
+"tol": 0,
+"unit": "lag",
+"steps": [
+"Högst en kille betyder 0 eller 1 kille.",
+"0 killar: $\\binom{8}{5} = 56$.",
+"1 kille: $\\binom{8}{4} \\cdot \\binom{6}{1} = 70 \\cdot 6 = 420$.",
+"$56 + 420 = 476$."
+],
+"tg": [
+[],
+[
+"binom"
+],
+[
+"mult",
+"binom"
+],
+[
+"add"
+]
+]
+},
+{
+"id": "ko18",
+"l": "C",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "På ett prov ska man svara på 8 av 10 frågor, och fråga 1 och 2 är obligatoriska. På hur många sätt kan man välja frågor?",
+"ans": 28,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"Fråga 1 och 2 är redan valda.",
+"Välj 6 av de 8 andra: $\\binom{8}{6} = \\binom{8}{2} = 28$."
+],
+"tg": [
+[],
+[
+"komb",
+"binom"
+]
+]
+},
+{
+"id": "ko19",
+"l": "C",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "Tolv punkter ligger på en cirkel. Hur många trianglar har sina hörn i tre av punkterna?",
+"ans": 220,
+"tol": 0,
+"unit": "trianglar",
+"steps": [
+"Tre punkter på en cirkel ligger aldrig på en linje, så varje val ger en triangel.",
+"$\\binom{12}{3} = \\dfrac{12 \\cdot 11 \\cdot 10}{6} = 220$."
+],
+"tg": [
+[],
+[
+"mult",
+"binom"
+]
+]
+},
+{
+"id": "ko20",
+"l": "C",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "I ett rutnät går man från $(0, 0)$ till $(5, 3)$. Varje steg går ett steg åt höger eller ett steg uppåt. Hur många vägar finns det?",
+"ans": 56,
+"tol": 0,
+"unit": "vägar",
+"steps": [
+"Varje väg har 8 steg: 5 åt höger och 3 uppåt.",
+"Välj vilka 3 steg som går uppåt: $\\binom{8}{3} = 56$."
+],
+"tg": [
+[
+"rutnat"
+],
+[
+"binom",
+"rutnat"
+]
+]
+},
+{
+"id": "ko21",
+"l": "C",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "På en fest skakade alla gäster hand med alla andra exakt en gång. Det blev 78 handskakningar. Hur många gäster var det?",
+"ans": 13,
+"tol": 0,
+"unit": "gäster",
+"steps": [
+"$n$ gäster ger $\\binom{n}{2} = \\dfrac{n(n-1)}{2}$ handskakningar.",
+"$\\dfrac{n(n-1)}{2} = 78$ ger $n^2 - n - 156 = 0$.",
+"$n = 13$ eller $n = -12$. Positivt: $n = 13$."
+],
+"tg": [
+[
+"binom"
+],
+[
+"ekv"
+],
+[]
+]
+},
+{
+"id": "ko22",
+"l": "C",
+"t": "KOM",
+"ty": "num",
+"calc": true,
+"q": "Hur många pokerhänder med 5 kort innehåller minst ett ess?",
+"ans": 886656,
+"tol": 0,
+"unit": "händer",
+"steps": [
+"Räkna med komplementet: alla händer minus händerna utan ess.",
+"Alla: $\\binom{52}{5} = 2\\,598\\,960$. Utan ess: $\\binom{48}{5} = 1\\,712\\,304$.",
+"$2\\,598\\,960 - 1\\,712\\,304 = 886\\,656$."
+],
+"tg": [
+[
+"kompl"
+],
+[
+"binom"
+],
+[]
+]
+},
+{
+"id": "ko23",
+"l": "C",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "Hur många pokerhänder är fyrtal, det vill säga innehåller fyra kort av samma valör?",
+"ans": 624,
+"tol": 0,
+"unit": "händer",
+"steps": [
+"Fyrtalets valör: 13 sätt. Alla fyra korten är med.",
+"Femte kortet: 48 sätt.",
+"$13 \\cdot 48 = 624$."
+],
+"tg": [
+[],
+[],
+[
+"mult"
+]
+]
+},
+{
+"id": "ko24",
+"l": "C",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "Hur många pokerhänder är kåk, det vill säga tre kort av en valör och två kort av en annan?",
+"ans": 3744,
+"tol": 0,
+"unit": "händer",
+"steps": [
+"Tretalet: valör 13 sätt, färger $\\binom{4}{3} = 4$.",
+"Paret: valör 12 sätt, färger $\\binom{4}{2} = 6$.",
+"$13 \\cdot 4 \\cdot 12 \\cdot 6 = 3\\,744$."
+],
+"tg": [
+[
+"binom"
+],
+[
+"binom"
+],
+[
+"mult"
+]
+]
+},
+{
+"id": "ko25",
+"l": "C",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "I lotto väljer man 7 nummer av 35, och sedan dras 7 vinstnummer. Hur många av alla möjliga rader har exakt 5 rätt?",
+"ans": 7938,
+"tol": 0,
+"unit": "rader",
+"steps": [
+"5 av de 7 vinstnumren: $\\binom{7}{5} = 21$.",
+"2 av de 28 andra numren: $\\binom{28}{2} = 378$.",
+"$21 \\cdot 378 = 7\\,938$."
+],
+"tg": [
+[
+"binom"
+],
+[
+"binom"
+],
+[
+"mult"
+]
+]
+},
+{
+"id": "ko26",
+"l": "C",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "En pizzeria har 9 tillbehör. Hur många pizzor med högst 2 tillbehör kan man beställa? Räkna med pizzan utan tillbehör.",
+"ans": 46,
+"tol": 0,
+"unit": "pizzor",
+"steps": [
+"Högst 2 tillbehör: 0, 1 eller 2.",
+"$\\binom{9}{0} + \\binom{9}{1} + \\binom{9}{2} = 1 + 9 + 36 = 46$."
+],
+"tg": [
+[],
+[
+"add",
+"binom"
+]
+]
+},
+{
+"id": "ko27",
+"l": "C",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "Bestäm heltalet $n \\geq 5$ som uppfyller $\\binom{n}{3} = \\binom{n}{5}$.",
+"ans": 8,
+"tol": 0,
+"unit": "",
+"steps": [
+"Symmetri: $\\binom{n}{k} = \\binom{n}{n-k}$.",
+"Då är $\\binom{n}{3} = \\binom{n}{5}$ när $5 = n - 3$.",
+"$n = 8$. Kontroll: $\\binom{8}{3} = \\binom{8}{5} = 56$."
+],
+"tg": [
+[
+"binom",
+"sym"
+],
+[
+"binom"
+],
+[
+"binom"
+]
+]
+},
+{
+"id": "ko28",
+"l": "A",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "Tolv personer ska delas in i tre grupper med fyra personer i varje. Grupperna har inga namn. På hur många sätt kan det göras?",
+"ans": 5775,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"Om grupperna hade namn: $\\binom{12}{4} \\cdot \\binom{8}{4} \\cdot \\binom{4}{4} = 495 \\cdot 70 \\cdot 1 = 34\\,650$.",
+"Utan namn räknas varje uppdelning $3! = 6$ gånger.",
+"$34\\,650 / 6 = 5\\,775$."
+],
+"tg": [
+[
+"mult",
+"binom",
+"grupper"
+],
+[
+"fak",
+"grupper"
+],
+[]
+]
+},
+{
+"id": "ko29",
+"l": "A",
+"t": "KOM",
+"ty": "num",
+"calc": true,
+"q": "Hur många pokerhänder innehåller två par, alltså två kort av en valör, två av en annan och ett femte kort av en tredje valör?",
+"ans": 123552,
+"tol": 0,
+"unit": "händer",
+"steps": [
+"Parens två valörer: $\\binom{13}{2} = 78$.",
+"Färger till paren: $\\binom{4}{2}^2 = 36$.",
+"Femte kortet: en av 11 valörer och 4 färger, $11 \\cdot 4 = 44$.",
+"$78 \\cdot 36 \\cdot 44 = 123\\,552$."
+],
+"tg": [
+[
+"binom"
+],
+[
+"binom"
+],
+[
+"mult"
+],
+[
+"mult"
+]
+]
+},
+{
+"id": "ko30",
+"l": "A",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "En konvex polygon har 54 diagonaler. Hur många hörn har den?",
+"ans": 12,
+"tol": 0,
+"unit": "hörn",
+"steps": [
+"Antalet diagonaler är $\\binom{n}{2} - n = \\dfrac{n(n-3)}{2}$.",
+"$\\dfrac{n(n-3)}{2} = 54$ ger $n^2 - 3n - 108 = 0$.",
+"$n = 12$ eller $n = -9$. Positivt: $n = 12$."
+],
+"tg": [
+[
+"binom",
+"diag"
+],
+[
+"ekv"
+],
+[]
+]
+},
+{
+"id": "ko31",
+"l": "A",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "Åtta punkter ligger i ett plan. Fyra av dem ligger på samma linje, och i övrigt ligger inga tre på samma linje. Hur många olika linjer går genom minst två av punkterna?",
+"ans": 23,
+"tol": 0,
+"unit": "linjer",
+"steps": [
+"Om inga tre låg på en linje: $\\binom{8}{2} = 28$ linjer.",
+"De fyra punkterna på samma linje bildar $\\binom{4}{2} = 6$ par, men bara 1 linje.",
+"$28 - 6 + 1 = 23$."
+],
+"tg": [
+[
+"binom"
+],
+[
+"binom"
+],
+[
+"add"
+]
+]
+},
+{
+"id": "ko32",
+"l": "A",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "Hur många pokerhänder är stege, alltså fem valörer i följd (till exempel 5, 6, 7, 8, 9)? Ess får vara lågt (ess, 2, 3, 4, 5) och högt (10, knekt, dam, kung, ess), och stegar i samma färg räknas med.",
+"ans": 10240,
+"tol": 0,
+"unit": "händer",
+"steps": [
+"Lägsta valören är ess, 2, ..., eller 10: 10 möjligheter.",
+"Varje kort har 4 färger: $4^5 = 1\\,024$.",
+"$10 \\cdot 1\\,024 = 10\\,240$."
+],
+"tg": [
+[],
+[],
+[
+"mult"
+]
+]
+},
+{
+"id": "ko33",
+"l": "A",
+"t": "KOM",
+"ty": "open",
+"calc": false,
+"q": "Bevisa med ett kombinatoriskt resonemang att $\\binom{n}{k} = \\binom{n-1}{k-1} + \\binom{n-1}{k}$, och förklara vad sambandet betyder i Pascals triangel.",
+"steps": [
+"$\\binom{n}{k}$ är antalet sätt att välja $k$ av $n$ personer.",
+"Peka ut en person, Anna. Anna med: välj $k-1$ av de $n-1$ andra, $\\binom{n-1}{k-1}$ sätt.",
+"Anna inte med: välj $k$ av de $n-1$ andra, $\\binom{n-1}{k}$ sätt.",
+"Fallen utesluter varandra, så summan är $\\binom{n}{k}$. I Pascals triangel: varje tal är summan av de två talen snett ovanför."
+],
+"p": [
+"Tolkar $\\binom{n}{k}$ som antalet sätt att välja $k$ av $n$",
+"Delar upp i två fall efter om en viss person är med eller inte, med $\\binom{n-1}{k-1}$ och $\\binom{n-1}{k}$ sätt",
+"Använder additionsprincipen och kopplar sambandet till Pascals triangel"
+],
+"tg": [
+[
+"binom"
+],
+[
+"binom"
+],
+[
+"binom"
+],
+[
+"add",
+"binom",
+"pascal"
+]
+]
+},
+{
+"id": "ko34",
+"l": "C",
+"t": "KOM",
+"ty": "open",
+"calc": false,
+"q": "En elev räknar antalet sätt att välja en grupp med 3 personer bland 10 som $10 \\cdot 9 \\cdot 8 = 720$. Förklara vad eleven har gjort fel och vad som är rätt svar.",
+"steps": [
+"$10 \\cdot 9 \\cdot 8 = 720$ räknar ordnade val, alltså permutationer.",
+"Varje grupp räknas då $3! = 6$ gånger, till exempel ABC, ACB, BAC, BCA, CAB och CBA.",
+"Rätt svar: $\\binom{10}{3} = \\dfrac{720}{6} = 120$."
+],
+"p": [
+"Förklarar att eleven har räknat med ordning, alltså permutationer",
+"Förklarar att varje grupp då räknas $3! = 6$ gånger",
+"Ger rätt svar: $\\binom{10}{3} = 720/6 = 120$"
+],
+"tg": [
+[
+"mult"
+],
+[
+"fak"
+],
+[
+"binom"
+]
+]
+},
+{
+"id": "ko35",
+"l": "A",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "Ett rutnät har 4 rader och 6 kolumner med rutor. Hur många rektanglar av alla storlekar finns det i rutnätet?",
+"ans": 210,
+"tol": 0,
+"unit": "rektanglar",
+"steps": [
+"En rektangel bestäms av 2 vågräta och 2 lodräta linjer.",
+"Det finns 5 vågräta linjer: $\\binom{5}{2} = 10$.",
+"Det finns 7 lodräta linjer: $\\binom{7}{2} = 21$.",
+"$10 \\cdot 21 = 210$."
+],
+"tg": [
+[],
+[
+"binom"
+],
+[
+"binom"
+],
+[
+"mult"
+]
+]
+},
+{
+"id": "ko36",
+"l": "A",
+"t": "KOM",
+"ty": "num",
+"calc": true,
+"q": "Hur många pokerhänder innehåller minst ett kort i varje färg?",
+"ans": 685464,
+"tol": 0,
+"unit": "händer",
+"steps": [
+"5 kort i 4 färger: en färg har 2 kort och de andra 1 kort var.",
+"Färgen med 2 kort: 4 sätt, och korten: $\\binom{13}{2} = 78$.",
+"Ett kort i var och en av de tre andra färgerna: $13^3 = 2\\,197$.",
+"$4 \\cdot 78 \\cdot 2\\,197 = 685\\,464$."
+],
+"tg": [
+[],
+[
+"binom"
+],
+[],
+[
+"mult"
+]
+]
+},
+{
+"id": "ko37",
+"l": "C",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "En kommitté med 5 personer väljs bland 7 kvinnor och 6 män. Hur många kommittéer har fler kvinnor än män?",
+"ans": 756,
+"tol": 0,
+"unit": "kommittéer",
+"steps": [
+"Fler kvinnor betyder 3, 4 eller 5 kvinnor.",
+"3 kvinnor: $\\binom{7}{3}\\binom{6}{2} = 35 \\cdot 15 = 525$.",
+"4 kvinnor: $\\binom{7}{4}\\binom{6}{1} = 35 \\cdot 6 = 210$.",
+"5 kvinnor: $\\binom{7}{5} = 21$.",
+"$525 + 210 + 21 = 756$."
+],
+"tg": [
+[],
+[
+"mult",
+"binom"
+],
+[
+"mult",
+"binom"
+],
+[
+"binom"
+],
+[
+"add"
+]
+]
+},
+{
+"id": "ko38",
+"l": "A",
+"t": "KOM",
+"ty": "num",
+"calc": false,
+"q": "I ett rutnät går man från $(0, 0)$ till $(6, 4)$ med steg åt höger eller uppåt. Hur många vägar går inte genom punkten $(2, 2)$?",
+"ans": 120,
+"tol": 0,
+"unit": "vägar",
+"steps": [
+"Alla vägar: 10 steg varav 4 uppåt, $\\binom{10}{4} = 210$.",
+"Genom $(2, 2)$: dit $\\binom{4}{2} = 6$ vägar, därifrån 4 höger och 2 upp, $\\binom{6}{2} = 15$ vägar.",
+"Genom punkten: $6 \\cdot 15 = 90$.",
+"Inte genom punkten: $210 - 90 = 120$."
+],
+"tg": [
+[
+"binom",
+"rutnat"
+],
+[
+"binom",
+"rutnat"
+],
+[
+"mult"
+],
+[]
+]
+},
+{
+"id": "re2",
+"l": "C",
+"t": "KOM",
+"ty": "open",
+"calc": false,
+"q": "Vad är skillnaden mellan en permutation och en kombination? Ge ett exempel på vardera och förklara sambandet mellan $P(n,k)$ och $\\binom{n}{k}$.",
+"steps": [
+"Permutation: ordningen spelar roll. Kombination: ordningen spelar ingen roll.",
+"Ordförande, sekreterare och kassör bland 10: $10 \\cdot 9 \\cdot 8 = 720$. En grupp om 3: $\\binom{10}{3} = 120$.",
+"Varje grupp om $k$ kan ordnas på $k!$ sätt: $\\binom{n}{k} = \\dfrac{P(n,k)}{k!}$. Kontroll: $720 / 6 = 120$."
+],
+"p": [
+"Förklarar att ordningen spelar roll vid permutation men inte vid kombination",
+"Ger ett exempel på vardera",
+"Förklarar sambandet $\\binom{n}{k} = \\frac{P(n,k)}{k!}$ (varje grupp kan ordnas på $k!$ sätt)"
+],
+"tg": [
+[
+"perm",
+"komb"
+],
+[
+"mult",
+"binom"
+],
+[
+"fak",
+"perm",
+"binom"
+]
+]
+},
+{
+"id": "bi1",
+"l": "E",
+"t": "BIN",
+"ty": "num",
+"calc": false,
+"q": "Vilken koefficient har $x^3$ i utvecklingen av $(x+2)^5$?",
+"ans": 40,
+"tol": 0,
+"unit": "",
+"steps": [
+"Allmän term: $\\binom{5}{k} x^{5-k} 2^k$.",
+"$x^3$ ger $k = 2$: $\\binom{5}{2} \\cdot 2^2 = 10 \\cdot 4 = 40$."
+],
+"tg": [
+[
+"binom",
+"allm"
+],
+[
+"mult",
+"binom"
+]
+]
+},
+{
+"id": "bi2",
+"l": "C",
+"t": "BIN",
+"ty": "num",
+"calc": false,
+"q": "Vilken koefficient har $x^2$ i utvecklingen av $(2x - 1)^6$?",
+"ans": 60,
+"tol": 0,
+"unit": "",
+"steps": [
+"Allmän term: $\\binom{6}{k}(2x)^{6-k}(-1)^k$.",
+"$x^2$ kräver $6 - k = 2$, alltså $k = 4$.",
+"$\\binom{6}{4} \\cdot 2^2 \\cdot (-1)^4 = 15 \\cdot 4 = 60$."
+],
+"tg": [
+[
+"binom",
+"allm"
+],
+[],
+[
+"mult",
+"binom"
+]
+]
+},
+{
+"id": "bi3",
+"l": "C",
+"t": "BIN",
+"ty": "num",
+"calc": false,
+"q": "Vilken koefficient har $x^4$ i utvecklingen av $(x - 3)^7$?",
+"ans": -945,
+"tol": 0,
+"unit": "",
+"steps": [
+"Allmän term: $\\binom{7}{k}x^{7-k}(-3)^k$.",
+"$x^4$ kräver $k = 3$.",
+"$\\binom{7}{3} \\cdot (-3)^3 = 35 \\cdot (-27) = -945$."
+],
+"tg": [
+[
+"binom",
+"allm"
+],
+[],
+[
+"binom"
+]
+]
+},
+{
+"id": "bi4",
+"l": "C",
+"t": "BIN",
+"ty": "num",
+"calc": false,
+"q": "Beräkna $\\binom{8}{0} + \\binom{8}{1} + \\dots + \\binom{8}{8}$.",
+"ans": 256,
+"tol": 0,
+"unit": "",
+"steps": [
+"Sätt $x = y = 1$ i binomialsatsen för $(x+y)^8$.",
+"$\\sum_{k=0}^{8} \\binom{8}{k} = (1+1)^8 = 2^8 = 256$."
+],
+"tg": [
+[],
+[
+"binom"
+]
+]
+},
+{
+"id": "bi5",
+"l": "A",
+"t": "BIN",
+"ty": "num",
+"calc": false,
+"q": "Bestäm konstanttermen i utvecklingen av $\\left(x + \\dfrac{1}{x}\\right)^6$.",
+"ans": 20,
+"tol": 0,
+"unit": "",
+"steps": [
+"Allmän term: $\\binom{6}{k} x^{6-k} \\cdot x^{-k} = \\binom{6}{k} x^{6-2k}$.",
+"Konstant term: $6 - 2k = 0$, alltså $k = 3$.",
+"$\\binom{6}{3} = 20$."
+],
+"tg": [
+[
+"binom",
+"allm"
+],
+[
+"konst"
+],
+[
+"binom"
+]
+]
+},
+{
+"id": "bi6",
+"l": "A",
+"t": "BIN",
+"ty": "open",
+"calc": false,
+"q": "Förklara med ett kombinatoriskt resonemang varför koefficienterna i $(x+y)^n$ är $\\binom{n}{k}$, och varför $\\binom{n}{k} = \\binom{n}{n-k}$.",
+"steps": [
+"I $(x+y)(x+y)\\cdots(x+y)$ väljer man $x$ eller $y$ ur var och en av de $n$ parenteserna.",
+"$x^{n-k}y^k$ fås när $y$ väljs i $k$ av parenteserna: $\\binom{n}{k}$ sätt.",
+"Att välja $k$ parenteser för $y$ är samma sak som att välja $n-k$ för $x$, så $\\binom{n}{k} = \\binom{n}{n-k}$."
+],
+"p": [
+"Beskriver att man väljer $x$ eller $y$ ur varje parentes",
+"Kopplar termen $x^{n-k}y^k$ till att välja $k$ av $n$ parenteser, vilket ger $\\binom{n}{k}$",
+"Förklarar att att välja $k$ parenteser för $y$ är samma som att välja $n-k$ för $x$"
+],
+"tg": [
+[],
+[
+"binom"
+],
+[
+"binom"
+]
+]
+},
+{
+"id": "bi7",
+"l": "C",
+"t": "BIN",
+"ty": "num",
+"calc": false,
+"q": "Bestäm konstanttermen i utvecklingen av $\\left(2x - \\dfrac{1}{x}\\right)^6$.",
+"ans": -160,
+"tol": 0,
+"unit": "",
+"steps": [
+"Allmän term: $\\binom{6}{k}(2x)^{6-k}\\left(-\\dfrac{1}{x}\\right)^k$.",
+"Förenkla: $\\binom{6}{k} 2^{6-k} (-1)^k x^{6-2k}$.",
+"Konstant term: $6 - 2k = 0$, alltså $k = 3$.",
+"$\\binom{6}{3} \\cdot 2^3 \\cdot (-1)^3 = 20 \\cdot 8 \\cdot (-1) = -160$."
+],
+"tg": [
+[
+"binom",
+"allm"
+],
+[
+"binom"
+],
+[
+"konst"
+],
+[
+"mult",
+"binom"
+]
+]
+},
+{
+"id": "bi8",
+"l": "C",
+"t": "BIN",
+"ty": "num",
+"calc": false,
+"q": "Bestäm koefficienten för $x^3$ i utvecklingen av $(3 - 2x)^5$.",
+"ans": -720,
+"tol": 0,
+"unit": "",
+"steps": [
+"Allmän term: $\\binom{5}{k} 3^{5-k}(-2x)^k$.",
+"$x^3$ kräver $k = 3$.",
+"$\\binom{5}{3} \\cdot 3^2 \\cdot (-2)^3 = 10 \\cdot 9 \\cdot (-8) = -720$."
+],
+"tg": [
+[
+"binom",
+"allm"
+],
+[],
+[
+"mult",
+"binom"
+]
+]
+},
+{
+"id": "bi9",
+"l": "C",
+"t": "BIN",
+"ty": "num",
+"calc": false,
+"q": "Beräkna $1{,}01^5$ med binomialsatsen. Svara med fyra decimaler.",
+"ans": 1.051,
+"tol": 5e-05,
+"unit": "",
+"steps": [
+"$1{,}01^5 = (1 + 0{,}01)^5 = \\sum_{k=0}^{5} \\binom{5}{k} \\cdot 0{,}01^k$.",
+"De första termerna: $1 + 5 \\cdot 0{,}01 + 10 \\cdot 0{,}0001 + 10 \\cdot 0{,}000001$.",
+"$= 1 + 0{,}05 + 0{,}001 + 0{,}00001 \\approx 1{,}0510$. Resten är för små för att påverka."
+],
+"show": "1,0510",
+"tg": [
+[
+"add",
+"binom"
+],
+[
+"mult",
+"add"
+],
+[
+"add",
+"rest"
+]
+]
+},
+{
+"id": "bi10",
+"l": "C",
+"t": "BIN",
+"ty": "num",
+"calc": false,
+"q": "Bestäm koefficienten för $x^2y^3$ i utvecklingen av $(x + 2y)^5$.",
+"ans": 80,
+"tol": 0,
+"unit": "",
+"steps": [
+"Allmän term: $\\binom{5}{k} x^{5-k}(2y)^k$.",
+"$x^2y^3$ kräver $k = 3$.",
+"$\\binom{5}{3} \\cdot 2^3 = 10 \\cdot 8 = 80$."
+],
+"tg": [
+[
+"binom",
+"allm"
+],
+[],
+[
+"mult",
+"binom"
+]
+]
+},
+{
+"id": "bi11",
+"l": "C",
+"t": "BIN",
+"ty": "num",
+"calc": false,
+"q": "I utvecklingen av $(1 + x)^n$ är koefficienten för $x^2$ lika med 45. Bestäm $n$.",
+"ans": 10,
+"tol": 0,
+"unit": "",
+"steps": [
+"Koefficienten för $x^2$ är $\\binom{n}{2} = \\dfrac{n(n-1)}{2}$.",
+"$\\dfrac{n(n-1)}{2} = 45$ ger $n^2 - n - 90 = 0$.",
+"$n = 10$ eller $n = -9$. Positivt: $n = 10$."
+],
+"tg": [
+[
+"binom"
+],
+[
+"ekv"
+],
+[]
+]
+},
+{
+"id": "bi12",
+"l": "A",
+"t": "BIN",
+"ty": "num",
+"calc": false,
+"q": "Bestäm koefficienten för $x^3$ i utvecklingen av $(1 + x)^5(1 - x)^3$.",
+"ans": -6,
+"tol": 0,
+"unit": "",
+"steps": [
+"Eftersom $(1+x)(1-x) = 1 - x^2$ är $(1+x)^5(1-x)^3 = (1+x)^2(1 - x^2)^3$.",
+"$(1 - x^2)^3 = 1 - 3x^2 + 3x^4 - x^6$ och $(1+x)^2 = 1 + 2x + x^2$.",
+"$x^3$ fås bara som $2x \\cdot (-3x^2) = -6x^3$.",
+"Koefficienten är $-6$."
+],
+"tg": [
+[],
+[
+"add"
+],
+[],
+[]
+]
+},
+{
+"id": "bi13",
+"l": "A",
+"t": "BIN",
+"ty": "num",
+"calc": false,
+"q": "Beräkna $\\binom{10}{0} + \\binom{10}{2} + \\dots + \\binom{10}{10}$, alltså summan av $\\binom{10}{k}$ för alla jämna $k$.",
+"ans": 512,
+"tol": 0,
+"unit": "",
+"steps": [
+"$(1+1)^{10}$: summan av alla $\\binom{10}{k}$ är $2^{10} = 1\\,024$.",
+"$(1-1)^{10} = 0$: summan med jämna $k$ är lika med summan med udda $k$.",
+"Jämna $k$ ger hälften: $1\\,024 / 2 = 512$."
+],
+"tg": [
+[
+"binom"
+],
+[
+"lika"
+],
+[]
+]
+},
+{
+"id": "bi14",
+"l": "A",
+"t": "BIN",
+"ty": "num",
+"calc": false,
+"q": "Bestäm konstanttermen i utvecklingen av $\\left(x^2 + \\dfrac{2}{x}\\right)^9$.",
+"ans": 5376,
+"tol": 0,
+"unit": "",
+"steps": [
+"Allmän term: $\\binom{9}{k}(x^2)^{9-k}\\left(\\dfrac{2}{x}\\right)^k$.",
+"Förenkla: $\\binom{9}{k} 2^k x^{18-3k}$.",
+"Konstant term: $18 - 3k = 0$, alltså $k = 6$.",
+"$\\binom{9}{6} \\cdot 2^6 = 84 \\cdot 64 = 5\\,376$."
+],
+"tg": [
+[
+"binom",
+"allm"
+],
+[
+"binom"
+],
+[
+"konst"
+],
+[
+"mult",
+"binom"
+]
+]
+},
+{
+"id": "bi15",
+"l": "A",
+"t": "BIN",
+"ty": "open",
+"calc": false,
+"q": "Visa att $\\sum_{k=0}^{n} (-1)^k \\binom{n}{k} = 0$ för $n \\geq 1$. Vad säger det om delmängderna till en mängd med $n$ element?",
+"steps": [
+"Sätt $x = 1$ och $y = -1$ i binomialsatsen: $(1 - 1)^n = \\sum_{k=0}^{n} \\binom{n}{k}(-1)^k$.",
+"Vänster led är $0^n = 0$ när $n \\geq 1$.",
+"Termerna med jämnt $k$ är positiva och med udda $k$ negativa, så summorna är lika stora.",
+"En mängd med $n \\geq 1$ element har lika många delmängder med jämnt som med udda antal element."
+],
+"p": [
+"Sätter in $x = 1$ och $y = -1$ i binomialsatsen",
+"Konstaterar att $(1-1)^n = 0$ för $n \\geq 1$",
+"Tolkar resultatet: lika många delmängder med jämnt som med udda antal element"
+],
+"tg": [
+[
+"binom"
+],
+[],
+[
+"lika"
+],
+[
+"lika",
+"delm"
+]
+]
+},
+{
+"id": "bi16",
+"l": "C",
+"t": "BIN",
+"ty": "num",
+"calc": false,
+"q": "Vilket är det största talet i rad 12 i Pascals triangel, alltså bland $\\binom{12}{0}, \\binom{12}{1}, \\dots, \\binom{12}{12}$?",
+"ans": 924,
+"tol": 0,
+"unit": "",
+"steps": [
+"Talen växer mot mitten, så det största är $\\binom{12}{6}$.",
+"$\\binom{12}{6} = \\dfrac{12 \\cdot 11 \\cdot 10 \\cdot 9 \\cdot 8 \\cdot 7}{6!} = 924$."
+],
+"tg": [
+[
+"binom"
+],
+[
+"mult",
+"fak",
+"binom"
+]
+]
+},
+{
+"id": "la1",
+"l": "E",
+"t": "LAD",
+"ty": "num",
+"calc": false,
+"q": "Hur många personer måste det minst vara i ett rum för att det säkert ska finnas två som fyller år samma månad?",
+"ans": 13,
+"tol": 0,
+"unit": "personer",
+"steps": [
+"Lådor: 12 månader. Föremål: personerna.",
+"12 personer kan fylla år i olika månader.",
+"Med 13 personer måste två dela månad: 13."
+],
+"tg": [
+[
+"lada"
+],
+[
+"lika"
+],
+[]
+]
+},
+{
+"id": "la2",
+"l": "C",
+"t": "LAD",
+"ty": "num",
+"calc": false,
+"q": "I en påse ligger 5 röda, 7 blå och 8 gröna strumpor. Du drar i mörker. Hur många måste du minst dra för att säkert få två av samma färg?",
+"ans": 4,
+"tol": 0,
+"unit": "strumpor",
+"steps": [
+"Lådor: 3 färger.",
+"Värsta fallet: 3 strumpor i olika färger.",
+"Nästa strumpa ger ett par: $3 + 1 = 4$."
+],
+"tg": [
+[
+"lada"
+],
+[
+"lika",
+"varst"
+],
+[
+"add"
+]
+]
+},
+{
+"id": "la3",
+"l": "C",
+"t": "LAD",
+"ty": "num",
+"calc": false,
+"q": "50 personer är samlade. Hur många av dem kan man garantera fyller år samma månad? Ange det största antal som alltid gäller.",
+"ans": 5,
+"tol": 0,
+"unit": "personer",
+"steps": [
+"Lådor: 12 månader. Föremål: 50 personer.",
+"Om varje månad hade högst 4 personer räcker det bara till $12 \\cdot 4 = 48 < 50$.",
+"Någon månad har minst $\\lceil 50/12 \\rceil = 5$."
+],
+"tg": [
+[
+"lada"
+],
+[
+"mult"
+],
+[
+"ladgen"
+]
+]
+},
+{
+"id": "la4",
+"l": "C",
+"t": "LAD",
+"ty": "num",
+"calc": false,
+"q": "En skola har 400 elever. Hur många av dem kan man garantera fyller år samma dag, om ett år har högst 366 dagar? Ange det största antal som alltid gäller.",
+"ans": 2,
+"tol": 0,
+"unit": "elever",
+"steps": [
+"Lådor: 366 dagar. Föremål: 400 elever.",
+"$400 > 366$, så någon dag har minst $\\lceil 400/366 \\rceil = 2$.",
+"3 går inte att garantera, eftersom $2 \\cdot 366 = 732 > 400$."
+],
+"tg": [
+[
+"lada"
+],
+[
+"ladgen"
+],
+[
+"mult"
+]
+]
+},
+{
+"id": "la5",
+"l": "C",
+"t": "LAD",
+"ty": "open",
+"calc": false,
+"q": "Visa med lådprincipen att bland 11 heltal finns det alltid två vars differens är delbar med 10.",
+"steps": [
+"Lådor: de 10 möjliga resterna 0 till 9 vid division med 10.",
+"Föremål: 11 tal. Fler än lådorna, så två tal har samma rest.",
+"Samma rest: $a = 10p + r$ och $b = 10q + r$ ger $a - b = 10(p - q)$."
+],
+"p": [
+"Identifierar lådorna: de 10 möjliga resterna 0 till 9",
+"Identifierar föremålen: 11 tal, fler än lådorna, så två hamnar i samma låda",
+"Visar att samma rest ger en differens som är delbar med 10"
+],
+"tg": [
+[
+"lada",
+"rest"
+],
+[
+"lada",
+"rest"
+],
+[
+"rest"
+]
+]
+},
+{
+"id": "la6",
+"l": "A",
+"t": "LAD",
+"ty": "open",
+"calc": false,
+"q": "Fem punkter placeras i en kvadrat med sidan 2. Visa med lådprincipen att det alltid finns två punkter med avståndet högst $\\sqrt{2}$.",
+"steps": [
+"Dela kvadraten i 4 kvadrater med sidan 1 (lådor).",
+"5 punkter i 4 lådor: två punkter hamnar i samma lilla kvadrat.",
+"Största avståndet i en kvadrat med sidan 1 är diagonalen $\\sqrt{1^2 + 1^2} = \\sqrt{2}$."
+],
+"p": [
+"Delar kvadraten i fyra kvadrater med sidan 1 (lådor)",
+"Använder lådprincipen: 5 punkter i 4 lådor ger två punkter i samma låda",
+"Visar att största avståndet i en kvadrat med sidan 1 är diagonalen $\\sqrt{2}$"
+],
+"tg": [
+[
+"lada"
+],
+[
+"lada"
+],
+[
+"add",
+"diag"
+]
+]
+},
+{
+"id": "la7",
+"l": "C",
+"t": "LAD",
+"ty": "num",
+"calc": false,
+"q": "I en låda ligger 10 svarta och 10 vita strumpor. Du tar i mörker. Hur många måste du minst ta för att säkert få två svarta?",
+"ans": 12,
+"tol": 0,
+"unit": "strumpor",
+"steps": [
+"Värsta fallet: du tar alla 10 vita först.",
+"Sedan behövs 2 svarta: $10 + 2 = 12$."
+],
+"tg": [
+[
+"varst"
+],
+[
+"add"
+]
+]
+},
+{
+"id": "la8",
+"l": "C",
+"t": "LAD",
+"ty": "num",
+"calc": false,
+"q": "Hur många personer måste minst finnas i ett rum för att man säkert ska veta att minst tre av dem fyller år samma månad?",
+"ans": 25,
+"tol": 0,
+"unit": "personer",
+"steps": [
+"Lådor: 12 månader.",
+"Med $12 \\cdot 2 = 24$ personer kan varje månad ha exakt 2.",
+"Person nummer 25 ger tre i någon månad: 25."
+],
+"tg": [
+[
+"lada"
+],
+[
+"mult"
+],
+[]
+]
+},
+{
+"id": "la9",
+"l": "C",
+"t": "LAD",
+"ty": "num",
+"calc": false,
+"q": "Hur många tal måste man minst välja bland 1, 2, ..., 20 för att säkert få två tal med summan 21?",
+"ans": 11,
+"tol": 0,
+"unit": "tal",
+"steps": [
+"Para ihop talen med summan 21: (1, 20), (2, 19), ..., (10, 11). Det är 10 par (lådor).",
+"Med 10 tal kan man ta ett tal ur varje par utan att få summan 21.",
+"Det 11:e talet hamnar i ett par där det andra redan är valt: 11."
+],
+"tg": [
+[
+"lada"
+],
+[],
+[]
+]
+},
+{
+"id": "la10",
+"l": "A",
+"t": "LAD",
+"ty": "open",
+"calc": false,
+"q": "Visa att om man väljer 11 olika tal bland 1, 2, ..., 20, så finns det två av dem där det ena delar det andra.",
+"steps": [
+"Skriv varje tal som $2^a \\cdot u$, där $u$ är udda.",
+"Den udda delen $u$ är ett av talen 1, 3, 5, ..., 19: 10 möjligheter (lådor).",
+"11 tal i 10 lådor: två tal har samma udda del, $2^a u$ och $2^b u$ med $a < b$.",
+"Då delar $2^a u$ talet $2^b u$, eftersom kvoten är $2^{b-a}$."
+],
+"p": [
+"Skriver talen som $2^a \\cdot u$ med $u$ udda",
+"Använder de 10 udda delarna som lådor och de 11 talen som föremål",
+"Visar att två tal med samma udda del delar varandra"
+],
+"tg": [
+[],
+[
+"lada"
+],
+[
+"lada"
+],
+[]
+]
+},
+{
+"id": "la11",
+"l": "A",
+"t": "LAD",
+"ty": "open",
+"calc": false,
+"q": "Visa att bland sju heltal finns det alltid två vars summa eller differens är delbar med 10.",
+"steps": [
+"Dela in resterna vid division med 10 i grupper: {0}, {5}, {1, 9}, {2, 8}, {3, 7}, {4, 6}. Det är 6 lådor.",
+"7 tal i 6 lådor: två tal hamnar i samma låda.",
+"Samma rest: differensen är delbar med 10.",
+"Resterna $r$ och $10 - r$: summan är delbar med 10."
+],
+"p": [
+"Bildar 6 lådor av resterna, där $r$ och $10-r$ hör ihop",
+"Använder lådprincipen: 7 tal i 6 lådor",
+"Visar att samma rest ger delbar differens och att $r$ och $10-r$ ger delbar summa"
+],
+"tg": [
+[
+"lada",
+"rest"
+],
+[
+"lada"
+],
+[
+"rest"
+],
+[
+"rest"
+]
+]
+},
+{
+"id": "la12",
+"l": "A",
+"t": "LAD",
+"ty": "num",
+"calc": false,
+"q": "Punkter placeras i en liksidig triangel med sidan 2. Hur många punkter behövs minst för att det säkert ska finnas två punkter med avståndet högst 1?",
+"ans": 5,
+"tol": 0,
+"unit": "punkter",
+"steps": [
+"Dra linjerna mellan sidornas mittpunkter. Då delas triangeln i 4 liksidiga trianglar med sidan 1 (lådor).",
+"Två punkter i samma lilla triangel har avståndet högst 1.",
+"5 punkter i 4 lådor ger två i samma, så 5 räcker.",
+"4 räcker inte: hörnen och mittpunkten har inbördes avstånd större än 1 (mittpunkten ligger $\\tfrac{2}{\\sqrt{3}} \\approx 1{,}15$ från hörnen)."
+],
+"tg": [
+[
+"lada",
+"diag"
+],
+[],
+[
+"lada"
+],
+[]
+]
+},
+{
+"id": "la13",
+"l": "C",
+"t": "LAD",
+"ty": "num",
+"calc": false,
+"q": "Hur många kort måste man minst dra ur en vanlig kortlek med 52 kort för att säkert få fyra kort i samma färg?",
+"ans": 13,
+"tol": 0,
+"unit": "kort",
+"steps": [
+"Lådor: 4 färger.",
+"Värsta fallet: 3 kort i varje färg, $4 \\cdot 3 = 12$ kort.",
+"Kort nummer 13 ger fyra i någon färg: 13."
+],
+"tg": [
+[
+"lada"
+],
+[
+"mult",
+"varst"
+],
+[]
+]
+},
+{
+"id": "ma1",
+"l": "E",
+"t": "MAN",
+"ty": "num",
+"calc": false,
+"q": "Mängderna $A$ och $B$ har $|A| = 12$, $|B| = 9$ och $|A \\cap B| = 4$. Hur många element har $A \\cup B$?",
+"ans": 17,
+"tol": 0,
+"unit": "element",
+"steps": [
+"$|A \\cup B| = |A| + |B| - |A \\cap B|$.",
+"$12 + 9 - 4 = 17$."
+],
+"tg": [
+[
+"union",
+"snitt"
+],
+[
+"add"
+]
+]
+},
+{
+"id": "ma2",
+"l": "E",
+"t": "MAN",
+"ty": "num",
+"calc": false,
+"q": "Hur många delmängder har en mängd med 6 element? Räkna med den tomma mängden och mängden själv.",
+"ans": 64,
+"tol": 0,
+"unit": "delmängder",
+"steps": [
+"Varje element är med eller inte: 2 val per element.",
+"$2^6 = 64$."
+],
+"tg": [
+[],
+[]
+]
+},
+{
+"id": "ma3",
+"l": "C",
+"t": "MAN",
+"ty": "num",
+"calc": false,
+"q": "I en klass med 30 elever läser 18 spanska och 15 franska, och 7 läser båda. Hur många läser varken spanska eller franska?",
+"ans": 4,
+"tol": 0,
+"unit": "elever",
+"steps": [
+"Minst ett språk: $18 + 15 - 7 = 26$.",
+"Inget av dem: $30 - 26 = 4$."
+],
+"tg": [
+[
+"add"
+],
+[]
+]
+},
+{
+"id": "ma4",
+"l": "C",
+"t": "MAN",
+"ty": "num",
+"calc": false,
+"q": "Hur många av heltalen 1 till 100 är delbara med 2 eller 3?",
+"ans": 67,
+"tol": 0,
+"unit": "tal",
+"steps": [
+"Delbara med 2: 50. Delbara med 3: 33.",
+"Delbara med båda, alltså med 6: 16.",
+"$50 + 33 - 16 = 67$."
+],
+"tg": [
+[
+"golv"
+],
+[
+"golv"
+],
+[
+"add"
+]
+]
+},
+{
+"id": "ma5",
+"l": "C",
+"t": "MAN",
+"ty": "num",
+"calc": false,
+"q": "Hur många delmängder med exakt 3 element har en mängd med 8 element?",
+"ans": 56,
+"tol": 0,
+"unit": "delmängder",
+"steps": [
+"Välj 3 av de 8 elementen.",
+"$\\binom{8}{3} = \\dfrac{8 \\cdot 7 \\cdot 6}{3 \\cdot 2 \\cdot 1} = 56$."
+],
+"tg": [
+[
+"komb"
+],
+[
+"mult",
+"binom"
+]
+]
+},
+{
+"id": "ma6",
+"l": "C",
+"t": "MAN",
+"ty": "num",
+"calc": false,
+"q": "Hur många delmängder av $\\{1, 2, 3, 4, 5, 6\\}$ innehåller 1 men inte 6?",
+"ans": 16,
+"tol": 0,
+"unit": "delmängder",
+"steps": [
+"1 är med och 6 är inte med.",
+"2, 3, 4 och 5 kan vara med eller inte: $2^4 = 16$."
+],
+"tg": [
+[],
+[]
+]
+},
+{
+"id": "ma7",
+"l": "C",
+"t": "MAN",
+"ty": "num",
+"calc": false,
+"q": "För tre mängder gäller $|A| = 20$, $|B| = 18$, $|C| = 15$, $|A \\cap B| = 8$, $|A \\cap C| = 6$, $|B \\cap C| = 5$ och $|A \\cap B \\cap C| = 3$. Hur många element har $A \\cup B \\cup C$?",
+"ans": 37,
+"tol": 0,
+"unit": "element",
+"steps": [
+"Inklusion-exklusion: lägg till de enskilda, dra ifrån snitten två och två, lägg till snittet av alla tre.",
+"$20 + 18 + 15 - 8 - 6 - 5 + 3 = 37$."
+],
+"tg": [
+[
+"inkl"
+],
+[
+"add",
+"inkl"
+]
+]
+},
+{
+"id": "ma8",
+"l": "A",
+"t": "MAN",
+"ty": "num",
+"calc": false,
+"q": "Hur många av heltalen 1 till 100 är inte delbara med något av talen 2, 3 och 5?",
+"ans": 26,
+"tol": 0,
+"unit": "tal",
+"steps": [
+"Delbara med 2, 3 och 5: 50, 33 och 20.",
+"Delbara med 6, 10 och 15: 16, 10 och 6. Med 30: 3.",
+"Minst ett av talen: $50 + 33 + 20 - 16 - 10 - 6 + 3 = 74$.",
+"Inget av dem: $100 - 74 = 26$."
+],
+"tg": [
+[
+"golv"
+],
+[
+"golv"
+],
+[
+"add"
+],
+[]
+]
+},
+{
+"id": "ma9",
+"l": "E",
+"t": "MAN",
+"ty": "open",
+"calc": false,
+"q": "Låt $A = \\{1, 2, 3, 4\\}$ och $B = \\{3, 4, 5\\}$ med universalmängden $U = \\{1, 2, 3, 4, 5, 6\\}$. Ange $A \\cup B$, $A \\cap B$, $A \\setminus B$ och $A^c$, och förklara vad symbolerna betyder.",
+"steps": [
+"$A \\cup B = \\{1, 2, 3, 4, 5\\}$: element i $A$ eller $B$.",
+"$A \\cap B = \\{3, 4\\}$: element i både $A$ och $B$.",
+"$A \\setminus B = \\{1, 2\\}$: element i $A$ men inte i $B$.",
+"$A^c = \\{5, 6\\}$: element i $U$ men inte i $A$."
+],
+"p": [
+"$A \\cup B = \\{1,2,3,4,5\\}$ och förklaring (eller)",
+"$A \\cap B = \\{3,4\\}$ och förklaring (både och)",
+"$A \\setminus B = \\{1,2\\}$ och förklaring (i $A$ men inte i $B$)",
+"$A^c = \\{5,6\\}$ och förklaring (i $U$ men inte i $A$)"
+],
+"tg": [
+[
+"union"
+],
+[
+"snitt"
+],
+[
+"kompl"
+],
+[]
+]
+},
+{
+"id": "ma10",
+"l": "A",
+"t": "MAN",
+"ty": "open",
+"calc": false,
+"q": "Förklara De Morgans lagar, $(A \\cup B)^c = A^c \\cap B^c$ och $(A \\cap B)^c = A^c \\cup B^c$, med ett Venndiagram eller ett exempel, och förklara varför de gäller.",
+"steps": [
+"Utanför $A \\cup B$ betyder varken i $A$ eller i $B$, alltså i $A^c$ och i $B^c$: $(A \\cup B)^c = A^c \\cap B^c$.",
+"Utanför $A \\cap B$ betyder att elementet saknas i $A$ eller i $B$: $(A \\cap B)^c = A^c \\cup B^c$.",
+"Exempel: $U = \\{1, \\dots, 6\\}$, $A = \\{1, 2, 3\\}$ och $B = \\{3, 4\\}$ ger $(A \\cup B)^c = \\{5, 6\\} = A^c \\cap B^c$."
+],
+"p": [
+"Förklarar första lagen: utanför unionen betyder utanför både $A$ och $B$",
+"Förklarar andra lagen: utanför snittet betyder utanför $A$ eller utanför $B$",
+"Använder Venndiagram eller ett konkret exempel som visar att lagarna stämmer"
+],
+"tg": [
+[
+"union",
+"snitt"
+],
+[
+"union",
+"snitt"
+],
+[
+"union",
+"snitt"
+]
+]
+},
+{
+"id": "ma11",
+"l": "C",
+"t": "MAN",
+"ty": "num",
+"calc": false,
+"q": "I en klass med 32 elever spelar 15 fotboll, 12 innebandy och 10 basket. 5 spelar fotboll och innebandy, 4 fotboll och basket, 3 innebandy och basket, och 2 spelar alla tre. Hur många spelar ingen av sporterna?",
+"ans": 5,
+"tol": 0,
+"unit": "elever",
+"steps": [
+"Minst en sport: $15 + 12 + 10 - 5 - 4 - 3 + 2 = 27$.",
+"Ingen sport: $32 - 27 = 5$."
+],
+"tg": [
+[
+"add"
+],
+[]
+]
+},
+{
+"id": "ma12",
+"l": "C",
+"t": "MAN",
+"ty": "num",
+"calc": false,
+"q": "Hur många av heltalen 1 till 1 000 är delbara med 3 eller 7, men inte med båda?",
+"ans": 381,
+"tol": 0,
+"unit": "tal",
+"steps": [
+"Delbara med 3: $\\lfloor 1000/3 \\rfloor = 333$. Med 7: $\\lfloor 1000/7 \\rfloor = 142$.",
+"Med båda, alltså med 21: $\\lfloor 1000/21 \\rfloor = 47$.",
+"Snittet ska bort ur båda mängderna: $333 + 142 - 2 \\cdot 47 = 381$."
+],
+"tg": [
+[
+"golv"
+],
+[
+"golv"
+],
+[
+"mult",
+"add",
+"inkl"
+]
+]
+},
+{
+"id": "ma13",
+"l": "A",
+"t": "MAN",
+"ty": "num",
+"calc": true,
+"q": "Hur många av heltalen 1 till 1 000 är inte delbara med något av talen 2, 3, 5 och 7?",
+"ans": 228,
+"tol": 0,
+"unit": "tal",
+"steps": [
+"Ett tal i taget: $500 + 333 + 200 + 142 = 1\\,175$.",
+"Två i taget (6, 10, 14, 15, 21, 35): $166 + 100 + 71 + 66 + 47 + 28 = 478$.",
+"Tre i taget (30, 42, 70, 105): $33 + 23 + 14 + 9 = 79$. Alla fyra (210): 4.",
+"Minst ett: $1\\,175 - 478 + 79 - 4 = 772$.",
+"Inget: $1\\,000 - 772 = 228$."
+],
+"tg": [
+[
+"add"
+],
+[
+"add"
+],
+[
+"add"
+],
+[
+"add"
+],
+[]
+]
+},
+{
+"id": "ma14",
+"l": "C",
+"t": "MAN",
+"ty": "num",
+"calc": false,
+"q": "Hur många delmängder av $\\{1, 2, \\dots, 10\\}$ innehåller minst ett jämnt tal?",
+"ans": 992,
+"tol": 0,
+"unit": "delmängder",
+"steps": [
+"Räkna med komplementet: delmängder utan jämna tal, alltså delmängder av $\\{1, 3, 5, 7, 9\\}$: $2^5 = 32$.",
+"Alla delmängder: $2^{10} = 1\\,024$.",
+"$1\\,024 - 32 = 992$."
+],
+"tg": [
+[
+"kompl",
+"delm"
+],
+[
+"delm"
+],
+[]
+]
+},
+{
+"id": "ma15",
+"l": "A",
+"t": "MAN",
+"ty": "num",
+"calc": false,
+"q": "Hur många delmängder av $\\{1, 2, \\dots, 8\\}$ har jämn elementsumma? Den tomma mängden har summan 0.",
+"ans": 128,
+"tol": 0,
+"unit": "delmängder",
+"steps": [
+"Para ihop varje delmängd utan 1 med samma delmängd plus 1.",
+"Summorna i ett par skiljer sig med 1, så exakt en av dem är jämn.",
+"Det finns $2^8 / 2 = 128$ par, alltså 128 delmängder med jämn summa."
+],
+"tg": [
+[
+"delm"
+],
+[],
+[
+"delm"
+]
+]
+},
+{
+"id": "ma16",
+"l": "C",
+"t": "MAN",
+"ty": "num",
+"calc": false,
+"q": "Universalmängden $U$ har 50 element, $|A| = 30$ och $|B| = 25$. Vilket är det minsta möjliga antalet element i $A \\cap B$?",
+"ans": 5,
+"tol": 0,
+"unit": "element",
+"steps": [
+"$|A \\cup B| = |A| + |B| - |A \\cap B|$ och $|A \\cup B| \\leq 50$.",
+"$30 + 25 - |A \\cap B| \\leq 50$ ger $|A \\cap B| \\geq 5$.",
+"5 går att få när $A \\cup B = U$."
+],
+"tg": [
+[
+"union",
+"snitt"
+],
+[
+"add",
+"snitt"
+],
+[
+"union"
+]
+]
+},
+{
+"id": "ma17",
+"l": "A",
+"t": "MAN",
+"ty": "open",
+"calc": false,
+"q": "Bevisa att $(A \\cap B)^c = A^c \\cup B^c$ genom att visa att varje element i vänster led finns i höger led och tvärtom.",
+"steps": [
+"Ta $x \\in (A \\cap B)^c$. Då ligger $x$ inte i både $A$ och $B$, så $x \\notin A$ eller $x \\notin B$.",
+"Alltså $x \\in A^c$ eller $x \\in B^c$, det vill säga $x \\in A^c \\cup B^c$.",
+"Omvänt: om $x \\in A^c \\cup B^c$ saknas $x$ i $A$ eller i $B$, så $x \\notin A \\cap B$ och $x \\in (A \\cap B)^c$.",
+"Båda riktningarna gäller, så mängderna är lika."
+],
+"p": [
+"Visar att ett element i $(A \\cap B)^c$ finns i $A^c \\cup B^c$",
+"Visar den omvända riktningen",
+"Drar slutsatsen att mängderna är lika"
+],
+"tg": [
+[
+"snitt"
+],
+[
+"union"
+],
+[
+"union",
+"snitt"
+],
+[
+"lika"
+]
+]
+},
+{
+"id": "re3",
+"l": "A",
+"t": "MAN",
+"ty": "open",
+"calc": false,
+"q": "Visa med multiplikationsprincipen att en mängd med $n$ element har $2^n$ delmängder, och förklara varför det stämmer med $\\binom{n}{0} + \\binom{n}{1} + \\dots + \\binom{n}{n}$.",
+"steps": [
+"Varje element är med eller inte: 2 val per element ger $2^n$ delmängder.",
+"Räknat efter storlek: $\\binom{n}{k}$ delmängder med $k$ element. Summera över $k = 0, \\dots, n$.",
+"Båda räknar samma delmängder, så $\\sum_{k=0}^{n}\\binom{n}{k} = 2^n$. Det följer också av binomialsatsen för $(1+1)^n$."
+],
+"p": [
+"Använder multiplikationsprincipen: två val för varje element ger $2^n$",
+"Räknar delmängderna efter storlek med $\\binom{n}{k}$ och summerar",
+"Kopplar ihop de två metoderna (till exempel med binomialsatsen för $(1+1)^n$)"
+],
+"tg": [
+[
+"delm"
+],
+[
+"binom",
+"delm"
+],
+[
+"binom",
+"delm"
+]
+]
+}
+]
