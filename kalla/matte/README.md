@@ -9,3 +9,5 @@
 - `test.js`: webbläsartest (Playwright)
 
 Bygg: `python3 gen_q.py && python3 hjalp_data.py && python3 verify.py && node build.js` (kräver `npm i katex@0.16.11`).
+
+Glaslooken: `kalla/glas/apply.py` lägger `glas.css` sist i alla ämnessidor och i `mall.html`, och `glas-start.css` på startsidan. Kör den igen efter `make_mall.py`.

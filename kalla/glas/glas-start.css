@@ -1,0 +1,78 @@
+/*GLAS-START: flytande glas på startsidan */
+@font-face{font-family:'Geist Mono';font-style:normal;font-display:swap;font-weight:100 900;src:url(__F__geist-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Geist Mono';font-style:normal;font-display:swap;font-weight:100 900;src:url(__F__geist-mono-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{
+--mono:'Geist Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+--serif:var(--mono);--sans:var(--mono);
+--base:#e9ecf8;
+--text:#0c1024;--muted:#4b5272;--line:rgba(12,16,36,.12);
+--bg:rgba(255,255,255,.62);--subtle:rgba(255,255,255,.38);--off:rgba(255,255,255,.22);
+--accent:#4a3cf0;--accent2:#00a7c4;--accent-ink:#ffffff;--accent-soft:rgba(74,60,240,.12);--focus:#4a3cf0;
+--glass:rgba(255,255,255,.5);--glass-hi:rgba(255,255,255,.74);--glass-line:rgba(255,255,255,.78);
+--glass-sh:0 18px 50px -22px rgba(28,36,92,.38),0 2px 6px -2px rgba(28,36,92,.08),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.3);
+--blur:blur(26px) saturate(190%);
+--b1:#5fe0ff;--b2:#8d63ff;--b3:#ff7eb0;--b4:#b9f36b;
+--tile-line:rgba(255,255,255,.7);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+--base:#060816;--text:#eef0ff;--muted:#a3a9cc;--line:rgba(255,255,255,.12);
+--bg:rgba(24,28,52,.62);--subtle:rgba(255,255,255,.06);--off:rgba(255,255,255,.03);
+--accent:#8f85ff;--accent2:#35d5ee;--accent-ink:#ffffff;--accent-soft:rgba(143,133,255,.16);--focus:#a49cff;
+--glass:rgba(22,26,50,.46);--glass-hi:rgba(34,40,72,.7);--glass-line:rgba(255,255,255,.13);
+--glass-sh:0 20px 60px -24px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.04);
+--b1:#0f6fd6;--b2:#6d28d9;--b3:#c0267a;--b4:#0e9f8a;--tile-line:rgba(255,255,255,.12);
+}}
+:root[data-theme="dark"]{
+--base:#060816;--text:#eef0ff;--muted:#a3a9cc;--line:rgba(255,255,255,.12);
+--bg:rgba(24,28,52,.62);--subtle:rgba(255,255,255,.06);--off:rgba(255,255,255,.03);
+--accent:#8f85ff;--accent2:#35d5ee;--accent-ink:#ffffff;--accent-soft:rgba(143,133,255,.16);--focus:#a49cff;
+--glass:rgba(22,26,50,.46);--glass-hi:rgba(34,40,72,.7);--glass-line:rgba(255,255,255,.13);
+--glass-sh:0 20px 60px -24px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.04);
+--b1:#0f6fd6;--b2:#6d28d9;--b3:#c0267a;--b4:#0e9f8a;--tile-line:rgba(255,255,255,.12);
+}
+
+/* bakgrunden: färgfält som långsamt flyter bakom glaset, kant till kant */
+html{background:var(--base)}
+body{background:transparent;font:400 15.5px/1.7 var(--mono);letter-spacing:-.005em;font-feature-settings:"ss01"}
+body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(38% 32% at 18% 22%,var(--b1),transparent 70%),
+    radial-gradient(34% 30% at 82% 18%,var(--b2),transparent 70%),
+    radial-gradient(40% 36% at 74% 78%,var(--b3),transparent 70%),
+    radial-gradient(30% 28% at 22% 82%,var(--b4),transparent 70%),
+    var(--base);
+  filter:blur(30px);opacity:.85;animation:glasdrift 38s ease-in-out infinite alternate}
+@keyframes glasdrift{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(3%,-2%,0) rotate(6deg)}100%{transform:translate3d(-3%,2%,0) rotate(-4deg)}}
+
+main{max-width:64rem}
+h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:750;letter-spacing:-.045em;line-height:1.02;background:linear-gradient(100deg,var(--text) 30%,var(--accent) 70%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.head{gap:1.1rem;margin-bottom:.8rem}
+.mark{border-radius:16px;box-shadow:0 12px 30px -10px rgba(225,29,46,.55),inset 0 1px 0 rgba(255,255,255,.3)}
+.sub{font-size:.95rem;max-width:40rem}
+.grid{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+@media (min-width:1000px){main{max-width:80rem}.grid{grid-template-columns:repeat(4,1fr)}}
+a.tile{position:relative;overflow:hidden;padding:1.35rem 1.35rem 1.4rem;border:1px solid var(--glass-line);border-radius:30px;
+  background:linear-gradient(155deg,color-mix(in srgb,var(--c) 58%,transparent),var(--glass) 70%);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--glass-sh);
+  transition:transform .35s cubic-bezier(.2,.9,.3,1.25),box-shadow .35s}
+a.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 48%,transparent 60%);transform:translateX(-120%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+a.tile:hover{transform:translateY(-4px);box-shadow:0 30px 60px -28px rgba(28,36,92,.55),inset 0 1px 0 rgba(255,255,255,.95)}
+a.tile:hover::after{transform:translateX(120%)}
+a.tile:hover .in{transform:none}
+.el{display:grid;grid-template-columns:1fr;place-items:center;width:4rem;height:4rem;padding:0;border:1px solid var(--glass-line);border-radius:50%;
+  background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.95),color-mix(in srgb,var(--c) 80%,transparent) 45%,color-mix(in srgb,var(--c) 40%,var(--accent)) 100%);
+  box-shadow:0 10px 24px -12px rgba(20,24,60,.6),inset 0 -6px 12px rgba(0,0,0,.08)}
+.el i{display:none}
+.el b{grid-column:1;font-size:1.35rem;font-weight:750;letter-spacing:-.04em;color:var(--text);text-shadow:0 1px 8px color-mix(in srgb,var(--base) 60%,transparent)}
+.tile h2{font-size:1.25rem;letter-spacing:-.03em}
+.tile p{font-size:.88rem;color:var(--text);opacity:.85}
+.stats li{border:1px solid var(--glass-line);background:var(--glass-hi);font-size:.76rem;font-weight:600;box-shadow:inset 0 1px 0 var(--glass-line)}
+.go{font-weight:650;color:var(--accent)}
+.feat{justify-content:flex-start;gap:.5rem;border-top:0;padding:0;margin-top:1.6rem}
+.feat li{padding:.35rem .85rem;border:1px solid var(--glass-line);border-radius:999px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:var(--text);box-shadow:inset 0 1px 0 var(--glass-line)}
+.feat li::before{border-radius:50%;background:linear-gradient(120deg,var(--accent),var(--accent2))}
+.foot{font-size:.8rem}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}a.tile,a.tile::after{transition:none}}
+@media print{body::before{display:none}}
+/*GLAS-END*/
