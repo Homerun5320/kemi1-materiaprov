@@ -165,7 +165,7 @@ N('ko26', 'C', 'KOM', False, r'En pizzeria har 9 tillbehör. Hur många pizzor m
 N('ko27', 'C', 'KOM', False, r'Bestäm heltalet $n \geq 5$ som uppfyller $\binom{n}{3} = \binom{n}{5}$.', 8, '',
   [r'Symmetri: $\binom{n}{k} = \binom{n}{n-k}$.', r'Då är $\binom{n}{3} = \binom{n}{5}$ när $5 = n - 3$.', r'$n = 8$. Kontroll: $\binom{8}{3} = \binom{8}{5} = 56$.'])
 N('ko28', 'A', 'KOM', False, r'Tolv personer ska delas in i tre grupper med fyra personer i varje. Grupperna har inga namn. På hur många sätt kan det göras?', 5775, 'sätt',
-  [r'Om grupperna hade namn: $\binom{12}{4} \cdot \binom{8}{4} \cdot \binom{4}{4} = 495 \cdot 70 \cdot 1 = 34\,650$.', r'Utan namn räknas varje uppdelning $3! = 6$ gånger.', r'$34\,650 / 6 = 5\,775$.'])
+  [r'Om grupperna hade namn: $\binom{12}{4} \cdot \binom{8}{4} \cdot \binom{4}{4}$,', r'alltså $495 \cdot 70 \cdot 1 = 34\,650$ sätt.', r'Utan namn räknas varje uppdelning $3! = 6$ gånger.', r'$34\,650 / 6 = 5\,775$.'])
 N('ko29', 'A', 'KOM', True, r'Hur många pokerhänder innehåller två par, alltså två kort av en valör, två av en annan och ett femte kort av en tredje valör?', 123552, 'händer',
   [r'Parens två valörer: $\binom{13}{2} = 78$.', r'Färger till paren: $\binom{4}{2}^2 = 36$.', r'Femte kortet: en av 11 valörer och 4 färger, $11 \cdot 4 = 44$.', r'$78 \cdot 36 \cdot 44 = 123\,552$.'])
 N('ko30', 'A', 'KOM', False, r'En konvex polygon har 54 diagonaler. Hur många hörn har den?', 12, 'hörn',
@@ -211,7 +211,7 @@ N('bi7', 'C', 'BIN', False, r'Bestäm konstanttermen i utvecklingen av $\left(2x
 N('bi8', 'C', 'BIN', False, r'Bestäm koefficienten för $x^3$ i utvecklingen av $(3 - 2x)^5$.', -720, '',
   [r'Allmän term: $\binom{5}{k} 3^{5-k}(-2x)^k$.', r'$x^3$ kräver $k = 3$.', r'$\binom{5}{3} \cdot 3^2 \cdot (-2)^3 = 10 \cdot 9 \cdot (-8) = -720$.'])
 N('bi9', 'C', 'BIN', False, r'Beräkna $1{,}01^5$ med binomialsatsen. Svara med fyra decimaler.', 1.051, '',
-  [r'$1{,}01^5 = (1 + 0{,}01)^5 = \sum_{k=0}^{5} \binom{5}{k} \cdot 0{,}01^k$.', r'De första termerna: $1 + 5 \cdot 0{,}01 + 10 \cdot 0{,}0001 + 10 \cdot 0{,}000001$.', r'$= 1 + 0{,}05 + 0{,}001 + 0{,}00001 \approx 1{,}0510$. Resten är för små för att påverka.'],
+  [r'$1{,}01^5 = (1 + 0{,}01)^5$.', r'Binomialsatsen: $\sum_{k=0}^{5} \binom{5}{k} \cdot 0{,}01^k$.', r'De första termerna: $1 + 5 \cdot 0{,}01 + 10 \cdot 0{,}0001 + 10 \cdot 0{,}000001$.', r'$= 1 + 0{,}05 + 0{,}001 + 0{,}00001 \approx 1{,}0510$. Resten är för små för att påverka.'],
   tol=0.00005, show='1,0510')
 N('bi10', 'C', 'BIN', False, r'Bestäm koefficienten för $x^2y^3$ i utvecklingen av $(x + 2y)^5$.', 80, '',
   [r'Allmän term: $\binom{5}{k} x^{5-k}(2y)^k$.', r'$x^2y^3$ kräver $k = 3$.', r'$\binom{5}{3} \cdot 2^3 = 10 \cdot 8 = 80$.'])
