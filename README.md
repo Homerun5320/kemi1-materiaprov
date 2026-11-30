@@ -65,3 +65,11 @@ Under `religion/` ligger en tredje del med samma tre flikar (Övningsprov, Begre
 ## Matte 5
 
 Under `matte/` ligger Matte 5, delprov 2 (kapitel 2.1–2.3): https://homerun5320.github.io/kemi1-materiaprov/matte/. Det finns 150 uppgifter på nivå E, C och A i sju områden. Området Problemlösning har 20 blandade uppgifter där det inte står vilken metod som gäller. Varje uppgift visar om miniräknare är tillåten, och facit visas steg för steg. I träningsläget kan man visa ett steg i taget som ledtråd. Uppgifter man har löst med full poäng hoppas över (sparas bara i webbläsaren), och Joels AI-hjälp förklarar stegen, metoderna och begreppen och räknar ut uttryck som 10 över 3. AI-hjälpen körs helt i webbläsaren och skickar ingenting. Alla räknefacit är kontrollerade genom uppräkning i datorn. Källorna ligger i `kalla/matte/`.
+
+## Joels rättnings-AI (Religion)
+
+På öppna frågor i Religion kan man trycka på **Kolla vad som saknas** innan facit visas. När facit visas fyller AI:n i kryssen för de bedömningspunkter den hittar, visar vad som saknas eller bara finns med delvis, och ger tips (för kort svar, saknade jämförelseord, ingen slutsats på A-nivå). Den letar efter begrepp och resonemang med regler i `kalla/religion/ratt.js`, körs helt i webbläsaren och skickar ingenting. Läggs in med `python3 kalla/religion/ratt_apply.py`.
+
+## Besöksräknaren
+
+Alla fem sidor räknar besök i Supabase-tabellen `besok` (tid, sida och om besöket är ägarens eget). Inga kakor och inget om vem besökaren är. Koden ligger i `kalla/besok/` och läggs in med `python3 kalla/besok/apply.py`.

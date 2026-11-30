@@ -413,6 +413,22 @@ noscript p{max-width:44rem;margin:1rem auto;padding:.8rem 1rem;border:1px solid 
 .toc a:hover{border-color:var(--accent);background:var(--accent-soft)}
 .toc a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.toc a{transition:none}}
+/*RATT-CSS-START*/
+.ratt-btn{margin:.6rem 0 0}
+.ratt{margin:1rem 0;padding:1rem 1.1rem;border:1px solid var(--glass-line,var(--line));border-radius:16px;background:var(--subtle)}
+.ratt h3{margin:0 0 .4rem;font-size:1.05rem}
+.ratt-sum{margin:0 0 .6rem}
+.ratt-list,.ratt-notes{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.ratt-list li{color:var(--text);display:grid;grid-template-columns:1.6rem 1fr;gap:.4rem;align-items:start;line-height:1.45}
+.ratt-list .m{font-weight:700;text-align:center}
+.ratt-list li.r-ok .m{color:var(--ok,#1a7f45)}
+.ratt-list li.r-part .m{color:var(--accent)}
+.ratt-list li.r-no .m{color:var(--bad,#b42318)}
+.ratt-f{color:var(--muted);font-size:.9em}
+.ratt-notes{margin-top:.7rem}
+.ratt-notes li{padding:.45rem .65rem;border-radius:10px;background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.ratt-small{margin:.7rem 0 0;font-size:.82rem;color:var(--muted)}
+/*RATT-CSS-END*/
 /*GLAS-START: flytande glas över alla ämnessidor (läggs sist, skriver över den äldre stilen) */
 @font-face{font-family:'Atkinson Hyperlegible Next';font-style:normal;font-display:swap;font-weight:200 800;src:url(../fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Atkinson Hyperlegible Next';font-style:normal;font-display:swap;font-weight:200 800;src:url(../fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -1201,6 +1217,124 @@ function renderNav() {
   if (cur && nav.scrollTo) nav.scrollLeft = Math.max(0, cur.offsetLeft - nav.clientWidth / 2);
 }
 
+/*RATT-START*/
+/* ---------- Joels rättnings-AI (Religion) ----------
+   Körs helt i webbläsaren och skickar ingenting. Den letar efter begrepp och resonemang som varje
+   bedömningspunkt kräver, och säger vad som saknas. Det är en uppskattning: du kan alltid ändra kryssen själv.
+   Varje punkt: lista av grupper. Alla grupper måste ha minst en träff. Varje grupp är en lista av ordstammar (regex). */
+var RATT = {
+  def1: [[['abraham']], [['monote', 'en gud', 'en enda gud', 'samma gud', 'endast en gud', 'bara en gud']],
+         [['skrift', 'helig.{0,6}(bok|böcker|text)', 'linjär', 'början och .{0,10}slut', 'exkluder', 'profet', 'bok(religion|en)', 'tio budord', 'etiska regler']]],
+  def2: [[['bokstav', 'fundamental'], ['guds (eget )?ord', 'ofelbar', 'alla tider', 'allt är sant', 'sant', 'inte (kan )?vara fel']],
+         [['liberal', 'modernist'], ['tolka', 'sammanhang', 'sin tid', 'vår tid', 'innehåller guds ord', 'människor skrev', 'skrevs']],
+         [['kvinnosyn', 'kvinno', 'slaveri', 'homosex', 'samkönad', 'äktenskap', 'inaktuell', 'exempel', 'till exempel', 't\\.ex', 'följd', 'leder till', 'därför']]],
+  jud1: [[['tora'], ['mose', 'lag', '613', 'budord']], [['tanak'], ['bibel', 'gamla testamentet', 'heliga skrift']],
+         [['talmud'], ['kommentar', 'tolk', 'diskut', 'förklar']],
+         [['ingår', 'del av', 'en del', 'finns i', 'bygger på', 'tolkar tora', 'kommenterar tora', 'första delen', 'hänger ihop']]],
+  jud2: [[['abraham'], ['förbund', 'utvald', 'land', 'löfte', 'stamfader']], [['mose'], ['lag', 'sinai', 'egypten', 'budord', 'tora']],
+         [['david'], ['kung', 'templ', 'messias']], [['krist', 'jesus']]],
+  kri1: [[['treenig', 'en gud', 'tre (delar|personer|sätt|former)', 'tre i en', 'en men tre']], [['fader'], ['son'], ['ande']],
+         [['jesus.{0,30}son', 'son.{0,30}jesus', 'central', 'viktig', 'grundläggande', 'trosbekännelse', 'förkast']]],
+  isl1: [[['trosbekännelse', 'shahada'], ['bön', 'be fem', 'salat'], ['fast', 'ramadan'], ['allmosa', 'zakat', 'ge (pengar )?till fattig', 'välgörenhet'], ['vallfärd', 'hajj', 'mecka', 'pilgrim']],
+         [['koran'], ['guds ord', 'allahs ord', 'uppenbar', 'muhammed']], [['arabisk'], ['översätt', 'tolkning']]],
+  jmf1: [[['monote', 'en gud', 'samma gud', 'en enda gud', 'bara en gud']], [['judendom', 'judar', 'judisk'], ['förbund', 'lag', 'tora', 'abraham', 'mose']],
+         [['treenig', 'fader.{0,40}son.{0,40}ande'], ['jesus', 'människa']], [['islam', 'muslim', 'allah'], ['förkast', 'strikt', 'ingen gud utom', 'inte.{0,20}(treenig|son)', 'endast en', 'bara en']],
+         [['likhet', 'lika', 'skillnad', 'skiljer', 'medan', 'gemensamt', 'alla tre', 'båda', 'jämfört']]],
+  jmf2: [[['tanak', 'tora', 'talmud']], [['bibel'], ['gamla testamentet', 'nya testamentet', 'gt', 'nt']], [['koran']],
+         [['gamla testamentet.{0,60}tanak', 'tanak.{0,60}gamla testamentet', 'samma (skrift|text|bok)']],
+         [['bokstav', 'fundamental', 'ofelbar'], ['liberal', 'tolka']]],
+  jmf3: [[['tora', 'sabbat', 'kosher', 'koscher', 'budord', '613', 'lag']], [['kärlek', 'nästa', 'gyllene regeln', 'fiende']],
+         [['pelar', 'sharia', 'bön', 'fasta', 'allmosa', 'hajj']], [['medan', 'skillnad', 'tyngdpunkt', 'jämfört', 'till skillnad', 'mer fokus', 'betonar', 'skiljer']],
+         [['gemensamt', 'alla tre', 'båda', 'likhet', 'lika', 'samma', 'fattig', 'inte döda', 'stjäla']]],
+  jmf4: [[['krist'], ['messias', 'guds son', 'offer', 'synd', 'korset', 'frälsare', 'gud och människa']], [['jud'], ['messias'], ['inte', 'väntar', 'ännu', 'kommer']],
+         [['islam', 'muslim'], ['profet'], ['inte', 'ej']], [['slutsats', 'därför', 'alltså', 'det visar', 'det betyder', 'skillnaden', 'skiljer', 'avgörande', 'viktigaste']]],
+  kri2: [[['gamla testamentet', 'gt'], ['tanak', 'samma', 'judisk']], [['samma gud', 'en gud', 'värdering', 'budord', 'nästa', 'gemensam']],
+         [['messias'], ['jesus', 'väntar']], [['offer', 'offr'], ['jesus', 'korset', 'synd', 'förlåt']], [['avtal', 'förbund', 'testamente'], ['nytt', 'nya', 'gammalt', 'gamla']]],
+  kri3: [[['katol'], ['påve', 'tradition', 'helgon', 'maria', 'sakrament']], [['ortodox'], ['ikon', 'mysteri', 'gudstjänst', 'nation', 'rysk', 'grekisk']],
+         [['protestant', 'luther', 'svenska kyrkan', 'frikyrk'], ['tron', 'bibeln', 'skriften', 'predikan', 'läran', 'reformation']],
+         [['medan', 'skillnad', 'till skillnad', 'jämfört', 'skiljer', 'däremot', 'i stället', 'istället', 'inte (traditionen|påven)', 'inte heller', 'också']]],
+  isl2: [[['muhammed', 'profeten'], ['död', 'ledare', 'ledarskap', 'efterträd', 'leda', 'kalif']],
+         [['shia'], ['släkt', 'iran', 'ali', 'familj', 'procent', '%', 'minoritet', 'mindre']], [['sunni'], ['bokstav', 'fundamental'], ['liberal', 'tolka']],
+         [['saudi', 'iran', 'wahhab']]],
+  def3: [[['rituell', 'känslo', 'berätt', 'lära', 'lärande', 'doktrin', 'etisk', 'social', 'materiell']], [['rituell', 'känslo', 'berätt', 'lära', 'lärande', 'etisk', 'social', 'materiell'], ['betyder', 'innebär', 'handlar om', 'är när', 'till exempel', 'alltså', 'som ', '\\(']],
+         [['bön', 'moské', 'kyrka', 'synagoga', 'nattvard', 'koran', 'bibel', 'tora', 'budord', 'sharia', 'bar mitzva', 'dop', 'gemenskap', 'ramadan', 'sabbat']],
+         [['övernaturlig', 'transcend', 'gud', 'själ']]],
+  jmfa1: [[['likhet', 'gemensamt', 'lika', 'alla tre', 'båda'], ['abraham', 'monote', 'en gud', 'skrift', 'linjär', 'fattig', 'budord']],
+          [['skillnad', 'skiljer', 'medan', 'däremot', 'olika'], ['jesus', 'treenig', 'profet', 'messias', 'muhammed', 'lag', 'sharia']],
+          [['bokstav', 'fundamental'], ['liberal'], ['inom', 'samma religion', 'inom religionerna']],
+          [['monote', 'messias', 'treenig', 'bibelsyn', 'skriftsyn']], [['slutsats', 'därför', 'jag anser', 'jag tycker', 'sammanfattningsvis', 'alltså', 'rimligt', 'min bedömning']]],
+  jmfa2: [[['bokstav', 'fundamental'], ['liberal']], [['äktenskap', 'sexualitet', 'homosex', 'samkönad', 'kvinnosyn', 'skilsmässa']],
+          [['krist', 'kyrka', 'katol', 'protestant'], ['islam', 'muslim', 'jud']], [['kultur', 'historia', 'histor', 'tradition', 'samhälle', 'tid']],
+          [['slutsats', 'därför', 'alltså', 'sammanfattningsvis', 'det visar', 'det beror', 'jag anser', 'förklarar']]],
+  kria1: [[['bara bibeln', 'endast bibeln', 'skriften allena', 'sola scriptura', 'individ', 'egen tolkning', 'själv tolka', 'varje människa', 'ingen påve']],
+          [['svenska kyrkan'], ['frikyrk', 'pingst', 'traditionell', 'konservativ']], [['katol', 'påve'], ['auktoritet', 'tradition', 'enhet', 'enig', 'påven bestämmer']],
+          [['enhet', 'splittr', 'oenig', 'enig', 'många kyrkor', 'delad', 'konflikt']], [['slutsats', 'därför', 'alltså', 'sammanfattningsvis', 'jag anser', 'det visar', 'konsekvens']]],
+  jmfa3: [[['offer', 'offr'], ['skuld', 'påsk', 'lamm', 'djur', 'tanak', 'templ']], [['jesus', 'kristus'], ['offer', 'offr', 'korset', 'död'], ['synd', 'förlåt']],
+          [['jud'], ['messias', 'väntar', 'templ']], [['förlåt', 'försoning', 'sona'], ['jesus', 'messias', 'profet']],
+          [['slutsats', 'därför', 'alltså', 'sammanfattningsvis', 'det visar', 'det betyder', 'skillnad']]]
+};
+// Islams syn i jmfa3 (P2) kräver också islam: kontrolleras extra nedan.
+var RATT_EXTRA = {jmfa3: {2: [['islam', 'muslim'], ['profet', 'ångra', 'barmhärt', 'inte guds son', 'inget offer']]}};
+
+function rattNorm(t) { return ' ' + String(t || '').toLowerCase().replace(/[’'`´]/g, '').replace(/\s+/g, ' ') + ' '; }
+function rattFind(text, alts) {
+  for (var i = 0; i < alts.length; i++) {
+    var m = new RegExp(alts[i]).exec(text);
+    if (m) return m[0].trim();
+  }
+  return null;
+}
+function rattWords(t) { var m = String(t || '').trim().match(/[A-Za-zÅÄÖåäöÉé0-9]+/g); return m ? m.length : 0; }
+
+/* Returnerar {hits:[{ok, found:[ord], missing:[grupp]}], words, notes:[...], level} */
+function rattCheck(q, text) {
+  var rules = RATT[q.id], t = rattNorm(text), res = {hits: [], words: rattWords(text), notes: []};
+  if (!rules) return null;
+  q.p.forEach(function (crit, i) {
+    var groups = (rules[i] || []).concat((RATT_EXTRA[q.id] || {})[i] || []), found = [], missing = 0;
+    groups.forEach(function (g) { var f = rattFind(t, g); if (f) found.push(f); else missing++; });
+    res.hits.push({ok: groups.length > 0 && missing === 0, part: missing > 0 && found.length > 0, found: found});
+  });
+  var min = {E: 25, C: 60, A: 110}[q.l] || 30;
+  if (res.words === 0) res.notes.push('Du har inte skrivit något än.');
+  else if (res.words < min) res.notes.push('Svaret är kort (' + res.words + ' ord). På ' + q.l + '-nivå brukar ett fullständigt svar vara minst ' + min + ' ord.');
+  if (/jämför|likhet|skillnad|skiljer/i.test(q.q) && !/medan|skillnad|skiljer|likhet|lika |gemensam|båda|alla tre|jämfört|däremot|till skillnad/.test(t) && res.words)
+    res.notes.push('Frågan vill att du jämför. Använd ord som ”medan”, ”till skillnad från”, ”båda” eller ”alla tre”.');
+  if (/förklara|varför|hur kan|hur hänger/i.test(q.q) && q.l !== 'E' && !/eftersom|därför|vilket|det beror|innebär|leder till|på grund av|så att/.test(t) && res.words)
+    res.notes.push('Visa orsaker och samband med ord som ”eftersom”, ”därför” och ”vilket leder till”.');
+  if (q.l === 'A' && !/slutsats|sammanfattningsvis|jag anser|jag tycker|min bedömning|därför menar|alltså/.test(t) && res.words)
+    res.notes.push('På A-nivå ska du avsluta med en egen slutsats, till exempel ”Min slutsats är att …”.');
+  var n = res.hits.filter(function (h) { return h.ok; }).length, all = q.p.length;
+  res.score = n;
+  res.level = n === all && res.words >= min ? q.l : (n >= Math.ceil(all / 2) ? (q.l === 'A' ? 'C' : 'E') : '–');
+  return res;
+}
+
+function rattHtml(q, text, before) {
+  var r = rattCheck(q, text), html, i;
+  if (!r) return '';
+  html = '<div class="ratt" role="status"><h3>Joels rättnings-AI</h3>';
+  html += '<p class="ratt-sum"><b>' + r.score + ' av ' + q.p.length + '</b> bedömningspunkter hittade' +
+    (r.level !== '–' ? ' · motsvarar ungefär <b>' + r.level + '</b>' : ' · inte godkänt ännu') + '.</p><ul class="ratt-list">';
+  for (i = 0; i < q.p.length; i++) {
+    var h = r.hits[i], cls = h.ok ? 'r-ok' : (h.part ? 'r-part' : 'r-no'), mark = h.ok ? '✓' : (h.part ? '◐' : '✗'),
+      label = h.ok ? 'Med' : (h.part ? 'Delvis' : 'Saknas');
+    html += '<li class="' + cls + '"><span class="m" aria-hidden="true">' + mark + '</span><span><b>' + label + ':</b> ' +
+      (before && !h.ok ? rattHint(q.p[i]) : q.p[i]) +
+      (h.found.length && !h.ok ? ' <span class="ratt-f">(du har med: ' + h.found.map(rattEsc).join(', ') + ')</span>' : '') + '</span></li>';
+  }
+  html += '</ul>';
+  if (r.notes.length) html += '<ul class="ratt-notes">' + r.notes.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul>';
+  html += '<p class="ratt-small">Rättningen letar efter begrepp och resonemang och kan missa om du formulerar dig på ett annat sätt. Den skickar ingenting.' +
+    (before ? '' : ' Kryssen nedan är förifyllda av AI:n, ändra dem om den har fel.') + '</p></div>';
+  return html;
+}
+function rattEsc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
+// Före facit: visa vad punkten handlar om utan att ge hela svaret.
+function rattHint(p) {
+  return p.replace(/^(Nämner|Förklarar|Beskriver|Ger|Visar|Drar|Använder|Jämför|Kopplar|Resonerar om|Sammanfattar)\b/, function (w) { return w; });
+}
+/*RATT-END*/
 function renderAnswer(it) {
   var q = it.q, box = $('q-answer'), el;
   box.innerHTML = '';
@@ -1215,6 +1349,18 @@ function renderAnswer(it) {
     el.lang = 'sv';
     el.readOnly = it.done;
     box.appendChild(el);
+    if (!it.done && typeof RATT !== 'undefined' && RATT[q.id]) {
+      var rb = document.createElement('button'), rp = document.createElement('div');
+      rb.type = 'button'; rb.className = 'btn ratt-btn'; rb.id = 'btn-ratt';
+      rb.textContent = 'Kolla vad som saknas';
+      rp.id = 'ratt-pre';
+      rb.addEventListener('click', function () {
+        it.text = $('ans-text').value;
+        rp.innerHTML = rattHtml(q, it.text, true);
+      });
+      box.appendChild(rb);
+      box.appendChild(rp);
+    }
   } else {
     var row = document.createElement('div'), u = document.createElement('span'), h = document.createElement('p');
     row.className = 'numrow';
@@ -1255,7 +1401,13 @@ function renderFacit(it) {
     html += '<h3>Uträkning</h3><div class="model">' + q.m + '</div>';
   } else {
     var can = answered(it);
+    if (can && !it.aiSet && typeof RATT !== 'undefined' && RATT[q.id]) {
+      var rr = rattCheck(q, it.text);
+      it.g = rr.hits.map(function (h) { return h.ok; });
+      it.aiSet = true;
+    }
     html += '<h3>Facit</h3><div class="model">' + q.m + '</div>';
+    if (can && typeof RATT !== 'undefined' && RATT[q.id]) html += rattHtml(q, it.text, false);
     if (!can) html += '<p class="muted">Du skrev inget svar, så den här frågan ger 0 poäng.</p>';
     html += '<fieldset class="grade"><legend>Rätta ditt svar: kryssa i det som ditt svar hade med (1 poäng var)</legend>';
     q.p.forEach(function (c, i) {
@@ -2002,5 +2154,66 @@ if (KS.tab === 'kort-start' || KS.tab === 'las' || (SUBJ.pse && KS.tab === 'pse'
   }, {rootMargin: '-20% 0px -55% 0px'});
   arts.forEach(function (el) { io.observe(el); });
 })();</script><!--UPPLAGG-JS-END-->
+<script>/*BESOK-START*/
+(function(){
+try{
+/* ---------- Besöksräknare ----------
+   Räknar bara att en sida öppnas: en rad med tidpunkt och vilken sida (start, kemi, historia, religion eller matte) i tabellen "besok". Inga kakor, inget id, inget om vem besökaren är.
+   Räknas bara på den publika adressen och inte för robotar eller automatiska tester.
+   Ägaren märker sina egna besök genom att öppna sidan en gång med ?mina-besok i varje webbläsare (ångra med ?inte-mina-besok).
+   Då skickas egen = true, så att hans besök går att skilja från andras. (Den äldre länken ?inte-rakna-mig gör samma sak.) */
+var STATS_URL = 'https://ttmnwdwpzyjgxpmjgjma.supabase.co/rest/v1/besok',
+  STATS_KEY = 'sb_publishable_f1MrtNzMPsBm8Y8ygff3Ug_7-Z7sMrR',
+  STATS_LEGACY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR0bW53ZHdwenlqZ3hwbWpnam1hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM0MzA4MDcsImV4cCI6MjEwOTAwNjgwN30.3wT85Khd_N88eOgukMq8c8JPMvd5xWBTEi-9RDfVXe8',
+  STATS_HOST = 'homerun5320.github.io',
+  STATS_MINE = 'kemi1-rakna-inte';   // gammalt namn på nyckeln, behålls så att tidigare markeringar fortsätter gälla
+
+function statsParam(name) { return new RegExp('[?&]' + name + '(?:[=&]|$)').test(location.search); }
+
+// ?mina-besok (eller ?inte-rakna-mig) markerar den här webbläsaren som ägarens, ?inte-mina-besok (eller ?rakna-mig) tar bort markeringen.
+function statsIsMine() {
+  var on = statsParam('mina-besok') || statsParam('inte-rakna-mig'),
+    off = statsParam('inte-mina-besok') || statsParam('rakna-mig'), mine;
+  try {
+    if (on) localStorage.setItem(STATS_MINE, '1');
+    else if (off) localStorage.removeItem(STATS_MINE);
+    mine = localStorage.getItem(STATS_MINE) === '1';
+  } catch (e) { mine = on; }
+  if ((on || off) && window.history && history.replaceState) {
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* ignore */ }
+  }
+  return mine;
+}
+
+function statsPost(body, useLegacy) {
+  var key = useLegacy ? STATS_LEGACY : STATS_KEY,
+    h = {'apikey': key, 'Content-Type': 'application/json', 'Prefer': 'return=minimal'};
+  if (useLegacy) h['Authorization'] = 'Bearer ' + key;
+  return fetch(STATS_URL, {
+    method: 'POST', headers: h, body: body, mode: 'cors',
+    credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer'
+  });
+}
+
+if (location.hostname === STATS_HOST && !navigator.webdriver && typeof fetch === 'function') {
+  var statsMine = statsIsMine(),
+    statsSida = (location.pathname.replace(/\/+$/, '').split('/').pop() || 'start').replace('kemi1-materiaprov', 'start'),
+    statsRow = {handelse: 'oppnade', sida: statsSida},
+    statsBody,
+    statsNote = document.getElementById('stats-note');
+  if (statsMine) statsRow.egen = true;
+  statsBody = JSON.stringify(statsRow);
+  if (statsMine && statsNote) statsNote.textContent = 'Besök från den här webbläsaren räknas som dina egna.';
+  try {
+    statsPost(statsBody, false).then(function (res) {
+      if (res.status === 401) return statsPost(statsBody, true);   // reservnyckel om den nya nyckeln skulle nekas
+      return res;
+    }).catch(function () { /* räkningen får aldrig störa sidan */ });
+  } catch (e) { /* ignore */ }
+}
+
+}catch(err){/* counter unavailable */}
+})();
+/*BESOK-END*/</script>
 </body>
 </html>

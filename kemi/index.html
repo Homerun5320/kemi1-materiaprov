@@ -5100,10 +5100,35 @@ var HELP_CFG = {
 
 }catch(err){/* helper unavailable */}
 })();
+})();
+</script>
+<script>/*UPPLAGG-JS*/(function(){
+  // Läs: markera avsnittet du läser i innehållslisten (bara visuellt, inget sparas).
+  var toc = document.querySelector('#screen-las nav.toc');
+  if (!toc || !('IntersectionObserver' in window)) return;
+  var links = {}, arts = [];
+  toc.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el) { links[el.id] = a; arts.push(el); }
+  });
+  var seen = {};
+  function mark() {
+    var best = null;
+    arts.forEach(function (el) { if (seen[el.id]) { if (!best || el.getBoundingClientRect().top < best.getBoundingClientRect().top) best = el; } });
+    if (!best) return;
+    Object.keys(links).forEach(function (id) { if (id === best.id) links[id].setAttribute('aria-current', 'true'); else links[id].removeAttribute('aria-current'); });
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
+    mark();
+  }, {rootMargin: '-20% 0px -55% 0px'});
+  arts.forEach(function (el) { io.observe(el); });
+})();</script><!--UPPLAGG-JS-END-->
+<script>/*BESOK-START*/
 (function(){
 try{
 /* ---------- Besöksräknare ----------
-   Räknar bara att sidan öppnas: en rad med tidpunkt i tabellen "besok". Inga kakor, inget id, inget om vem besökaren är.
+   Räknar bara att en sida öppnas: en rad med tidpunkt och vilken sida (start, kemi, historia, religion eller matte) i tabellen "besok". Inga kakor, inget id, inget om vem besökaren är.
    Räknas bara på den publika adressen och inte för robotar eller automatiska tester.
    Ägaren märker sina egna besök genom att öppna sidan en gång med ?mina-besok i varje webbläsare (ångra med ?inte-mina-besok).
    Då skickas egen = true, så att hans besök går att skilja från andras. (Den äldre länken ?inte-rakna-mig gör samma sak.) */
@@ -5142,8 +5167,12 @@ function statsPost(body, useLegacy) {
 
 if (location.hostname === STATS_HOST && !navigator.webdriver && typeof fetch === 'function') {
   var statsMine = statsIsMine(),
-    statsBody = JSON.stringify(statsMine ? {handelse: 'oppnade', egen: true} : {handelse: 'oppnade'}),
+    statsSida = (location.pathname.replace(/\/+$/, '').split('/').pop() || 'start').replace('kemi1-materiaprov', 'start'),
+    statsRow = {handelse: 'oppnade', sida: statsSida},
+    statsBody,
     statsNote = document.getElementById('stats-note');
+  if (statsMine) statsRow.egen = true;
+  statsBody = JSON.stringify(statsRow);
   if (statsMine && statsNote) statsNote.textContent = 'Besök från den här webbläsaren räknas som dina egna.';
   try {
     statsPost(statsBody, false).then(function (res) {
@@ -5155,29 +5184,6 @@ if (location.hostname === STATS_HOST && !navigator.webdriver && typeof fetch ===
 
 }catch(err){/* counter unavailable */}
 })();
-})();
-</script>
-<script>/*UPPLAGG-JS*/(function(){
-  // Läs: markera avsnittet du läser i innehållslisten (bara visuellt, inget sparas).
-  var toc = document.querySelector('#screen-las nav.toc');
-  if (!toc || !('IntersectionObserver' in window)) return;
-  var links = {}, arts = [];
-  toc.querySelectorAll('a[href^="#"]').forEach(function (a) {
-    var el = document.getElementById(a.getAttribute('href').slice(1));
-    if (el) { links[el.id] = a; arts.push(el); }
-  });
-  var seen = {};
-  function mark() {
-    var best = null;
-    arts.forEach(function (el) { if (seen[el.id]) { if (!best || el.getBoundingClientRect().top < best.getBoundingClientRect().top) best = el; } });
-    if (!best) return;
-    Object.keys(links).forEach(function (id) { if (id === best.id) links[id].setAttribute('aria-current', 'true'); else links[id].removeAttribute('aria-current'); });
-  }
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
-    mark();
-  }, {rootMargin: '-20% 0px -55% 0px'});
-  arts.forEach(function (el) { io.observe(el); });
-})();</script><!--UPPLAGG-JS-END-->
+/*BESOK-END*/</script>
 </body>
 </html>
