@@ -3426,5 +3426,534 @@
 "delm"
 ]
 ]
+},
+{
+"id": "pr1",
+"l": "E",
+"t": "PRB",
+"ty": "num",
+"calc": false,
+"q": "Fyra vänner ska ta ett foto där alla står på en rad. Hur många olika foton kan de ta?",
+"ans": 24,
+"tol": 0,
+"unit": "foton",
+"steps": [
+"Alla fyra ställs i en ordning, och ordningen ger olika foton: $4!$.",
+"$4! = 4 \\cdot 3 \\cdot 2 \\cdot 1 = 24$."
+],
+"tg": [
+[
+"fak",
+"lika"
+],
+[
+"mult",
+"fak"
+]
+]
+},
+{
+"id": "pr2",
+"l": "E",
+"t": "PRB",
+"ty": "num",
+"calc": false,
+"q": "Av 9 kompisar får 3 följa med på en resa. Hur många olika resesällskap kan det bli?",
+"ans": 84,
+"tol": 0,
+"unit": "sällskap",
+"steps": [
+"Ett sällskap är bara en grupp, ordningen spelar ingen roll: $\\binom{9}{3}$.",
+"$\\binom{9}{3} = \\dfrac{9 \\cdot 8 \\cdot 7}{3 \\cdot 2 \\cdot 1} = 84$."
+],
+"tg": [
+[
+"komb",
+"binom"
+],
+[
+"mult",
+"binom"
+]
+]
+},
+{
+"id": "pr3",
+"l": "E",
+"t": "PRB",
+"ty": "num",
+"calc": false,
+"q": "Ett cykellås har tre rattar med siffrorna 0 till 9. Hur många inställningar finns det?",
+"ans": 1000,
+"tol": 0,
+"unit": "inställningar",
+"steps": [
+"Varje ratt ställs in för sig, och samma siffra får förekomma flera gånger.",
+"Multiplikationsprincipen: $10 \\cdot 10 \\cdot 10 = 1\\,000$."
+],
+"tg": [
+[],
+[
+"mult",
+"lika"
+]
+]
+},
+{
+"id": "pr4",
+"l": "E",
+"t": "PRB",
+"ty": "num",
+"calc": false,
+"q": "Sex elever tävlar i en frågesport. Det finns ett förstapris och ett andrapris. På hur många sätt kan priserna delas ut?",
+"ans": 30,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"Priserna är olika, så det spelar roll vem som får vilket.",
+"Förstapris: 6 sätt. Andrapris: 5 sätt.",
+"$6 \\cdot 5 = 30$."
+],
+"tg": [
+[
+"lika"
+],
+[],
+[
+"mult"
+]
+]
+},
+{
+"id": "pr5",
+"l": "C",
+"t": "PRB",
+"ty": "num",
+"calc": false,
+"q": "En hylla ska ha 4 olika mattebokar och 3 olika fysikböcker. Mattebokarna ska stå tillsammans. På hur många sätt kan böckerna ställas?",
+"ans": 576,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"Se mattebokarna som ett block. Då ordnas blocket och de 3 fysikböckerna: $4! = 24$ sätt.",
+"Inne i blocket ordnas mattebokarna: $4! = 24$ sätt.",
+"$24 \\cdot 24 = 576$."
+],
+"tg": [
+[
+"fak",
+"block"
+],
+[
+"fak",
+"block"
+],
+[
+"mult"
+]
+]
+},
+{
+"id": "pr6",
+"l": "C",
+"t": "PRB",
+"ty": "num",
+"calc": false,
+"q": "I en schackturnering med 10 spelare möter alla varandra exakt en gång. Hur många partier spelas?",
+"ans": 45,
+"tol": 0,
+"unit": "partier",
+"steps": [
+"Ett parti bestäms av vilka 2 spelare som möts, ordningen spelar ingen roll.",
+"$\\binom{10}{2} = \\dfrac{10 \\cdot 9}{2} = 45$."
+],
+"tg": [
+[
+"komb"
+],
+[
+"mult",
+"binom"
+]
+]
+},
+{
+"id": "pr7",
+"l": "C",
+"t": "PRB",
+"ty": "num",
+"calc": false,
+"q": "En påse innehåller 5 vita och 4 svarta kulor, alla numrerade. Man tar 3 kulor. På hur många sätt kan man få exakt 2 vita?",
+"ans": 40,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"Två vita av fem: $\\binom{5}{2} = 10$.",
+"En svart av fyra: $\\binom{4}{1} = 4$.",
+"Multiplikationsprincipen: $10 \\cdot 4 = 40$."
+],
+"tg": [
+[
+"binom"
+],
+[
+"binom"
+],
+[
+"mult",
+"lika"
+]
+]
+},
+{
+"id": "pr8",
+"l": "C",
+"t": "PRB",
+"ty": "num",
+"calc": false,
+"q": "Hur många ord (även utan betydelse) kan man bilda av bokstäverna i KLASS om de två S:en inte får stå bredvid varandra?",
+"ans": 36,
+"tol": 0,
+"unit": "ord",
+"steps": [
+"Alla ord: 5 bokstäver med två S, $\\dfrac{5!}{2!} = 60$.",
+"S:en bredvid varandra: se SS som en bokstav, då ordnas 4 enheter: $4! = 24$.",
+"Komplementet: $60 - 24 = 36$."
+],
+"tg": [
+[
+"fak"
+],
+[
+"fak"
+],
+[
+"kompl"
+]
+]
+},
+{
+"id": "pr9",
+"l": "C",
+"t": "PRB",
+"ty": "num",
+"calc": false,
+"q": "En fyrsiffrig kod har fyra olika siffror (0 till 9) som står i stigande ordning, till exempel 0479. Hur många sådana koder finns det?",
+"ans": 210,
+"tol": 0,
+"unit": "koder",
+"steps": [
+"När fyra siffror är valda finns bara ett sätt att skriva dem i stigande ordning.",
+"Det räcker alltså att välja vilka 4 siffror: $\\binom{10}{4}$.",
+"$\\binom{10}{4} = \\dfrac{10 \\cdot 9 \\cdot 8 \\cdot 7}{4 \\cdot 3 \\cdot 2 \\cdot 1} = 210$."
+],
+"tg": [
+[],
+[
+"binom"
+],
+[
+"mult",
+"binom"
+]
+]
+},
+{
+"id": "pr10",
+"l": "C",
+"t": "PRB",
+"ty": "num",
+"calc": true,
+"q": "Ett fotbollslag har 11 spelare. Tränaren väljer en målvakt och sedan fyra straffskyttar bland de andra, som ska skjuta i en bestämd turordning. På hur många sätt kan det göras?",
+"ans": 55440,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"Målvakten: 11 sätt.",
+"Fyra skyttar i ordning bland de 10 andra: $10 \\cdot 9 \\cdot 8 \\cdot 7 = 5\\,040$.",
+"$11 \\cdot 5\\,040 = 55\\,440$."
+],
+"tg": [
+[],
+[
+"mult",
+"perm"
+],
+[
+"mult"
+]
+]
+},
+{
+"id": "pr11",
+"l": "C",
+"t": "PRB",
+"ty": "num",
+"calc": false,
+"q": "En kommitté med 5 personer ska väljas bland 7 elever från klass 2A och 5 elever från klass 2B. Varje klass ska ha minst 2 i kommittén. Hur många kommittéer finns det?",
+"ans": 560,
+"tol": 0,
+"unit": "kommittéer",
+"steps": [
+"Möjliga fall: 2 från 2A och 3 från 2B, eller 3 från 2A och 2 från 2B.",
+"Fall 1: $\\binom{7}{2} \\cdot \\binom{5}{3} = 21 \\cdot 10 = 210$.",
+"Fall 2: $\\binom{7}{3} \\cdot \\binom{5}{2} = 35 \\cdot 10 = 350$.",
+"Additionsprincipen: $210 + 350 = 560$."
+],
+"tg": [
+[],
+[
+"mult",
+"binom"
+],
+[
+"mult",
+"binom"
+],
+[
+"add"
+]
+]
+},
+{
+"id": "pr12",
+"l": "C",
+"t": "PRB",
+"ty": "num",
+"calc": false,
+"q": "Tre olika priser lottas ut bland 10 elever, och samma elev kan vinna flera priser. På hur många sätt kan priserna fördelas?",
+"ans": 1000,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"Varje pris kan gå till vilken elev som helst, oberoende av de andra.",
+"$10 \\cdot 10 \\cdot 10 = 1\\,000$."
+],
+"tg": [
+[],
+[
+"mult"
+]
+]
+},
+{
+"id": "pr13",
+"l": "C",
+"t": "PRB",
+"ty": "num",
+"calc": false,
+"q": "På hur många sätt kan man välja tre olika tal bland 1, 2, …, 20 så att summan blir jämn?",
+"ans": 570,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"Det finns 10 jämna och 10 udda tal. Summan är jämn om antalet udda tal är 0 eller 2.",
+"Tre jämna: $\\binom{10}{3} = 120$.",
+"Ett jämnt och två udda: $10 \\cdot \\binom{10}{2} = 10 \\cdot 45 = 450$.",
+"$120 + 450 = 570$."
+],
+"tg": [
+[],
+[
+"binom"
+],
+[
+"mult",
+"binom"
+],
+[
+"add"
+]
+]
+},
+{
+"id": "pr14",
+"l": "C",
+"t": "PRB",
+"ty": "num",
+"calc": false,
+"q": "En signal består av tre flaggor som hissas ovanför varandra på en stång. Det finns sju flaggor i olika färger. Hur många signaler finns det?",
+"ans": 210,
+"tol": 0,
+"unit": "signaler",
+"steps": [
+"Placeringen uppifrån och ned ger olika signaler, och varje flagga finns bara en gång.",
+"$7 \\cdot 6 \\cdot 5 = 210$."
+],
+"tg": [
+[
+"lika"
+],
+[
+"mult"
+]
+]
+},
+{
+"id": "pr15",
+"l": "A",
+"t": "PRB",
+"ty": "num",
+"calc": false,
+"q": "Fyra par (åtta personer) ska sitta på en rad med åtta stolar så att varje par sitter bredvid varandra. På hur många sätt kan det göras?",
+"ans": 384,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"Se varje par som ett block. De fyra blocken ordnas: $4! = 24$.",
+"Inne i varje block finns 2 ordningar: $2^4 = 16$.",
+"$24 \\cdot 16 = 384$."
+],
+"tg": [
+[
+"fak",
+"block"
+],
+[
+"block"
+],
+[
+"mult"
+]
+]
+},
+{
+"id": "pr16",
+"l": "A",
+"t": "PRB",
+"ty": "num",
+"calc": false,
+"q": "Tre likadana torn ska ställas på ett schackbräde med $8 \\times 8$ rutor så att inga två står i samma rad eller samma kolumn. På hur många sätt kan det göras?",
+"ans": 18816,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"Välj vilka 3 rader som används: $\\binom{8}{3} = 56$.",
+"Raderna tas uppifrån och ned och får var sin kolumn, alla olika: $8 \\cdot 7 \\cdot 6 = 336$.",
+"Tornen är likadana, så inget mer att dividera bort: $56 \\cdot 336 = 18\\,816$."
+],
+"tg": [
+[
+"binom"
+],
+[
+"mult",
+"lika"
+],
+[
+"mult",
+"lika"
+]
+]
+},
+{
+"id": "pr17",
+"l": "A",
+"t": "PRB",
+"ty": "num",
+"calc": false,
+"q": "Nio olika böcker ska delas ut så att Ali får 4, Bea får 3 och Cleo får 2. På hur många sätt kan det göras?",
+"ans": 1260,
+"tol": 0,
+"unit": "sätt",
+"steps": [
+"Ali väljer först: $\\binom{9}{4} = 126$.",
+"Bea av de 5 som är kvar: $\\binom{5}{3} = 10$. Cleo får resten: $\\binom{2}{2} = 1$.",
+"$126 \\cdot 10 \\cdot 1 = 1\\,260$, vilket är samma sak som $\\dfrac{9!}{4! \\cdot 3! \\cdot 2!}$."
+],
+"tg": [
+[
+"binom"
+],
+[
+"binom",
+"rest"
+],
+[
+"mult",
+"fak"
+]
+]
+},
+{
+"id": "pr18",
+"l": "A",
+"t": "PRB",
+"ty": "num",
+"calc": false,
+"q": "Hur många positiva heltal mindre än 10 000 har siffersumman 3?",
+"ans": 20,
+"tol": 0,
+"unit": "tal",
+"steps": [
+"Skriv talen med fyra siffror, 0000 till 9999. Siffrorna ska ha summan 3, och ingen siffra kan bli större än 3.",
+"Fall: en siffra är 3 (4 tal), en 2 och en 1 ($4 \\cdot 3 = 12$ tal), eller tre ettor ($\\binom{4}{3} = 4$ tal).",
+"$4 + 12 + 4 = 20$. Talet 0000 har summan 0 och räknas inte."
+],
+"tg": [
+[],
+[
+"mult",
+"binom"
+],
+[
+"add"
+]
+]
+},
+{
+"id": "pr19",
+"l": "A",
+"t": "PRB",
+"ty": "num",
+"calc": false,
+"q": "Sex personer ska sitta runt ett runt bord. Två av dem, Sam och Tea, vill inte sitta bredvid varandra. Placeringar som bara skiljer sig genom en rotation räknas som lika. Hur många placeringar finns det?",
+"ans": 72,
+"tol": 0,
+"unit": "placeringar",
+"steps": [
+"Alla placeringar: fixera en person, de andra 5 ordnas: $5! = 120$.",
+"Sam och Tea bredvid varandra: se dem som ett block, 5 enheter runt bordet ger $4! = 24$, gånger 2 ordningar inne i blocket: $48$.",
+"Komplementet: $120 - 48 = 72$."
+],
+"tg": [
+[
+"fak",
+"rund"
+],
+[
+"fak",
+"block",
+"rund"
+],
+[
+"kompl"
+]
+]
+},
+{
+"id": "pr20",
+"l": "A",
+"t": "PRB",
+"ty": "num",
+"calc": false,
+"q": "En kod består av sex tecken: exakt tre A och tre B, till exempel ABBABA. Hur många koder finns det där inga tre A står i följd?",
+"ans": 16,
+"tol": 0,
+"unit": "koder",
+"steps": [
+"Alla koder: välj platserna för de tre A:na, $\\binom{6}{3} = 20$.",
+"Tre A i följd: blocket AAA kan börja på plats 1, 2, 3 eller 4, alltså 4 koder.",
+"$20 - 4 = 16$."
+],
+"tg": [
+[
+"binom"
+],
+[
+"block"
+],
+[]
+]
 }
 ]

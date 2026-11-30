@@ -102,6 +102,7 @@ a{color:var(--accent)}
 .t-BIN{--c:var(--s-j)}
 .t-LAD{--c:var(--s-l)}
 .t-MAN{--c:var(--s-i)}
+.t-PRB{--c:var(--s-k)}
 .t-FOR{--c:var(--s-m)}
 .st-f{--sc:var(--st-f)} .st-v{--sc:var(--st-v)} .st-g{--sc:var(--st-g)} .st-u{--sc:var(--st-u)}
 
@@ -764,7 +765,7 @@ main p,main li{max-width:70ch}
     <!-- START -->
     <section id="screen-start" aria-labelledby="start-h">
       <h1 id="start-h">Övningsprov</h1>
-      <p>Uppgifter i kombinatorik, binomialsatsen, lådprincipen och mängdlära. Varje uppgift visar om miniräknare är tillåten. Facit visas steg för steg, och AI-hjälpen svarar på frågor om facit.</p>
+      <p>Uppgifter i kombinatorik, binomialsatsen, lådprincipen och mängdlära. Varje uppgift visar om miniräknare är tillåten. Under Problemlösning står det inte vilken metod uppgiften gäller, så där får du själv avgöra hur du ska räkna. Facit visas steg för steg, och AI-hjälpen svarar på frågor om facit.</p>
       <p class="muted small">Räkneuppgifterna rättas automatiskt och resonemangsuppgifterna rättar du själv mot facit. Det är inte det riktiga provet.</p>
 
       <form id="setup" novalidate>
@@ -1096,7 +1097,7 @@ main p,main li{max-width:70ch}
 <script>
 (function(){
 'use strict';
-var SUBJ = {"ls": {"prov": "matte5-prov-v1", "kort": "matte5-kort-v1", "las": "matte5-las-v1", "pse": "matte5-pse-v1"}, "pse": false, "topics": [{"id": "MUL", "name": "Multiplikations- och additionsprincipen", "ref": "avsnittet om multiplikations- och additionsprincipen", "c": "d"}, {"id": "PER", "name": "Permutationer", "ref": "avsnittet om permutationer", "c": "g"}, {"id": "KOM", "name": "Kombinationer", "ref": "avsnittet om kombinationer och mer om kombinatorik", "c": "a"}, {"id": "BIN", "name": "Binomialsatsen", "ref": "avsnittet om binomialsatsen", "c": "j"}, {"id": "LAD", "name": "Lådprincipen", "ref": "avsnittet om lådprincipen", "c": "l"}, {"id": "MAN", "name": "Mängdlära", "ref": "avsnittet om mängdlära och Venndiagram", "c": "i"}], "decks": [{"id": "MUL", "name": "Multiplikations- och additionsprincipen", "on": true}, {"id": "PER", "name": "Permutationer", "on": true}, {"id": "KOM", "name": "Kombinationer", "on": true}, {"id": "BIN", "name": "Binomialsatsen", "on": true}, {"id": "LAD", "name": "Lådprincipen", "on": true}, {"id": "MAN", "name": "Mängdlära", "on": true}, {"id": "FOR", "name": "Formler", "on": true, "fact": true, "c": "m", "formula": true}], "flipq": {"FOR": "Vilken formel eller vilket uttryck?"}, "revq": {"FOR": "Vad beskriver formeln?"}, "matchDecks": ["FOR"]};
+var SUBJ = {"ls": {"prov": "matte5-prov-v1", "kort": "matte5-kort-v1", "las": "matte5-las-v1", "pse": "matte5-pse-v1"}, "pse": false, "topics": [{"id": "MUL", "name": "Multiplikations- och additionsprincipen", "ref": "avsnittet om multiplikations- och additionsprincipen", "c": "d"}, {"id": "PER", "name": "Permutationer", "ref": "avsnittet om permutationer", "c": "g"}, {"id": "KOM", "name": "Kombinationer", "ref": "avsnittet om kombinationer och mer om kombinatorik", "c": "a"}, {"id": "BIN", "name": "Binomialsatsen", "ref": "avsnittet om binomialsatsen", "c": "j"}, {"id": "LAD", "name": "Lådprincipen", "ref": "avsnittet om lådprincipen", "c": "l"}, {"id": "MAN", "name": "Mängdlära", "ref": "avsnittet om mängdlära och Venndiagram", "c": "i"}, {"id": "PRB", "name": "Problemlösning", "ref": "hela kombinatoriken: läs uppgiften och välj själv metod", "c": "k"}], "decks": [{"id": "MUL", "name": "Multiplikations- och additionsprincipen", "on": true}, {"id": "PER", "name": "Permutationer", "on": true}, {"id": "KOM", "name": "Kombinationer", "on": true}, {"id": "BIN", "name": "Binomialsatsen", "on": true}, {"id": "LAD", "name": "Lådprincipen", "on": true}, {"id": "MAN", "name": "Mängdlära", "on": true}, {"id": "FOR", "name": "Formler", "on": true, "fact": true, "c": "m", "formula": true}], "flipq": {"FOR": "Vilken formel eller vilket uttryck?"}, "revq": {"FOR": "Vad beskriver formeln?"}, "matchDecks": ["FOR"]};
 window.Q = (window.Q || []).concat(/*__Q__*/);
 
 /* ---------- data, settings, helpers, scoring ---------- */

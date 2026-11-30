@@ -25,7 +25,7 @@ async function overflow(page, what) {
   page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   await page.goto(URL); await page.evaluate(() => localStorage.clear()); await page.reload();
   const N = await page.evaluate(() => window.Q.length);
-  ok(N === 130, '130 uppgifter, fick ' + N);
+  ok(N === 150, '150 uppgifter, fick ' + N);
   ok(await page.locator('#calc-all').count() === 1 && await page.locator('#skip-solved').isChecked(), 'miniräknarval och hoppa-över-lösta finns');
   await overflow(page, 'start');
 

@@ -278,6 +278,36 @@ R['ma15'] = sum(1 for k in range(9) for c in it.combinations(range(1, 9), k) if 
 # ma16: minsta snitt över alla placeringar = sök över storleken på unionen
 R['ma16'] = min(30 + 25 - u for u in range(30, 51))
 
+# ---------- PRB (problemlösning), räknas fram genom uppräkning
+P = it.permutations
+R['pr1'] = sum(1 for _ in P(range(4)))
+R['pr2'] = sum(1 for _ in it.combinations(range(9), 3))
+R['pr3'] = sum(1 for _ in it.product(range(10), repeat=3))
+R['pr4'] = sum(1 for _ in P(range(6), 2))
+R['pr5'] = sum(1 for p in P('MMMMFFF'[:0] or range(7)) if max(p.index(i) for i in range(4)) - min(p.index(i) for i in range(4)) == 3)
+R['pr6'] = sum(1 for _ in it.combinations(range(10), 2))
+R['pr7'] = sum(1 for c in it.combinations(range(9), 3) if sum(1 for x in c if x < 5) == 2)
+R['pr8'] = len({w for w in P('KLASS') if 'SS' not in ''.join(w)})
+R['pr9'] = sum(1 for c in it.product(range(10), repeat=4) if all(c[i] < c[i + 1] for i in range(3)))
+R['pr10'] = sum(1 for g in range(11) for _ in P([x for x in range(11) if x != g], 4))
+R['pr11'] = sum(1 for c in it.combinations(range(12), 5) if sum(1 for x in c if x < 7) >= 2 and sum(1 for x in c if x >= 7) >= 2)
+R['pr12'] = sum(1 for _ in it.product(range(10), repeat=3))
+R['pr13'] = sum(1 for c in it.combinations(range(1, 21), 3) if sum(c) % 2 == 0)
+R['pr14'] = sum(1 for _ in P(range(7), 3))
+R['pr15'] = sum(1 for p in P(range(8)) if all(abs(p.index(2 * k) - p.index(2 * k + 1)) == 1 for k in range(4)))
+R['pr16'] = sum(1 for c in it.combinations(range(64), 3) if len({x // 8 for x in c}) == 3 and len({x % 8 for x in c}) == 3)
+R['pr17'] = sum(1 for a in it.product(range(3), repeat=9) if a.count(0) == 4 and a.count(1) == 3)
+R['pr18'] = sum(1 for n in range(1, 10000) if sum(map(int, str(n))) == 3)
+def round_table(n, bad):
+    seen = set()
+    for p in P(range(n)):
+        i = p.index(0); r = p[i:] + p[:i]
+        if r in seen: continue
+        seen.add(r)
+    return sum(1 for r in seen if abs(r.index(bad[0]) - r.index(bad[1])) not in (1, n - 1))
+R['pr19'] = round_table(6, (1, 2))
+R['pr20'] = len({w for w in P('AAABBB') if 'AAA' not in ''.join(w)})
+
 if __name__ == '__main__':
     Q = json.load(open('q.json'))
     ans = {q['id']: q['ans'] for q in Q if q['ty'] == 'num'}

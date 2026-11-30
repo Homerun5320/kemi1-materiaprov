@@ -303,11 +303,53 @@ O('re3', 'A', 'MAN', False, r'Visa med multiplikationsprincipen att en mängd me
   [r'Varje element är med eller inte: 2 val per element ger $2^n$ delmängder.', r'Räknat efter storlek: $\binom{n}{k}$ delmängder med $k$ element. Summera över $k = 0, \dots, n$.', r'Båda räknar samma delmängder, så $\sum_{k=0}^{n}\binom{n}{k} = 2^n$. Det följer också av binomialsatsen för $(1+1)^n$.'],
   [r'Använder multiplikationsprincipen: två val för varje element ger $2^n$', r'Räknar delmängderna efter storlek med $\binom{n}{k}$ och summerar', r'Kopplar ihop de två metoderna (till exempel med binomialsatsen för $(1+1)^n$)'])
 
+# ================= PRB: problemlösning (blandat, frågan säger inte vilken metod som gäller)
+N('pr1', 'E', 'PRB', False, r'Fyra vänner ska ta ett foto där alla står på en rad. Hur många olika foton kan de ta?', 24, 'foton',
+  [r'Alla fyra ställs i en ordning, och ordningen ger olika foton: $4!$.', r'$4! = 4 \cdot 3 \cdot 2 \cdot 1 = 24$.'])
+N('pr2', 'E', 'PRB', False, r'Av 9 kompisar får 3 följa med på en resa. Hur många olika resesällskap kan det bli?', 84, 'sällskap',
+  [r'Ett sällskap är bara en grupp, ordningen spelar ingen roll: $\binom{9}{3}$.', r'$\binom{9}{3} = \dfrac{9 \cdot 8 \cdot 7}{3 \cdot 2 \cdot 1} = 84$.'])
+N('pr3', 'E', 'PRB', False, r'Ett cykellås har tre rattar med siffrorna 0 till 9. Hur många inställningar finns det?', 1000, 'inställningar',
+  [r'Varje ratt ställs in för sig, och samma siffra får förekomma flera gånger.', r'Multiplikationsprincipen: $10 \cdot 10 \cdot 10 = 1\,000$.'])
+N('pr4', 'E', 'PRB', False, r'Sex elever tävlar i en frågesport. Det finns ett förstapris och ett andrapris. På hur många sätt kan priserna delas ut?', 30, 'sätt',
+  [r'Priserna är olika, så det spelar roll vem som får vilket.', r'Förstapris: 6 sätt. Andrapris: 5 sätt.', r'$6 \cdot 5 = 30$.'])
+N('pr5', 'C', 'PRB', False, r'En hylla ska ha 4 olika mattebokar och 3 olika fysikböcker. Mattebokarna ska stå tillsammans. På hur många sätt kan böckerna ställas?', 576, 'sätt',
+  [r'Se mattebokarna som ett block. Då ordnas blocket och de 3 fysikböckerna: $4! = 24$ sätt.', r'Inne i blocket ordnas mattebokarna: $4! = 24$ sätt.', r'$24 \cdot 24 = 576$.'])
+N('pr6', 'C', 'PRB', False, r'I en schackturnering med 10 spelare möter alla varandra exakt en gång. Hur många partier spelas?', 45, 'partier',
+  [r'Ett parti bestäms av vilka 2 spelare som möts, ordningen spelar ingen roll.', r'$\binom{10}{2} = \dfrac{10 \cdot 9}{2} = 45$.'])
+N('pr7', 'C', 'PRB', False, r'En påse innehåller 5 vita och 4 svarta kulor, alla numrerade. Man tar 3 kulor. På hur många sätt kan man få exakt 2 vita?', 40, 'sätt',
+  [r'Två vita av fem: $\binom{5}{2} = 10$.', r'En svart av fyra: $\binom{4}{1} = 4$.', r'Multiplikationsprincipen: $10 \cdot 4 = 40$.'])
+N('pr8', 'C', 'PRB', False, r'Hur många ord (även utan betydelse) kan man bilda av bokstäverna i KLASS om de två S:en inte får stå bredvid varandra?', 36, 'ord',
+  [r'Alla ord: 5 bokstäver med två S, $\dfrac{5!}{2!} = 60$.', r'S:en bredvid varandra: se SS som en bokstav, då ordnas 4 enheter: $4! = 24$.', r'Komplementet: $60 - 24 = 36$.'])
+N('pr9', 'C', 'PRB', False, r'En fyrsiffrig kod har fyra olika siffror (0 till 9) som står i stigande ordning, till exempel 0479. Hur många sådana koder finns det?', 210, 'koder',
+  [r'När fyra siffror är valda finns bara ett sätt att skriva dem i stigande ordning.', r'Det räcker alltså att välja vilka 4 siffror: $\binom{10}{4}$.', r'$\binom{10}{4} = \dfrac{10 \cdot 9 \cdot 8 \cdot 7}{4 \cdot 3 \cdot 2 \cdot 1} = 210$.'])
+N('pr10', 'C', 'PRB', True, r'Ett fotbollslag har 11 spelare. Tränaren väljer en målvakt och sedan fyra straffskyttar bland de andra, som ska skjuta i en bestämd turordning. På hur många sätt kan det göras?', 55440, 'sätt',
+  [r'Målvakten: 11 sätt.', r'Fyra skyttar i ordning bland de 10 andra: $10 \cdot 9 \cdot 8 \cdot 7 = 5\,040$.', r'$11 \cdot 5\,040 = 55\,440$.'])
+N('pr11', 'C', 'PRB', False, r'En kommitté med 5 personer ska väljas bland 7 elever från klass 2A och 5 elever från klass 2B. Varje klass ska ha minst 2 i kommittén. Hur många kommittéer finns det?', 560, 'kommittéer',
+  [r'Möjliga fall: 2 från 2A och 3 från 2B, eller 3 från 2A och 2 från 2B.', r'Fall 1: $\binom{7}{2} \cdot \binom{5}{3} = 21 \cdot 10 = 210$.', r'Fall 2: $\binom{7}{3} \cdot \binom{5}{2} = 35 \cdot 10 = 350$.', r'Additionsprincipen: $210 + 350 = 560$.'])
+N('pr12', 'C', 'PRB', False, r'Tre olika priser lottas ut bland 10 elever, och samma elev kan vinna flera priser. På hur många sätt kan priserna fördelas?', 1000, 'sätt',
+  [r'Varje pris kan gå till vilken elev som helst, oberoende av de andra.', r'$10 \cdot 10 \cdot 10 = 1\,000$.'])
+N('pr13', 'C', 'PRB', False, r'På hur många sätt kan man välja tre olika tal bland 1, 2, …, 20 så att summan blir jämn?', 570, 'sätt',
+  [r'Det finns 10 jämna och 10 udda tal. Summan är jämn om antalet udda tal är 0 eller 2.', r'Tre jämna: $\binom{10}{3} = 120$.', r'Ett jämnt och två udda: $10 \cdot \binom{10}{2} = 10 \cdot 45 = 450$.', r'$120 + 450 = 570$.'])
+N('pr14', 'C', 'PRB', False, r'En signal består av tre flaggor som hissas ovanför varandra på en stång. Det finns sju flaggor i olika färger. Hur många signaler finns det?', 210, 'signaler',
+  [r'Placeringen uppifrån och ned ger olika signaler, och varje flagga finns bara en gång.', r'$7 \cdot 6 \cdot 5 = 210$.'])
+N('pr15', 'A', 'PRB', False, r'Fyra par (åtta personer) ska sitta på en rad med åtta stolar så att varje par sitter bredvid varandra. På hur många sätt kan det göras?', 384, 'sätt',
+  [r'Se varje par som ett block. De fyra blocken ordnas: $4! = 24$.', r'Inne i varje block finns 2 ordningar: $2^4 = 16$.', r'$24 \cdot 16 = 384$.'])
+N('pr16', 'A', 'PRB', False, r'Tre likadana torn ska ställas på ett schackbräde med $8 \times 8$ rutor så att inga två står i samma rad eller samma kolumn. På hur många sätt kan det göras?', 18816, 'sätt',
+  [r'Välj vilka 3 rader som används: $\binom{8}{3} = 56$.', r'Raderna tas uppifrån och ned och får var sin kolumn, alla olika: $8 \cdot 7 \cdot 6 = 336$.', r'Tornen är likadana, så inget mer att dividera bort: $56 \cdot 336 = 18\,816$.'])
+N('pr17', 'A', 'PRB', False, r'Nio olika böcker ska delas ut så att Ali får 4, Bea får 3 och Cleo får 2. På hur många sätt kan det göras?', 1260, 'sätt',
+  [r'Ali väljer först: $\binom{9}{4} = 126$.', r'Bea av de 5 som är kvar: $\binom{5}{3} = 10$. Cleo får resten: $\binom{2}{2} = 1$.', r'$126 \cdot 10 \cdot 1 = 1\,260$, vilket är samma sak som $\dfrac{9!}{4! \cdot 3! \cdot 2!}$.'])
+N('pr18', 'A', 'PRB', False, r'Hur många positiva heltal mindre än 10 000 har siffersumman 3?', 20, 'tal',
+  [r'Skriv talen med fyra siffror, 0000 till 9999. Siffrorna ska ha summan 3, och ingen siffra kan bli större än 3.', r'Fall: en siffra är 3 (4 tal), en 2 och en 1 ($4 \cdot 3 = 12$ tal), eller tre ettor ($\binom{4}{3} = 4$ tal).', r'$4 + 12 + 4 = 20$. Talet 0000 har summan 0 och räknas inte.'])
+N('pr19', 'A', 'PRB', False, r'Sex personer ska sitta runt ett runt bord. Två av dem, Sam och Tea, vill inte sitta bredvid varandra. Placeringar som bara skiljer sig genom en rotation räknas som lika. Hur många placeringar finns det?', 72, 'placeringar',
+  [r'Alla placeringar: fixera en person, de andra 5 ordnas: $5! = 120$.', r'Sam och Tea bredvid varandra: se dem som ett block, 5 enheter runt bordet ger $4! = 24$, gånger 2 ordningar inne i blocket: $48$.', r'Komplementet: $120 - 48 = 72$.'])
+N('pr20', 'A', 'PRB', False, r'En kod består av sex tecken: exakt tre A och tre B, till exempel ABBABA. Hur många koder finns det där inga tre A står i följd?', 16, 'koder',
+  [r'Alla koder: välj platserna för de tre A:na, $\binom{6}{3} = 20$.', r'Tre A i följd: blocket AAA kan börja på plats 1, 2, 3 eller 4, alltså 4 koder.', r'$20 - 4 = 16$.'])
+
 if __name__ == '__main__':
     ids = [q['id'] for q in Q]
     assert len(ids) == len(set(ids)), 'dubblett-id'
     for q in Q:
-        assert q['l'] in 'ECA' and q['t'] in ('MUL', 'PER', 'KOM', 'BIN', 'LAD', 'MAN') and q['steps']
+        assert q['l'] in 'ECA' and q['t'] in ('MUL', 'PER', 'KOM', 'BIN', 'LAD', 'MAN', 'PRB') and q['steps']
     json.dump(Q, open('q.json', 'w'), ensure_ascii=False, indent=0)
     from collections import Counter
     print(len(Q), dict(Counter(q['t'] for q in Q)), dict(Counter(q['l'] for q in Q)), 'miniräknare:', sum(q['calc'] for q in Q))
