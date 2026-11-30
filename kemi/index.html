@@ -511,6 +511,10 @@ select{display:block;width:100%;min-height:44px;padding:.55rem .7rem;border:1px 
 
 
 
+
+
+
+
 /*BEGREPP-CSS*/.bg-search{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin:.8rem 0 1rem}.bg-search input{flex:1 1 16rem;min-height:44px;padding:.5rem .9rem;font:inherit;color:var(--text)}.bg-sec h3{margin:1.4rem 0 .5rem}.tblwrap{overflow-x:auto}.bg-tbl{display:table;width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:.92rem;white-space:normal}.bg-tbl th,.bg-tbl td{white-space:normal;overflow-wrap:break-word}.bg-tbl th,.bg-tbl td{padding:.5rem .6rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}.bg-tbl thead th:first-child{width:30%}.bg-tbl tbody th{font-weight:650}.bg-tbl thead th{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}@media (max-width:560px){.bg-tbl,.bg-tbl tbody,.bg-tbl tr,.bg-tbl th,.bg-tbl td{display:block;width:auto}.bg-tbl thead{display:none}.bg-tbl tr{padding:.5rem 0;border-bottom:1px solid var(--line)}.bg-tbl th,.bg-tbl td{border:0;padding:.1rem 0}.bg-tbl tr[hidden]{display:none}}/*BEGREPP-CSS-END*/
 /*GLAS-START: flytande glas över alla ämnessidor (läggs sist, skriver över den äldre stilen) */
 @font-face{font-family:'Atkinson Hyperlegible Next';font-style:normal;font-display:swap;font-weight:200 800;src:url(../fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -697,6 +701,44 @@ b,strong{font-weight:700}
 main p,main li{max-width:70ch}
 @media (max-width:420px){body{font-size:16px}}
 /*LASBAR-END*/
+/*UPPLAGG: layout (impeccable layout) – kompakta val, Starta-rad som alltid syns, kort i två kolumner, innehållslist i Läs */
+#setup legend,#kort-setup legend{font-family:var(--read);text-transform:none;letter-spacing:0;font-size:1rem;font-weight:700;color:var(--text);margin:0 0 .5rem}
+#setup .opts,#kort-setup .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(13.5rem,1fr));gap:.45rem;margin:0 0 1.5rem;padding:0;border:0}
+#setup .opts>legend,#kort-setup .opts>legend{grid-column:1 / -1;float:left;width:100%}
+#setup .opts .choice,#kort-setup .opts .choice{margin:0;min-height:2.75rem;height:100%;align-items:center;padding:.5rem .8rem;line-height:1.35}
+.startbar{position:sticky;bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:5;display:inline-flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;width:fit-content;max-width:100%;margin:.5rem 0 0;padding:.45rem .55rem .45rem .45rem;border:1px solid var(--glass-line);border-radius:999px;background:color-mix(in srgb,var(--base) 80%,transparent);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:0 10px 30px -14px rgba(20,24,60,.45)}
+.startbar .btn.primary{margin:0;order:-1}
+.startbar .sum{margin:0;padding-right:.4rem;color:var(--text);font-size:.92rem}
+@media (max-width:560px){
+  .startbar{max-width:calc(100% - 4.25rem)}
+  .startbar .sum{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .modes{display:flex;flex-wrap:wrap;margin:0}
+  .mode{flex:1 1 auto;min-width:0;font-size:.9rem;padding:.35rem .5rem;white-space:nowrap}
+}
+@media (min-width:1100px){
+  #setup>.startbar{grid-column:1 / -1}
+  #screen-kort-start{max-width:72rem}
+  #screen-kort-start>p{max-width:46rem}
+  #kort-setup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);column-gap:2.75rem;align-items:start}
+  #kort-setup>*{grid-column:1}
+  #kort-setup>#kort-decks{grid-column:2;grid-row:1 / span 12}
+  #kort-setup>.startbar{grid-column:1 / -1}
+  #kort-decks .tiles{grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr))}
+}
+/* Läs: innehållslisten följer med i sidled på breda skärmar och visar var du är */
+@media (min-width:1180px){
+  #screen-las:not([hidden]){display:grid;grid-template-columns:15.5rem minmax(0,1fr);column-gap:2.5rem;max-width:68rem;align-items:start}
+  #screen-las>*{grid-column:2;min-width:0}
+  #screen-las>nav.toc{grid-column:1;grid-row:1 / span 60;position:sticky;top:6.5rem;max-height:calc(100vh - 8rem);overflow:auto;padding:.25rem .25rem .5rem 0;scrollbar-width:thin}
+  #screen-las>nav.toc ol{grid-template-columns:1fr;gap:.2rem;margin:0}
+  #screen-las>nav.toc a{min-height:2.4rem;padding:.3rem .55rem;border-color:transparent;background:transparent;box-shadow:none;font-family:var(--read);font-size:.9rem;line-height:1.3}
+  #screen-las>nav.toc a::before{width:1.45rem;height:1.45rem;font-size:.72rem;font-family:var(--mono)}
+  #screen-las>nav.toc a:hover{background:var(--subtle);border-color:var(--glass-line)}
+  #screen-las>nav.toc a[aria-current="true"]{background:color-mix(in srgb,var(--accent) 10%,var(--glass-hi));border-color:color-mix(in srgb,var(--accent) 40%,transparent);color:var(--text);font-weight:700}
+  #screen-las>nav.toc::before{content:"Innehåll";display:block;margin:0 0 .5rem .55rem;font-weight:700;font-size:.95rem}
+}
+.las{scroll-margin-top:6rem}
+/*UPPLAGG-END*/
 /*GLAS-END*/
 </style>
 </head>
@@ -748,8 +790,7 @@ main p,main li{max-width:70ch}
           <label class="choice" for="len-20"><input type="radio" name="len" id="len-20" value="20"><span>20 slumpade frågor</span></label>
           <label class="choice" for="len-all"><input type="radio" name="len" id="len-all" value="all"><span id="len-all-text">Alla frågor</span></label>
         </fieldset>
-        <p class="muted small sum" id="sel-sum" aria-live="polite"></p>
-        <button class="btn primary" id="btn-start" type="submit">Starta</button>
+        <div class="startbar"><p class="muted small sum" id="sel-sum" aria-live="polite"></p><button class="btn primary" id="btn-start" type="submit">Starta</button></div>
       </form>
 
       <p class="muted small formnote">Skriv formler som vanlig text, till exempel H2O, Na+ eller 1s2 2s2.</p>
@@ -833,8 +874,7 @@ main p,main li{max-width:70ch}
           <label class="choice" for="kl-all"><input type="radio" name="klen" id="kl-all" value="all"><span id="kl-all-text">Alla kort</span></label>
           <label class="chk kchk" for="k-only"><input type="checkbox" id="k-only"> Bara kort jag inte kan än</label>
         </fieldset>
-        <p class="muted small sum" id="k-sum" aria-live="polite"></p>
-        <button class="btn primary" id="k-start" type="submit">Börja öva</button>
+        <div class="startbar"><p class="muted small sum" id="k-sum" aria-live="polite"></p><button class="btn primary" id="k-start" type="submit">Börja öva</button></div>
       </form>
       <p class="muted small kprog"><span id="k-prog"></span> <button class="linkbtn" id="k-reset" type="button">Börja om från noll</button></p>
     </section>
@@ -5117,5 +5157,27 @@ if (location.hostname === STATS_HOST && !navigator.webdriver && typeof fetch ===
 })();
 })();
 </script>
+<script>/*UPPLAGG-JS*/(function(){
+  // Läs: markera avsnittet du läser i innehållslisten (bara visuellt, inget sparas).
+  var toc = document.querySelector('#screen-las nav.toc');
+  if (!toc || !('IntersectionObserver' in window)) return;
+  var links = {}, arts = [];
+  toc.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el) { links[el.id] = a; arts.push(el); }
+  });
+  var seen = {};
+  function mark() {
+    var best = null;
+    arts.forEach(function (el) { if (seen[el.id]) { if (!best || el.getBoundingClientRect().top < best.getBoundingClientRect().top) best = el; } });
+    if (!best) return;
+    Object.keys(links).forEach(function (id) { if (id === best.id) links[id].setAttribute('aria-current', 'true'); else links[id].removeAttribute('aria-current'); });
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
+    mark();
+  }, {rootMargin: '-20% 0px -55% 0px'});
+  arts.forEach(function (el) { io.observe(el); });
+})();</script><!--UPPLAGG-JS-END-->
 </body>
 </html>
