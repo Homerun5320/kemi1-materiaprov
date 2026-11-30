@@ -78,4 +78,17 @@ a.tile:hover .in{transform:none}
 .foot{font-size:.8rem}
 @media (prefers-reduced-motion:reduce){body::before{animation:none}a.tile,a.tile::after{transition:none}}
 @media print{body::before{display:none}}
+
+/*LUGN: dämpade färger och stilla bakgrund (2026-11-30) */
+:root{--b1:#cfe3f3;--b2:#ddd6f3;--b3:#f1dce6;--b4:#dcebdc;--base:#eef0f5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--b1:#1b2c44;--b2:#271f43;--b3:#33203a;--b4:#16302c;--base:#0b0d18}}
+:root[data-theme="dark"]{--b1:#1b2c44;--b2:#271f43;--b3:#33203a;--b4:#16302c;--base:#0b0d18}
+body::before{animation:none;opacity:.7;filter:blur(60px)}
+
+h1{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--text)}
+a.tile{background:color-mix(in srgb,var(--c) 18%,var(--glass))}
+a.tile::after{display:none}
+.el{background:color-mix(in srgb,var(--c) 40%,var(--glass-hi));box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.feat li::before{background:var(--accent)}
+/*LUGN-END*/
 /*GLAS-END*/
