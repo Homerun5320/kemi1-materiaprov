@@ -190,5 +190,35 @@ i = s.find('var CORPUS = ') + len('var CORPUS = ')
 old, e = json.JSONDecoder().raw_decode(s[i:])
 s = s[:i] + json.dumps(build(s), ensure_ascii=False) + s[i + e:]
 
+# ---------- 6. Bilder i Läs ----------
+from bilder_data import FIG
+BJ = {b['slug']: b for b in json.load(open(os.path.join(D, '..', '..', 'bilder', 'bilder.json')))}
+s = re.sub(r'\n *<!--BILD-START-->.*?<!--BILD-END-->', '', s, flags=re.S)
+s = re.sub(r'\n +\n', '\n', s)
+for slug, aid, where, alt, cap, credit in FIG:
+    b = BJ[slug]
+    fig = ('<!--BILD-START--><figure class="lasfig"><img src="../%s" width="%d" height="%d" loading="lazy" decoding="async" alt="%s">'
+           '<figcaption>%s <span class="credit">Bild: %s. Public domain, via <a href="%s" target="_blank" rel="noopener">Wikimedia Commons</a>.</span></figcaption></figure><!--BILD-END-->'
+           % (b['file'], b['w'], b['h'], H.escape(alt), cap, credit, H.escape(b['page'])))
+    a = s.find('id="' + aid + '"'); e = s.find('</article>', a); assert a > 0
+    if where == 'start':
+        k = s.find('</p>', a) + 4
+    elif where == 'end':
+        k = s.find('        <p class="lasgo">', a)
+    else:
+        k = s.find('<h3>' + where[3:], a); assert 0 < k < e, (slug, where)
+        k = s.rfind('\n', 0, k)
+    assert 0 < k < e, slug
+    s = s[:k] + '\n        ' + fig + s[k:]
+
+css = """.lasfig{margin:1.4rem 0;padding:0;max-width:68ch}
+.lasfig img{display:block;width:100%;height:auto;max-height:28rem;object-fit:contain;border-radius:14px;background:var(--subtle);border:1px solid var(--glass-line,var(--line))}
+.lasfig figcaption{margin-top:.5rem;font-size:.92rem;line-height:1.5;color:var(--text)}
+.lasfig .credit{display:block;margin-top:.2rem;font-size:.8rem;color:var(--muted)}
+"""
+s = re.sub(r'/\*BILD-CSS-START\*/.*?/\*BILD-CSS-END\*/\n', '', s, flags=re.S)
+k = s.find('/*GLAS-START')
+s = s[:k] + '/*BILD-CSS-START*/\n' + css + '/*BILD-CSS-END*/\n' + s[k:]
+
 open(P, 'w').write(s)
 print('ok', len(s))

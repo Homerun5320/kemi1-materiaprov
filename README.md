@@ -50,6 +50,8 @@ Nycklarna i `index.html` är de publika nycklarna, som är gjorda för att ligga
 
 Under `historia/` ligger Historia 1a1 med tre flikar (Övningsprov, Begreppskort, Läs): https://homerun5320.github.io/kemi1-materiaprov/historia/. Innehållet bygger på infobladet inför prov 1 och lärobokens sidor 44–45 och 58–71, och har åtta områden: medeltiden, upptäcktsresorna och globaliseringen, världsdelarna binds samman (triangelhandeln, slavhandeln och Asien), reformationen, den vetenskapliga revolutionen, upplysningen, den amerikanska och den franska revolutionen. Det finns 126 frågor på nivå E, C och A (58 på E, 50 på C och 18 på A) och 142 begreppskort. Bokinnehållet läggs in med `python3 kalla/historia/apply.py` (data i `bok_data.py` och `bok_kb.js`), som kan köras flera gånger.
 
+**Bilder i Historia:** Läs har tio historiska bilder (målningar och gravyrer) som alla är public domain, hämtade från Wikimedia Commons. Varje bild har en bildtext med upphovsperson och källa, och listan finns i `bilder/README.md`. Inga bilder från läroboken används.
+
 **Joels AI-hjälp** är ingen AI-chatt utan en egen sökmotor som körs i webbläsaren, med 101 färdiga förklaringar. Om ingen passar söker den även i hela Läs-texten, begreppskorten och facit och visar det som står närmast. Inget du skriver skickas någonstans, den kostar inget och den hämtar inget från någon annan sida. Historia har ingen besöksräkning och ingen feedbackruta.
 
 ## Startsida och adresser
