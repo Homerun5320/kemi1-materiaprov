@@ -1,0 +1,14 @@
+[
+ {"slug":"vitruvius","sec":"las-1","cand":["Da_Vinci_Vitruve_Luc_Viatour.jpg","Leonardo_da_Vinci-_Vitruvian_Man.JPG"]},
+ {"slug":"magellan-victoria","sec":"las-2","cand":["Ortelius_Maris_Pacifici_1589.jpg","Maris_Pacifici_by_Ortelius_1589.jpg","Abraham_Ortelius_-_Maris_Pacifici_(1589).jpg"]},
+ {"slug":"slavskepp-brookes","sec":"las-10","cand":["Slaveshipposter.jpg","Plan_of_the_British_slave_ship_Brookes,_1789.jpg"]},
+ {"slug":"bisonjakt-bodmer","sec":"las-10","cand":["Karl_Bodmer_Travels_in_the_Interior_of_North_America_1832-1834_Atlas_Plate_31.jpg","Bodmer_Herds_of_Bisons_and_Elks_on_the_Upper_Missouri.jpg"]},
+ {"slug":"luther-teser","sec":"las-3","cand":["Luther95theses.jpg","Ferdinand_Pauwels_-_Luther_hammers_his_95_theses_to_the_door.jpg"]},
+ {"slug":"copernicus-system","sec":"las-4","cand":["Copernican_heliocentrism_diagram-2.jpg","De_revolutionibus_orbium_coelestium.jpg"]},
+ {"slug":"encyklopedin","sec":"las-5","cand":["ENC_1-NA5_600px.jpeg","Encyclopedie_frontispice_full.jpg"]},
+ {"slug":"boston-tea-party","sec":"las-6","cand":["Boston_Tea_Party_Currier_colored.jpg","Boston_Tea_Party_w.jpg"]},
+ {"slug":"sjalvstandighetsforklaringen","sec":"las-6","cand":["Declaration_of_Independence_(1819),_by_John_Trumbull.jpg","Declaration_independence.jpg"]},
+ {"slug":"bollhuseden","sec":"las-7","cand":["Le_Serment_du_Jeu_de_paume.jpg","Serment_du_Jeu_de_Paume_-_Jacques-Louis_David.jpg"]},
+ {"slug":"bastiljen","sec":"las-7","cand":["Prise_de_la_Bastille.jpg","Anonymous_-_Prise_de_la_Bastille.jpg"]},
+ {"slug":"ludvig-avrattas","sec":"las-7","cand":["Execution_of_Louis_XVI.jpg","Exécution_de_Louis_XVI_Carnavalet.jpg"]}
+]
