@@ -73,3 +73,7 @@ På öppna frågor i Religion kan man trycka på **Kolla vad som saknas** innan 
 ## Besöksräknaren
 
 Alla fem sidor räknar besök i Supabase-tabellen `besok` (tid, sida och om besöket är ägarens eget). Inga kakor och inget om vem besökaren är. Koden ligger i `kalla/besok/` och läggs in med `python3 kalla/besok/apply.py`.
+
+## Rättnings-AI i Kemi
+
+Kemihjälpen säger nu rätt eller fel. Med en provfråga öppen rättar ”har jag rätt?” (eller ”jag svarade 18”) svaret mot facit eller bedömningspunkterna och visar vad som saknas. Utan provfråga kontrolleras påståenden om grundämnen (protoner, neutroner, valenselektroner, grupp, period, metall/ickemetall, ädelgas, halogen), polaritet, bindningstyp, krafter mellan molekyler och kokpunkter. Öppna frågor i provet har också knappen **Kolla vad som saknas**, och kryssen fylls i när facit visas. Nyckelorden tas automatiskt ur bedömningspunkterna; facit får full poäng på 103 av 106 frågor. Koden ligger i `kalla/kemi/ratt.js` och läggs in med `python3 kalla/kemi/ratt_apply.py`.
