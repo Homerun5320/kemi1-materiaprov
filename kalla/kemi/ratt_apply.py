@@ -5,7 +5,7 @@ P = os.path.join(D, '..', '..', 'kemi', 'index.html')
 s = open(P).read()
 js = open(os.path.join(D, 'ratt.js')).read()
 s = re.sub(r'/\*RATT-KEMI-START\*/.*?/\*RATT-KEMI-END\*/\n', '', s, flags=re.S)
-a = 'function helpAnswer(text) {'
+a = '/*LEVANDE-START*/' if '/*LEVANDE-START*/' in s else ('function helpAnswerCore(text) {' if 'function helpAnswerCore(text) {' in s else 'function helpAnswer(text) {')
 assert s.count(a) == 1
 s = s.replace(a, js + a)
 

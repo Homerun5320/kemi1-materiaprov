@@ -77,3 +77,7 @@ Alla fem sidor räknar besök i Supabase-tabellen `besok` (tid, sida och om bes�
 ## Rättnings-AI i Kemi
 
 Kemihjälpen säger nu rätt eller fel. Med en provfråga öppen rättar ”har jag rätt?” (eller ”jag svarade 18”) svaret mot facit eller bedömningspunkterna och visar vad som saknas. Utan provfråga kontrolleras påståenden om grundämnen (protoner, neutroner, valenselektroner, grupp, period, metall/ickemetall, ädelgas, halogen), polaritet, bindningstyp, krafter mellan molekyler och kokpunkter. Öppna frågor i provet har också knappen **Kolla vad som saknas**, och kryssen fylls i när facit visas. Nyckelorden tas automatiskt ur bedömningspunkterna; facit får full poäng på 103 av 106 frågor. Koden ligger i `kalla/kemi/ratt.js` och läggs in med `python3 kalla/kemi/ratt_apply.py`.
+
+## Levande Kemihjälp
+
+Ett samtalslager (`kalla/kemi/levande.js`, läggs in med `python3 kalla/kemi/levande_apply.py` efter `ratt_apply.py`) gör svaren korta och riktade mot frågan (vad, varför, hur, skillnad, exempel), minns vad samtalet handlar om, förstår följdfrågor (”varför då?”, ”ge ett exempel”, ”förklara enklare”, ”berätta mer”, ”hur många protoner har den?”), svarar på två frågor i samma meddelande, ställer två begrepp bredvid varandra vid ”skillnaden mellan …” och kan förhöra (”testa mig”). Alla meningar kommer från sidans eget material, så inget hittas på.
