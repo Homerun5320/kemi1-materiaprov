@@ -6,8 +6,8 @@
    Allt körs i webbläsaren och skickar ingenting. */
 var RK_GEN = {forklar: 1, namn: 1, beskriv: 1, ger: 1, gor: 1, vis: 1, drar: 1, anvand: 1, jamfor: 1, kopplar: 1, koppl: 1, resoner: 1, sammanfatt: 1,
   exempel: 1, minst: 1, ett: 1, tva: 1, tre: 1, fler: 1, flera: 1, nagon: 1, nagot: 1, eller: 1, och: 1, rakn: 1, raknar: 1, rakna: 1, ratt: 1, svar: 1,
-  varfor: 1, hur: 1, rat: 1, ell: 1, formel: 1, formeln: 1, motiv: 1, motivering: 1, via: 1, valj: 1, val: 1, lamplig: 1, eft: 1, vard: 1, varder: 1, vad: 1, sin: 1, sina: 1, sitt: 1, egen: 1, eget: 1, utifran: 1, med: 1, kan: 1, ska: 1, inte: 1, bade: 1, samt: 1, ocksa: 1, ar: 1, har: 1};
-var RK_CONC = /slutsats|sammanfattningsvis|alltsa|darfor|det visar|det betyder|det innebar|vilket gor att|vilket leder till/;
+  varfor: 1, hur: 1, rat: 1, forkl: 1, diskut: 1, komm: 1, fram: 1, bedom: 1, mell: 1, varf: 1, exempl: 1, ledd: 1, hang: 1, hangd: 1, ihop: 1, motiverad: 1, valgrundad: 1, tydlig: 1, andr: 1, nyanserad: 1, varandr: 1, emo: 1, relatio: 1, tillsamma: 1, varj: 1, fakt: 1, vag: 1, kriteri: 1, reflektio: 1, argum: 1, mot: 1, ber: 1, kund: 1, roll: 1, betydel: 1, ell: 1, formel: 1, formeln: 1, motiv: 1, motivering: 1, via: 1, valj: 1, val: 1, lamplig: 1, eft: 1, vard: 1, varder: 1, vad: 1, sin: 1, sina: 1, sitt: 1, egen: 1, eget: 1, utifran: 1, med: 1, kan: 1, ska: 1, inte: 1, bade: 1, samt: 1, ocksa: 1, ar: 1, har: 1};
+var RK_CONC = /slutsats|sammanfattningsvis|sammantaget|alltsa|darfor|darmed|det visar|det betyder|det innebar|vilket gor att|vilket leder till|jag bedomer|min bedomning|bedomningen/;
 
 function rkStems(text) {
   return fold(String(text).replace(/<[^>]+>/g, ' ')).split(' ').filter(Boolean).map(stem);
@@ -57,7 +57,7 @@ function rkCheck(q, text) {
   text = rkFlat(text);
   var stems = rkStems(text), ft = fold(text), forms = rkFormulas(String(text).replace(/([A-Za-z\)])\s+(\d)/g, '$1$2')).map(function (x) { return x.replace(/[+-]$/, ''); }), words = (String(text).match(/[A-Za-zÅÄÖåäö0-9]+/g) || []).length, res = {hits: [], words: words, notes: []};
   q.p.forEach(function (crit) {
-    var keys = rkKeys(crit), found = [], miss = [], need, conc = /slutsats/i.test(crit);
+    var keys = rkKeys(crit), found = [], miss = [], need, conc = /slutsats|bedömning|värderar|motiverad/i.test(crit);
     keys.forEach(function (k) { (rkHas(stems, k, forms) ? found : miss).push(k); });
     if (conc) {
       var ok = RK_CONC.test(ft);

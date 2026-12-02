@@ -164,7 +164,7 @@ function lvFollow(raw, f) {
     if (extra.length) { L.sents = L.sents.concat(extra); return lvShow(extra.map(function (s, k) { return L.sents.length - extra.length + k; }), 'Förklaringen: '); }
     idx = L.sents.map(function (s, i) { return i; }).filter(function (i) { return LV_WHY.test(L.sents[i]); });
     if (idx.length) return {kind: 'kb', title: L.title, topic: L.topic, html: 'Det var det jag skrev: ' + idx.slice(0, 2).map(function (i) { return L.sents[i]; }).join(' '), chips: lvChips({})};
-    return null;
+    return {kind: 'calc', html: 'Materialet förklarar inte mer om varför när det gäller ' + hesc(L.title || L.subject || 'det') + '. Fråga gärna mer exakt, till exempel ”Varför blev …?”, så letar jag igen.', chips: lvChips({})};
   }
   if (LV_RE.ex.test(raw)) {
     idx = L.sents.map(function (s, i) { return i; }).filter(function (i) { return LV_EX.test(L.sents[i]); });
@@ -204,7 +204,7 @@ function lvQuizStart() {
   var term = kStripTagsLV(c.f);
   return {kind: 'calc', title: 'Testa dig själv', html: mode === 'term' ?
     'Vilket begrepp beskrivs här?<br><b>' + lvMask(c.b, term) + '</b><br><i>Skriv ditt svar, eller ”vet inte”.</i>' :
-    'Förklara med egna ord: vad är <b>' + hesc(term) + '</b>?<br><i>Skriv ditt svar, eller ”vet inte”.</i>', chips: [{t: 'Vet inte', q: 'vet inte'}, {t: 'Sluta', q: 'sluta'}]};
+    'Förklara med egna ord: <b>' + hesc(term) + '</b>.<br><i>Skriv ditt svar, eller ”vet inte”.</i>', chips: [{t: 'Vet inte', q: 'vet inte'}, {t: 'Sluta', q: 'sluta'}]};
 }
 function lvMask(b, term) {
   var t = String(b);

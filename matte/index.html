@@ -1860,7 +1860,7 @@ function hStep(q, i) {
   return html;
 }
 
-function helpAnswer(raw) {
+function helpAnswerCore(raw) {
   var text = hLow(raw), q = helpQ, m, v;
   if (!text) return null;
   // 1. räkna
@@ -1920,21 +1920,101 @@ function helpAnswer(raw) {
   return null;
 }
 
+
+/* ----- levande lager: rätt eller fel, följdfrågor och förhör (allt i webbläsaren) ----- */
+var MV = {step: -1, quiz: null, asked: {}};
+var MV_CHIPS_Q = ['Har jag rätt?', 'Nästa steg', 'Varför?', 'Testa mig'];
+function mvNum(text) {
+  var m = String(text).replace(/(\d)\s(?=\d{3}\b)/g, '$1').match(/-?\d+(?:[.,]\d+)?(?:\s*\/\s*\d+)?/);
+  if (!m) return null;
+  var t = m[0].replace(',', '.');
+  if (t.indexOf('/') > 0) { var ab = t.split('/'); return parseFloat(ab[0]) / parseFloat(ab[1]); }
+  return parseFloat(t);
+}
+function mvOk(q, v) { return v !== null && Math.abs(v - q.ans) <= (q.tol || 0) + 1e-9; }
+function mvLastOk(q) { return !(q.ty === 'num' && !hFacitOpen(q)); }   // sista steget visar svaret
+function mvVerdict(raw, text, q) {
+  var given = mvNum(text), field = $('ans-num'), it = (typeof run !== 'undefined' && run && !$('screen-quiz').hidden) ? run.items[run.i] : null;
+  if (given === null && field && it && it.q === q && field.value.trim()) given = mvNum(field.value);
+  if (q.ty !== 'num') {
+    return {h: '<p>Det här är en skrivuppgift, så jag kan inte rätta den helt. <b>Kolla att ditt svar har med:</b></p><ul>' +
+      (q.p || []).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul><p class="muted small">Jämför sedan med facit.</p>', c: ['Nästa steg', 'Testa mig']};
+  }
+  if (given === null) return {h: '<p>Skriv ditt svar, till exempel <b>jag fick 120</b>, eller skriv det i svarsrutan och fråga igen.</p>'};
+  if (mvOk(q, given)) {
+    return {h: '<p class="calcres"><b>✓ Rätt!</b> ' + escapeHtml(String(given).replace('.', ',')) + (q.unit ? ' ' + escapeHtml(q.unit) : '') + ' stämmer.</p>' +
+      '<p>Vill du se en annan lösning, kolla stegen i facit.</p>', c: ['Varför?', 'Testa mig']};
+  }
+  var hint = q.steps.length ? (MV.step + 1 < q.steps.length - 1 ? MV.step + 1 : 0) : -1, out = '<p class="calcres"><b>✗ Inte rätt.</b> ' + escapeHtml(String(given).replace('.', ',')) + ' stämmer inte.</p>';
+  if (hFacitOpen(q)) out += '<p>Rätt svar är <b>' + ansText(q) + '</b>.</p>';
+  else if (hint >= 0) { MV.step = hint; out += '<p>Ledtråd, steg ' + (hint + 1) + ':</p>' + hStep(q, hint); }
+  if (Math.abs(given) > 0 && q.ans !== 0 && Math.abs(given / q.ans - Math.round(given / q.ans)) < 1e-9 && Math.round(given / q.ans) > 1)
+    out += '<p class="muted small">Ditt svar är ett heltal gånger för stort. Har du räknat med ordning där ordningen inte spelar roll?</p>';
+  return {h: out, c: ['Nästa steg', 'Varför?']};
+}
+function mvQuizStart(q) {
+  var pool = BANK.filter(function (x) { return x.ty === 'num' && !MV.asked[x.id] && (!q || x.t === q.t) && x !== q && x.l !== 'A'; });
+  if (!pool.length) pool = BANK.filter(function (x) { return x.ty === 'num' && x !== q; });
+  var t = pool[Math.floor(Math.random() * pool.length)];
+  MV.asked[t.id] = 1; MV.quiz = t;
+  return {h: '<h3>Testa dig själv (' + t.l + '-nivå)</h3><p>' + t.q + '</p><p class="muted small">Svara med ett tal' + (t.unit ? ' (' + escapeHtml(t.unit) + ')' : '') + ', eller skriv ”vet inte”.</p>', c: ['Vet inte', 'Sluta']};
+}
+function mvQuizCheck(text) {
+  var t = MV.quiz, v = mvNum(text), steps = '<ol class="steps">' + t.steps.map(function (st) { return '<li>' + st + '</li>'; }).join('') + '</ol>';
+  MV.quiz = null;
+  if (/vet inte|ingen aning|ge upp|visa/.test(text)) return {h: '<p>Inga problem. Så här löser man den:</p>' + steps + '<p><b>Svar:</b> ' + ansText(t) + '</p>', c: ['Testa mig', 'Sluta']};
+  if (mvOk(t, v)) return {h: '<p class="calcres"><b>✓ Rätt!</b> Svaret är ' + ansText(t) + '.</p>', c: ['Testa mig', 'Sluta']};
+  return {h: '<p class="calcres"><b>✗ Inte rätt.</b> Rätt svar är ' + ansText(t) + '. Så här löser man den:</p>' + steps, c: ['Testa mig', 'Sluta']};
+}
+function helpAnswer(raw) {
+  var text = hLow(raw), q = helpQ, m, r;
+  if (!text) return null;
+  if (MV.quiz) {
+    if (/^(sluta|avbryt|stopp|nej tack)/.test(text)) { MV.quiz = null; return {h: '<p>Okej, vi slutar. Fråga vad du vill om uppgiften eller kombinatorik.</p>'}; }
+    if (/\d|vet inte|ingen aning|ge upp|visa/.test(text) && !/\?$/.test(text)) return mvQuizCheck(text);
+    MV.quiz = null;
+  }
+  if (/^(testa mig|förhör mig|ge mig en (uppgift|fråga)|en till|en uppgift till|quiz)/.test(text)) return mvQuizStart(q);
+  if (q && /(har jag rätt|är (det|svaret|mitt svar) rätt|stämmer (det|svaret|mitt)|rätt eller fel|jag fick|jag svarade|mitt svar|kolla mitt|rätta mitt|är svaret)/.test(text)) return mvVerdict(raw, text, q);
+  if (q && /^(nästa steg|nästa|och sen|sen då|vad händer sen|mer|fortsätt|nästa ledtråd)\b/.test(text)) {
+    var n = MV.step + 1;
+    if (n >= q.steps.length) return {h: '<p>Det var alla steg. Fråga <b>Har jag rätt?</b> när du har ett svar.</p>', c: ['Har jag rätt?', 'Testa mig']};
+    if (n === q.steps.length - 1 && !mvLastOk(q)) return {h: '<p>Nästa steg ger svaret. Försök själv först, skriv sedan <b>jag fick …</b> så rättar jag.</p>', c: ['Har jag rätt?']};
+    MV.step = n;
+    return {h: '<p class="muted small">Steg ' + (n + 1) + ' av ' + q.steps.length + '</p>' + hStep(q, n), c: n + 1 < q.steps.length ? ['Nästa steg', 'Varför?'] : ['Har jag rätt?']};
+  }
+  if (q && MV.step >= 0 && /^(varför( då)?|hur då|hur så|förklara( det)?)\s*\??$/.test(text)) {
+    var meth = hMethods(q, MV.step);
+    if (meth.length) return {h: '<p>Steg ' + (MV.step + 1) + ' bygger på:</p>' + hMethodHtml(meth, 2), c: ['Nästa steg', 'Förklara enklare']};
+  }
+  if (q && MV.step >= 0 && /(enklare|förstår inte|fattar inte|hänger inte med)/.test(text) && text.split(' ').length <= 6) {
+    var gl = hGloss(hPlain(q.steps[MV.step]));
+    if (gl.length) return {h: '<p>Enklare sagt handlar steg ' + (MV.step + 1) + ' om:</p>' + gl.slice(0, 2).map(function (e) { return '<h3>' + e.t + '</h3><p>' + e.a + '</p>'; }).join(''), c: ['Nästa steg']};
+  }
+  if (q && (m = text.match(/steg\s*(\d+)/))) MV.step = parseInt(m[1], 10) - 1;
+  else if (q && /ledtråd|tips|hint|hur börjar|var börjar|hur ska jag börja|första steg|kommer inte vidare|fastnat|kör fast/.test(text)) MV.step = 0;
+  r = helpAnswerCore(raw);
+  if (r && q && !r.c) r.c = MV.step >= 0 ? ['Nästa steg', 'Har jag rätt?'] : ['Har jag rätt?', 'Testa mig'];
+  return r;
+}
+
 /* ----- rutan ----- */
 function helpChips() {
   var q = helpQ, c = [];
   if (q) {
     for (var i = 1; i <= Math.min(q.steps.length, 4); i++) if (!(i === q.steps.length && q.ty === 'num' && !hFacitOpen(q))) c.push('Förklara steg ' + i);
+    c.push('Har jag rätt?');
     c.push('Vilken metod används?');
     var m = hMethods(q);
     if (m.length) c.push(m[0].t);
     c.push('Får man ha miniräknare?');
   } else {
-    c = ['Vad är skillnaden mellan permutation och kombination?', 'Räkna 10 över 3', 'Vad är lådprincipen?', 'Vad är inklusion-exklusion?', 'Räkna 8!/(2!·3!)'];
+    c = ['Testa mig', 'Vad är skillnaden mellan permutation och kombination?', 'Räkna 10 över 3', 'Vad är lådprincipen?', 'Vad är inklusion-exklusion?', 'Räkna 8!/(2!·3!)'];
   }
   $('help-chips').innerHTML = c.map(function (t) { return '<button class="chip" type="button">' + escapeHtml(t) + '</button>'; }).join('');
 }
 function helpSetCtx(q) {
+  if (q !== helpQ) MV.step = -1;
   helpQ = q;
   var box = $('help-ctx');
   if (q) {
@@ -1958,7 +2038,7 @@ function helpAsk(raw) {
   you.className = 'help-you';
   you.textContent = raw;
   ans.className = 'help-a' + (a.k ? ' k-' + a.k : '');
-  ans.innerHTML = a.h;
+  ans.innerHTML = a.h + (a.c && a.c.length ? '<div class="chips">' + a.c.map(function (t) { return '<button class="chip" type="button">' + escapeHtml(t) + '</button>'; }).join('') + '</div>' : '');
   turn.appendChild(you); turn.appendChild(ans);
   var log = $('help-log');
   log.insertBefore(turn, log.firstChild);
@@ -2018,6 +2098,10 @@ $('help-form').addEventListener('submit', function (e) {
   inp.value = '';
 });
 $('help-chips').addEventListener('click', function (e) {
+  var b = e.target.closest ? e.target.closest('.chip') : null;
+  if (b) helpAsk(b.textContent);
+});
+$('help-log').addEventListener('click', function (e) {
   var b = e.target.closest ? e.target.closest('.chip') : null;
   if (b) helpAsk(b.textContent);
 });

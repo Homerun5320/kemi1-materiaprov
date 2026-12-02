@@ -81,3 +81,9 @@ Kemihjälpen säger nu rätt eller fel. Med en provfråga öppen rättar ”har 
 ## Levande Kemihjälp
 
 Ett samtalslager (`kalla/kemi/levande.js`, läggs in med `python3 kalla/kemi/levande_apply.py` efter `ratt_apply.py`) gör svaren korta och riktade mot frågan (vad, varför, hur, skillnad, exempel), minns vad samtalet handlar om, förstår följdfrågor (”varför då?”, ”ge ett exempel”, ”förklara enklare”, ”berätta mer”, ”hur många protoner har den?”), svarar på två frågor i samma meddelande, ställer två begrepp bredvid varandra vid ”skillnaden mellan …” och kan förhöra (”testa mig”). Alla meningar kommer från sidans eget material, så inget hittas på.
+
+## AI-hjälpen på alla sidor
+
+- **Religion** har nu en egen AI-hjälp, byggd av Historias hjälpmotor och Religion-sidans begreppskort, Läs och facit: `python3 kalla/religion/hjalp_build.py`.
+- **Historia och Religion** har samma levande lager som Kemi (korta riktade svar, minne, följdfrågor, två frågor i ett, skillnader, förhör) och rätt/fel-rättning: `python3 kalla/ai/apply.py` (kör efter `kalla/historia/apply.py` och `kalla/religion/hjalp_build.py`). Historia kontrollerar också påståenden om årtal, t.ex. ”Bastiljen stormades 1792, stämmer det?”.
+- **Matte** (`kalla/matte/hjalp.js`) säger rätt eller fel på ”jag fick 84” / ”har jag rätt?”, ger en ledtråd när svaret är fel, går vidare med ”nästa steg”, förklarar ”varför?” och ”enklare”, och kan förhöra med ”testa mig”.
