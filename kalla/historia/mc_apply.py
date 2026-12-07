@@ -6,6 +6,7 @@ D = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, D)
 from korpus import arr
 from ok_data import OK
+from fraga_text import ART as ART_TXT, PERSON, EVENT, CUSTOM
 P = os.path.join(D, '..', '..', 'historia', 'index.html')
 s = open(P).read()
 
@@ -41,6 +42,8 @@ for m in re.finditer(r'window\.KORT = \(window\.KORT \|\| \[\]\)\.concat\(', s):
     for c in v:
         if c['id'] in NICHE and c['d'] != 'EXTRA':
             c['x'] = c['d']; c['d'] = 'EXTRA'; ch = True
+        if c['id'] in ART_TXT and c.get('q') != ART_TXT[c['id']][0]:
+            c['q'] = ART_TXT[c['id']][0]; ch = True
     if ch:
         out.append(s[pos:m.end()] + json.dumps(v, ensure_ascii=False, separators=(',', ':') if '":"' in s[m.end():m.end() + 40] else (', ', ': ')))
         pos = m.end() + e
@@ -72,16 +75,23 @@ for c in cards:
     same = [x for x in cards if x['d'] == c['d'] and x is not c] or [x for x in cards if x is not c]
     others = shuffle(same, c['id'])[:3]
     if len(others) < 3: others += shuffle([x for x in cards if x is not c and x not in others], c['id'] + 'x')[:3 - len(others)]
-    rev = int(hashlib.md5(c['id'].encode()).hexdigest(), 16) % 2 == 1
-    if rev:   # vilket begrepp beskrivs?
-        desc = first_sent(c['b'])
-        for w in re.findall(r'[A-Za-zÅÄÖåäöéü-]{4,}', re.sub(r'\([^)]*\)', '', term)):
-            desc = re.sub(re.escape(w[:max(4, len(w) - 2)]) + r'[a-zåäöéü]*', '…', desc, flags=re.I)
-        opts = [term] + [strip(x['f']).strip() for x in others]
-        q = 'Vilket begrepp beskrivs här? <i>”' + desc + '”</i>'
+    desc = first_sent(c['b'])
+    name = re.sub(r'\s*\([^)]*\)', '', term).strip()
+    words = [w for w in re.findall(r'[A-Za-zÅÄÖåäöéü-]{4,}', name)]
+    leaks = any(re.search(re.escape(w[:max(4, len(w) - 2)]), desc, re.I) for w in words)
+    rev = (int(hashlib.md5(c['id'].encode()).hexdigest(), 16) % 2 == 1) and not leaks and len(desc) > 30 and c['id'] not in CUSTOM
+    if c['id'] in EVENT: low = name if re.match(r'(Columbus|Boston|Wien)', name) else name[:1].lower() + name[1:]
+    else: low = name if c['id'] in PERSON or name[:1] in '”"' else name[:1].lower() + name[1:]
+    if rev:
+        ask = 'Vem beskrivs här?' if c['id'] in PERSON else ('Vilken händelse eller företeelse beskrivs här?' if c['id'] in EVENT else 'Vilket begrepp beskrivs här?')
+        opts = [name] + [re.sub(r'\s*\([^)]*\)', '', strip(x['f'])).strip() for x in others]
+        q = ask + ' <i>”' + desc + '”</i>'
     else:
-        opts = [first_sent(c['b'])] + [first_sent(x['b']) for x in others]
-        q = 'Vad stämmer om <b>' + term + '</b>?'
+        opts = [desc] + [first_sent(x['b']) for x in others]
+        if c['id'] in CUSTOM: q = CUSTOM[c['id']]
+        elif c['id'] in PERSON: q = 'Vem var <b>' + name + '</b>?'
+        elif c['id'] in EVENT: q = 'Vad var <b>' + low + '</b>?'
+        else: q = 'Vad betyder <b>' + low + '</b>?'
     order = shuffle(list(range(4)), c['id'] + 'o')
     MC.append({'id': 'mc-' + c['id'], 'l': 'E', 't': c['d'], 'ty': 'mc', 'q': q, 'o': [opts[i] for i in order], 'c': order.index(0),
                'm': '<b>' + term + ':</b> ' + c['b'] + (' ' + c['c'] if c.get('c') else '')})
@@ -97,7 +107,7 @@ for c in arts:
     others = shuffle(others, c['id'])[:3]
     opts = [c['f']] + [x['f'] for x in others]
     order = shuffle(list(range(4)), c['id'] + 'o')
-    MC.append({'id': 'mc-' + c['id'], 'l': 'E', 't': art_topic(c), 'ty': 'mc', 'q': 'När hände det här? <b>' + c['s'] + '</b>',
+    MC.append({'id': 'mc-' + c['id'], 'l': 'E', 't': art_topic(c), 'ty': 'mc', 'q': ART_TXT[c['id']][1] if c['id'] in ART_TXT else 'När hände det här? <b>' + c['s'] + '</b>',
                'o': [opts[i] for i in order], 'c': order.index(0), 'm': '<b>' + c['f'] + ':</b> ' + c['b']})
 
 data = 'window.Q = (window.Q || []).concat(' + json.dumps(MC + OK, ensure_ascii=False) + ');\n'
@@ -112,6 +122,7 @@ def rep(old, new):
     assert s.count(old) == 1, old[:70]
     s = s.replace(old, new)
 
+s = s.replace('Vilken tror du var viktigast, och varför?', 'Vilken av förändringarna var viktigast? Motivera med historiska fakta.')
 # ---- poäng ----
 rep("""  if (it.q.ty === 'num') return numOk(it) ? 1 : 0;
   return it.g.filter(Boolean).length;""", """  if (it.q.ty === 'num') return numOk(it) ? 1 : 0;
