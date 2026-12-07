@@ -87,3 +87,7 @@ Ett samtalslager (`kalla/kemi/levande.js`, läggs in med `python3 kalla/kemi/lev
 - **Religion** har nu en egen AI-hjälp, byggd av Historias hjälpmotor och Religion-sidans begreppskort, Läs och facit: `python3 kalla/religion/hjalp_build.py`.
 - **Historia och Religion** har samma levande lager som Kemi (korta riktade svar, minne, följdfrågor, två frågor i ett, skillnader, förhör) och rätt/fel-rättning: `python3 kalla/ai/apply.py` (kör efter `kalla/historia/apply.py` och `kalla/religion/hjalp_build.py`). Historia kontrollerar också påståenden om årtal, t.ex. ”Bastiljen stormades 1792, stämmer det?”.
 - **Matte** (`kalla/matte/hjalp.js`) säger rätt eller fel på ”jag fick 84” / ”har jag rätt?”, ger en ledtråd när svaret är fel, går vidare med ”nästa steg”, förklarar ”varför?” och ”enklare”, och kan förhöra med ”testa mig”.
+
+## Provlikt i Historia
+
+`python3 kalla/historia/mc_apply.py` (kör efter `apply.py`, före `kalla/ai/apply.py`) bygger 142 flervalsfrågor om begrepp och årtal ur begreppskorten, lägger in 7 långa frågor om orsak och konsekvens (`ok_data.py`) och läget **Som provet**: 10 flerval, 4 korta och 3 långa skrivfrågor, varav minst två om orsak och konsekvens.

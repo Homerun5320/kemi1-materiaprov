@@ -3205,6 +3205,11 @@ function rkNumIn(f) {
 /* rätta provfrågan som är öppen */
 function rkQuizAnswer(raw, f, it) {
   var q = it.q, given = raw.match(/(?:jag svarade|jag skrev|mitt svar (?:ar|är)|svaret (?:ar|är))\s*:?\s*(.+)$/i), text = given ? given[1].replace(/[,.]?\s*(har jag rätt|stämmer det|är det rätt)\s*\??$/i, '') : it.text;
+  if (q.ty === 'mc') {
+    if (it.text === '') return {kind: 'calc', html: 'Du har inte valt något svar på fråga ' + (run.i + 1) + ' än. Välj ett alternativ och fråga igen.'};
+    return {kind: 'calc', html: it.text === String(q.c) ? rkYes('Du valde rätt alternativ på fråga ' + (run.i + 1) + '.') :
+      rkNo('Alternativet du valde på fråga ' + (run.i + 1) + ' stämmer inte.' + (it.done ? ' Rätt svar är: ' + q.o[q.c] : ' Läs alternativen igen och tänk på vad begreppet betyder.'))};
+  }
   if (!String(text || '').trim()) return {kind: 'calc', html: 'Du har inte skrivit något svar på fråga ' + (run.i + 1) + ' än. Skriv svaret i provet, eller skriv till exempel ”jag svarade 18”, så rättar jag det.'};
   if (q.ty === 'num') {
     var n = parseNum(String(text)), ok;
