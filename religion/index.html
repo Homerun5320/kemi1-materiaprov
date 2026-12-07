@@ -3445,7 +3445,7 @@ function lvLev(a, b) {
   return d[m][n];
 }
 function lvQuizStart() {
-  var all = (window.KORT || []).filter(function (c) { return c.b && c.f && !c.q; }), topic = LV.last && LV.last.topic, pool, c, mode;
+  var all = (window.KORT || []).filter(function (c) { return c.b && c.f && !c.q && c.d !== 'EXTRA'; }), topic = LV.last && LV.last.topic, pool, c, mode;
   pool = all.filter(function (c) { return (!topic || c.d === topic) && !LV.asked[c.id]; });
   if (!pool.length) pool = all.filter(function (c) { return !LV.asked[c.id]; });
   if (!pool.length) { LV.asked = {}; pool = all; }

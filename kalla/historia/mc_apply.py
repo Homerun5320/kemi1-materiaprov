@@ -28,6 +28,27 @@ def first_sent(t):
 def strip(t): return re.sub(r'<[^>]+>', '', t)
 
 s = re.sub(r'\n/\*MC-DATA-START\*/.*?/\*MC-DATA-END\*/\n', '', s, flags=re.S)
+
+# ---- för nischade begreppskort flyttas till en egen kortlek, Fördjupning (extra), som är avslagen från början
+NICHE = {'h-medeltid-delar', 'h-dogmatism', 'h-naturlag', 'h-induktion', 'h-byrakrati', 'h-deism', 'h-upl-mal',
+         'h-sjuarskriget', 'h-stamp', 'h-tea', 'h-patrioter', 'h-paris', 'h-giljotin', 'h-marie-antoinette', 'h-valfardsutskottet',
+         'h-metersystemet', 'h-vbs-virginia', 'h-vbs-silver', 'h-vbs-gamla-nya',
+         'h-art-1487', 'h-art-1519', 'h-art-1607', 'h-art-1687', 'h-art-1750', 'h-art-1765', 'h-art-1783', 'h-art-1791', 'h-art-1804'}
+out, pos = [], 0
+for m in re.finditer(r'window\.KORT = \(window\.KORT \|\| \[\]\)\.concat\(', s):
+    v, e = json.JSONDecoder().raw_decode(s[m.end():])
+    ch = False
+    for c in v:
+        if c['id'] in NICHE and c['d'] != 'EXTRA':
+            c['x'] = c['d']; c['d'] = 'EXTRA'; ch = True
+    if ch:
+        out.append(s[pos:m.end()] + json.dumps(v, ensure_ascii=False, separators=(',', ':') if '":"' in s[m.end():m.end() + 40] else (', ', ': ')))
+        pos = m.end() + e
+out.append(s[pos:]); s = ''.join(out)
+i = s.find('var SUBJ = ') + len('var SUBJ = '); sj, e = json.JSONDecoder().raw_decode(s[i:])
+if not any(d['id'] == 'EXTRA' for d in sj['decks']):
+    sj['decks'].append({'id': 'EXTRA', 'name': 'Fördjupning (extra, kommer troligen inte på provet)', 'on': False})
+    s = s[:i] + json.dumps(sj, ensure_ascii=False) + s[i + e:]
 K = [k for k in arr(s, 'window.KORT')]
 subj = json.JSONDecoder().raw_decode(s[s.find('var SUBJ = ') + 11:])[0]
 topics = {t['id'] for t in subj['topics']}
