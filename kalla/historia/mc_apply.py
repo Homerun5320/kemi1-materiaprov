@@ -7,6 +7,7 @@ sys.path.insert(0, D)
 from korpus import arr
 from ok_data import OK
 from lek_data import LEK
+from fraga_stil import STIL
 from fraga_text import ART as ART_TXT, PERSON, EVENT, CUSTOM
 P = os.path.join(D, '..', '..', 'historia', 'index.html')
 s = open(P).read()
@@ -45,6 +46,17 @@ for m in re.finditer(r'window\.KORT = \(window\.KORT \|\| \[\]\)\.concat\(', s):
             c['x'] = c['d']; c['d'] = 'EXTRA'; ch = True
         if c['id'] in ART_TXT and c.get('q') != ART_TXT[c['id']][0]:
             c['q'] = ART_TXT[c['id']][0]; ch = True
+    if ch:
+        out.append(s[pos:m.end()] + json.dumps(v, ensure_ascii=False, separators=(',', ':') if '":"' in s[m.end():m.end() + 40] else (', ', ': ')))
+        pos = m.end() + e
+out.append(s[pos:]); s = ''.join(out)
+out, pos = [], 0
+for m in re.finditer(r'window\.Q = \(window\.Q \|\| \[\]\)\.concat\(', s):
+    v, e = json.JSONDecoder().raw_decode(s[m.end():])
+    ch = False
+    for q in v:
+        if q.get('id') in STIL and q['q'] != STIL[q['id']]:
+            q['q'] = STIL[q['id']]; ch = True
     if ch:
         out.append(s[pos:m.end()] + json.dumps(v, ensure_ascii=False, separators=(',', ':') if '":"' in s[m.end():m.end() + 40] else (', ', ': ')))
         pos = m.end() + e
@@ -116,6 +128,7 @@ for c in arts:
                'o': [opts[i] for i in order], 'c': order.index(0), 'm': '<b>' + c['f'] + ':</b> ' + c['b']})
 
 BASE = {q['id']: q for q in arr(s, 'window.Q')}
+OK = [dict(o, q=STIL.get(o['id'], o['q'])) for o in OK]
 LQ = []
 for n, x in enumerate(LEK, 1):
     b = BASE.get(x.get('src'), {})
