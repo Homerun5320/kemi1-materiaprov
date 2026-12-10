@@ -6,6 +6,7 @@ D = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, D)
 from korpus import arr
 from ok_data import OK
+from lek_data import LEK
 from fraga_text import ART as ART_TXT, PERSON, EVENT, CUSTOM
 P = os.path.join(D, '..', '..', 'historia', 'index.html')
 s = open(P).read()
@@ -51,6 +52,10 @@ out.append(s[pos:]); s = ''.join(out)
 i = s.find('var SUBJ = ') + len('var SUBJ = '); sj, e = json.JSONDecoder().raw_decode(s[i:])
 if not any(d['id'] == 'EXTRA' for d in sj['decks']):
     sj['decks'].append({'id': 'EXTRA', 'name': 'Fördjupning (extra, kommer troligen inte på provet)', 'on': False})
+    s = s[:i] + json.dumps(sj, ensure_ascii=False) + s[i + e:]
+i = s.find('var SUBJ = ') + len('var SUBJ = '); sj, e = json.JSONDecoder().raw_decode(s[i:])
+if not any(t['id'] == 'LEK' for t in sj['topics']):
+    sj['topics'].append({'id': 'LEK', 'name': 'Lektionsuppgifter (Classroom)', 'ref': 'lärarens lektionsuppgifter på Classroom', 'c': 'h'})
     s = s[:i] + json.dumps(sj, ensure_ascii=False) + s[i + e:]
 K = [k for k in arr(s, 'window.KORT')]
 subj = json.JSONDecoder().raw_decode(s[s.find('var SUBJ = ') + 11:])[0]
@@ -110,7 +115,13 @@ for c in arts:
     MC.append({'id': 'mc-' + c['id'], 'l': 'E', 't': art_topic(c), 'ty': 'mc', 'q': ART_TXT[c['id']][1] if c['id'] in ART_TXT else 'När hände det här? <b>' + c['s'] + '</b>',
                'o': [opts[i] for i in order], 'c': order.index(0), 'm': '<b>' + c['f'] + ':</b> ' + c['b']})
 
-data = 'window.Q = (window.Q || []).concat(' + json.dumps(MC + OK, ensure_ascii=False) + ');\n'
+BASE = {q['id']: q for q in arr(s, 'window.Q')}
+LQ = []
+for n, x in enumerate(LEK, 1):
+    b = BASE.get(x.get('src'), {})
+    LQ.append({'id': 'lek%d' % n, 'l': x.get('l', b.get('l', 'E')), 't': 'LEK', 'ty': 'open', 'q': x['q'], 'm': x.get('m', b.get('m')), 'p': x.get('p', b.get('p'))})
+    assert LQ[-1]['m'] and LQ[-1]['p'], x
+data = 'window.Q = (window.Q || []).concat(' + json.dumps(MC + OK + LQ, ensure_ascii=False) + ');\n'
 m = list(re.finditer(r'window\.Q = \(window\.Q \|\| \[\]\)\.concat\(', s))[-1]
 v, e = json.JSONDecoder().raw_decode(s[m.end():])
 end = s.find(';', m.end() + e) + 1
@@ -201,4 +212,4 @@ css = """/*MC-CSS-START*/
 s = re.sub(r'/\*MC-CSS-START\*/.*?/\*MC-CSS-END\*/\n', '', s, flags=re.S)
 k = s.find('/*GLAS-START'); s = s[:k] + css + s[k:]
 open(P, 'w').write(s)
-print('ok', len(MC), 'flerval,', len(OK), 'långa frågor om orsak och konsekvens')
+print('ok', len(MC), 'flerval,', len(OK), 'långa frågor om orsak och konsekvens,', len(LQ), 'lektionsuppgifter')
