@@ -1,0 +1,432 @@
+[
+{
+"id": "bk1",
+"l": "E",
+"t": "BOK",
+"ty": "open",
+"q": "Vilka joner finns i natriumklorid, kaliumbromid, kalciumklorid, magnesiumnitrid och aluminiumoxid? Skriv namn och formel.",
+"m": "Natriumklorid: natriumjon Na<sup>+</sup> och kloridjon Cl<sup>−</sup>. Kaliumbromid: kaliumjon K<sup>+</sup> och bromidjon Br<sup>−</sup>. Kalciumklorid: kalciumjon Ca<sup>2+</sup> och kloridjon Cl<sup>−</sup>. Magnesiumnitrid: magnesiumjon Mg<sup>2+</sup> och nitridjon N<sup>3−</sup>. Aluminiumoxid: aluminiumjon Al<sup>3+</sup> och oxidjon O<sup>2−</sup>.",
+"p": [
+"Na<sup>+</sup> och Cl<sup>−</sup>, K<sup>+</sup> och Br<sup>−</sup>",
+"Ca<sup>2+</sup> och Cl<sup>−</sup>",
+"Mg<sup>2+</sup> och nitridjon N<sup>3−</sup>",
+"Al<sup>3+</sup> och oxidjon O<sup>2−</sup>"
+]
+},
+{
+"id": "bk2",
+"l": "C",
+"t": "BOK",
+"ty": "open",
+"q": "Vilka joner finns i NaOH, CaCO<sub>3</sub>, CuSO<sub>4</sub>, NH<sub>4</sub>Cl och Fe<sub>2</sub>O<sub>3</sub>? Skriv namn och formel.",
+"m": "NaOH: natriumjon Na<sup>+</sup> och hydroxidjon OH<sup>−</sup>. CaCO<sub>3</sub>: kalciumjon Ca<sup>2+</sup> och karbonatjon CO<sub>3</sub><sup>2−</sup>. CuSO<sub>4</sub>: koppar(II)jon Cu<sup>2+</sup> och sulfatjon SO<sub>4</sub><sup>2−</sup>. NH<sub>4</sub>Cl: ammoniumjon NH<sub>4</sub><sup>+</sup> och kloridjon Cl<sup>−</sup>. Fe<sub>2</sub>O<sub>3</sub>: järn(III)jon Fe<sup>3+</sup> och oxidjon O<sup>2−</sup>.",
+"p": [
+"Hydroxidjon OH<sup>−</sup> och karbonatjon CO<sub>3</sub><sup>2−</sup>",
+"Koppar(II)jon Cu<sup>2+</sup> och sulfatjon SO<sub>4</sub><sup>2−</sup>",
+"Ammoniumjon NH<sub>4</sub><sup>+</sup>",
+"Järn(III)jon Fe<sup>3+</sup> och oxidjon O<sup>2−</sup>"
+]
+},
+{
+"id": "bk3",
+"l": "E",
+"t": "BOK",
+"ty": "open",
+"q": "Namnge salterna NaF, MgO, KOH, Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> och NaNO<sub>2</sub>.",
+"m": "NaF = natriumfluorid, MgO = magnesiumoxid, KOH = kaliumhydroxid, Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> = aluminiumsulfat, NaNO<sub>2</sub> = natriumnitrit.",
+"p": [
+"Natriumfluorid och magnesiumoxid",
+"Kaliumhydroxid",
+"Aluminiumsulfat",
+"Natriumnitrit"
+]
+},
+{
+"id": "bk4",
+"l": "E",
+"t": "BOK",
+"ty": "open",
+"q": "Skriv formeln för kaliumbromid, aluminiumbromid, bariumsulfid, kalciumfluorid, magnesiumnitrid och ammoniumsulfat.",
+"m": "Kaliumbromid KBr, aluminiumbromid AlBr<sub>3</sub>, bariumsulfid BaS, kalciumfluorid CaF<sub>2</sub>, magnesiumnitrid Mg<sub>3</sub>N<sub>2</sub> och ammoniumsulfat (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>. Laddningarna ska ta ut varandra: till exempel ger tre Mg<sup>2+</sup> (6+) och två N<sup>3−</sup> (6−) en oladdad förening.",
+"p": [
+"KBr, BaS och CaF<sub>2</sub>",
+"AlBr<sub>3</sub>",
+"Mg<sub>3</sub>N<sub>2</sub>",
+"(NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>"
+]
+},
+{
+"id": "bk5",
+"l": "C",
+"t": "BOK",
+"ty": "open",
+"q": "Namnge MnO<sub>2</sub>, Cr<sub>2</sub>O<sub>3</sub>, Cu<sub>2</sub>O, Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> och SnCl<sub>4</sub> så att namnen inte kan förväxlas med någon annan förening.",
+"m": "Metallerna kan ha flera laddningar, så laddningen skrivs med romersk siffra: MnO<sub>2</sub> = mangan(IV)oxid, Cr<sub>2</sub>O<sub>3</sub> = krom(III)oxid, Cu<sub>2</sub>O = koppar(I)oxid, Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> = järn(III)sulfat, SnCl<sub>4</sub> = tenn(IV)klorid. Laddningen räknas fram så att föreningen blir oladdad, till exempel två O<sup>2−</sup> (4−) ger Mn^4+.",
+"p": [
+"Laddningen skrivs med romersk siffra",
+"Mangan(IV)oxid och krom(III)oxid",
+"Koppar(I)oxid",
+"Järn(III)sulfat och tenn(IV)klorid"
+]
+},
+{
+"id": "bk6",
+"l": "E",
+"t": "BOK",
+"ty": "open",
+"q": "Skriv formeln för kvävedioxid, kromtrioxid, kopparsulfat och järndinitrat.",
+"m": "Kvävedioxid NO<sub>2</sub>, kromtrioxid CrO<sub>3</sub>, kopparsulfat CuSO<sub>4</sub> (koppar(II)sulfat) och järndinitrat Fe(NO<sub>3</sub>)<sub>2</sub>.",
+"p": [
+"NO<sub>2</sub>",
+"CrO<sub>3</sub>",
+"CuSO<sub>4</sub>",
+"Fe(NO<sub>3</sub>)<sub>2</sub>"
+]
+},
+{
+"id": "bk7",
+"l": "C",
+"t": "BOK",
+"ty": "open",
+"q": "Formlerna Na<sub>2</sub>O och N<sub>2</sub>O liknar varandra. Räcker det att säga natriumoxid och kväveoxid, eller behövs dinatriumoxid och dikväveoxid? Motivera.",
+"m": "Det räcker att säga natriumoxid, men för N<sub>2</sub>O behövs det fullständiga namnet dikväveoxid. Natrium kan bara bilda Na<sup>+</sup>, så natrium och syre kan bara bilda Na<sub>2</sub>O och namnet kan inte missförstås. Kväve och syre är två icke-metaller som kan bilda många olika föreningar (NO, NO<sub>2</sub>, N<sub>2</sub>O med flera), så räkneprefixen behövs för att visa vilken det är.",
+"p": [
+"Natriumoxid räcker, men dikväveoxid behövs",
+"Natrium bildar bara Na<sup>+</sup>, så bara en oxid är möjlig",
+"Kväve och syre (två icke-metaller) kan bilda flera olika föreningar"
+]
+},
+{
+"id": "bk8",
+"l": "E",
+"t": "BOK",
+"ty": "open",
+"q": "Natrium vill ge bort en elektron och syre vill ta upp två. Kan natrium och syre reagera med varandra? Vilken formel får i så fall ämnet?",
+"m": "Ja. Två natriumatomer ger bort var sin elektron, och syreatomen tar upp båda. Då bildas två Na<sup>+</sup> och en O<sup>2−</sup>, och laddningarna tar ut varandra. Formeln blir Na<sub>2</sub>O, natriumoxid.",
+"p": [
+"Ja, de kan reagera",
+"Två natriumatomer ger en elektron var till en syreatom",
+"Formeln blir Na<sub>2</sub>O"
+]
+},
+{
+"id": "bk9",
+"l": "C",
+"t": "BOK",
+"ty": "open",
+"q": "En elkabel med en kopparledare dras genom havsvatten, och vattnet får fungera som den andra ledaren. I kopparen leds strömmen av elektroner. Hur leds strömmen i havsvattnet?",
+"m": "Havsvatten innehåller lösta joner, främst Na<sup>+</sup> och Cl<sup>−</sup>. Där leds strömmen inte av fria elektroner utan av jonerna som rör sig. De positiva natriumjonerna vandrar mot den negativa polen och de negativa kloridjonerna mot den positiva polen. Jonerna rör sig alltså åt olika håll, och det är deras rörelse som är strömmen.",
+"p": [
+"Havsvattnet innehåller lösta joner (Na<sup>+</sup> och Cl<sup>−</sup>)",
+"Strömmen leds av joner som rör sig, inte av fria elektroner",
+"Positiva joner rör sig mot minuspolen och negativa mot pluspolen"
+]
+},
+{
+"id": "bk10",
+"l": "E",
+"t": "BOK",
+"ty": "open",
+"q": "Kim har ett vitt pulver. Föreslå ett enkelt experiment som visar om det innehåller en jonförening, och vilket resultat du får om det gör det.",
+"m": "Lös pulvret i vatten och testa om lösningen leder ström, till exempel med en lampa eller en multimeter kopplad till två elektroder. Jämför gärna med rent vatten. Om det är en jonförening leder lösningen ström, eftersom jonerna kan röra sig fritt i lösningen. Fast pulver leder inte ström, så det måste lösas eller smältas.",
+"p": [
+"Lös pulvret i vatten (eller smält det)",
+"Testa om det leder ström",
+"Leder det ström finns det joner som kan röra sig"
+]
+},
+{
+"id": "bk11",
+"l": "E",
+"t": "BOK",
+"ty": "open",
+"q": "Vilka grundämnen förekommer i naturen som tvåatomiga molekyler?",
+"m": "Väte H<sub>2</sub>, kväve N<sub>2</sub>, syre O<sub>2</sub>, fluor F<sub>2</sub>, klor Cl<sub>2</sub>, brom Br<sub>2</sub> och jod I<sub>2</sub>.",
+"p": [
+"H<sub>2</sub>, N<sub>2</sub> och O<sub>2</sub>",
+"Halogenerna F<sub>2</sub>, Cl<sub>2</sub>, Br<sub>2</sub> och I<sub>2</sub>"
+]
+},
+{
+"id": "bk12",
+"l": "C",
+"t": "BOK",
+"ty": "open",
+"q": "Vätgas, H<sub>2</sub>, och kvävgas, N<sub>2</sub>, hålls ihop av kovalenta bindningar. Vad skiljer uppbyggnaden åt, och vilken är minst reaktiv? Varför?",
+"m": "I H<sub>2</sub> delar atomerna ett elektronpar, en enkelbindning. I N<sub>2</sub> delar atomerna tre elektronpar, en trippelbindning, eftersom varje kväveatom behöver tre elektroner till för att få ädelgasstruktur. Trippelbindningen är mycket stark och kräver mycket energi för att brytas, så kvävgas är minst reaktiv.",
+"p": [
+"H<sub>2</sub> har en enkelbindning",
+"N<sub>2</sub> har en trippelbindning",
+"Kvävgas är minst reaktiv eftersom trippelbindningen är stark och kräver mycket energi att bryta"
+]
+},
+{
+"id": "bk13",
+"l": "C",
+"t": "BOK",
+"ty": "open",
+"q": "Jämför vätgas, H<sub>2</sub>, och väteklorid, HCl, när det gäller bindningarna inom och mellan molekylerna. Vilken har lägst kokpunkt och varför?",
+"m": "Inom molekylerna: H<sub>2</sub> har en ren (opolär) kovalent bindning eftersom atomerna är lika, medan HCl har en polär kovalent bindning eftersom klor är mer elektronegativt. Mellan molekylerna: H<sub>2</sub> är opolär och har bara van der Waals-bindningar, medan HCl är en dipol och har dipol-dipolbindningar. Vätgas har lägst kokpunkt, eftersom van der Waals-bindningarna är svagast och molekylen är liten.",
+"p": [
+"H<sub>2</sub>: ren/opolär kovalent bindning, HCl: polär kovalent bindning",
+"H<sub>2</sub>: van der Waals, HCl: dipol-dipol",
+"Vätgas har lägst kokpunkt eftersom bindningarna mellan molekylerna är svagast"
+]
+},
+{
+"id": "bk14",
+"l": "C",
+"t": "BOK",
+"ty": "open",
+"q": "Koltetraklorid, CCl<sub>4</sub>, har fyra kloratomer bundna till en kolatom. Beskriv molekylens form och bindningar. Är den en dipol? Föreslå ett experiment som visar det.",
+"m": "Kolatomen sitter i mitten med fyra enkelbindningar till kloratomerna, och varje kloratom har tre fria elektronpar. Molekylen är tetraederformad. Bindningarna är polära kovalenta, eftersom klor är mer elektronegativt än kol. Men molekylen är symmetrisk, så polerna tar ut varandra och den är ingen dipol. Experiment: låt en tunn stråle av vätskan rinna förbi en elektriskt laddad stav (till exempel en gnuggad ballong). En dipol, som vatten, böjs mot staven, men koltetraklorid böjs inte.",
+"p": [
+"Kol i mitten med fyra bindningar till klor, tetraederform",
+"Polära kovalenta bindningar",
+"Ingen dipol eftersom molekylen är symmetrisk",
+"Experiment med vätskestråle och laddad stav: en dipol böjs av"
+]
+},
+{
+"id": "bk15",
+"l": "C",
+"t": "BOK",
+"ty": "open",
+"q": "Germaniumtetrahydrid, GeH<sub>4</sub>, är en giftig gas. Är det en molekylförening eller en jonförening, vilka bindningar finns inom molekylen, och varför är den en gas vid rumstemperatur?",
+"m": "Det är en molekylförening, eftersom germanium (halvmetall) och väte inte bildar joner. Inom molekylen finns kovalenta bindningar, nästan opolära eftersom germanium och väte har nästan samma elektronegativitet. Molekylen är symmetrisk (tetraeder, som metan) och opolär, så mellan molekylerna finns bara svaga van der Waals-bindningar. De bryts lätt, så ämnet är en gas vid rumstemperatur.",
+"p": [
+"Molekylförening",
+"Kovalenta (nästan opolära) bindningar inom molekylen",
+"Opolär molekyl med bara svaga van der Waals-bindningar mellan molekylerna, därför gas"
+]
+},
+{
+"id": "bk16",
+"l": "C",
+"t": "BOK",
+"ty": "open",
+"q": "Varför har metallen kalium lägre smältpunkt än metallen kalcium?",
+"m": "Kalium har en valenselektron per atom och kalcium två. Kalcium ger därför fler fria elektroner till elektronmolnet och bildar Ca<sup>2+</sup> som har högre laddning än K<sup>+</sup>. Metallbindningen blir starkare i kalcium, så det krävs mer energi för att smälta det.",
+"p": [
+"Kalium har en valenselektron, kalcium två",
+"Kalcium ger fler fria elektroner (och högre jonladdning)",
+"Starkare metallbindning ger högre smältpunkt"
+]
+},
+{
+"id": "bk17",
+"l": "A",
+"t": "BOK",
+"ty": "open",
+"q": "Järn med lite kol är mjukt, stål (0,5–2 % kol) är hårdare men går att smida, och gjutjärn (över 2 % kol) är hårt men sprött. Förklara med kemiska bindningar varför kolhalten kan påverka materialet så.",
+"m": "I ren järnmetall sitter järnjonerna i lager i ett elektronmoln. Lagren kan glida mot varandra utan att bindningen bryts, så järnet är mjukt och formbart. Små kolatomer som sitter mellan järnjonerna gör att lagren inte glider lika lätt, så stålet blir hårdare men kan fortfarande formas. Blir kolhalten hög stör kolatomerna metallstrukturen så mycket att lagren nästan inte kan glida alls. Då spricker materialet i stället för att böjas, alltså blir det sprött. Det är alltså rimligt att kolhalten påverkar hårdhet, sprödhet och smidbarhet.",
+"p": [
+"Metallbindning: lagren av metalljoner kan glida i elektronmolnet, därför formbart",
+"Kolatomer mellan järnjonerna hindrar lagren från att glida, därför hårdare",
+"Mycket kol gör att materialet spricker i stället för att böjas, därför sprött",
+"Drar en slutsats om att det är rimligt"
+]
+},
+{
+"id": "bk18",
+"l": "C",
+"t": "BOK",
+"ty": "open",
+"q": "Varför är rost (till stor del Fe<sub>2</sub>O<sub>3</sub>) sprödare än järn och stål?",
+"m": "Rost är en jonförening av Fe<sup>3+</sup> och O<sup>2−</sup> med jonbindningar i en kristall. Om jonerna förskjuts hamnar lika laddningar mitt emot varandra och stöter bort varandra, så kristallen spricker. Järn och stål har metallbindning där elektronmolnet följer med när jonerna flyttas, så metallen böjs i stället.",
+"p": [
+"Rost är en jonförening (Fe<sup>3+</sup> och O<sup>2−</sup>)",
+"Lika laddningar stöter bort varandra när jonerna förskjuts, så den spricker",
+"Järn och stål har metallbindning och elektronmoln, så de är formbara"
+]
+},
+{
+"id": "bk19",
+"l": "C",
+"t": "BOK",
+"ty": "open",
+"q": "Kan stål skyddas mot rost genom att täckas med tyg i stället för målarfärg? Motivera med ett kemiskt resonemang.",
+"m": "Nej. För att järn ska rosta behövs syre och vatten. Färg bildar ett tätt skikt som hindrar syre och vatten från att nå stålet. Tyg släpper igenom både luft och fukt och kan dessutom suga upp och hålla kvar vatten mot ytan, så rostningen kan till och med gå fortare.",
+"p": [
+"Nej, tyg skyddar inte",
+"Rost kräver syre och vatten",
+"Färg är tät, men tyg släpper igenom luft och fukt (och håller kvar vatten)"
+]
+},
+{
+"id": "bk20",
+"l": "E",
+"t": "BOK",
+"ty": "open",
+"q": "Hur många kovalenta bindningar kan utgå från en kolatom, och varför binder kol och väte med kovalenta bindningar?",
+"m": "Kol har fyra valenselektroner och bildar fyra kovalenta bindningar. Kol och väte är icke-metaller med nästan samma elektronegativitet (2,5 och 2,1), så ingen av dem tar elektronerna från den andra. I stället delar de elektronpar, och bindningen blir kovalent (nästan opolär).",
+"p": [
+"Fyra bindningar (fyra valenselektroner)",
+"Liten skillnad i elektronegativitet",
+"De delar elektronpar i stället för att bilda joner"
+]
+},
+{
+"id": "bk21",
+"l": "E",
+"t": "BOK",
+"ty": "open",
+"q": "Hur många väteatomer finns i en alkan med 12 kolatomer? Vilken summaformel har en alkan med 7 kolatomer?",
+"m": "Alkaner har formeln C<sub>n</sub>H<sub>2n+2</sub>. Med 12 kolatomer blir det 2 · 12 + 2 = 26 väteatomer, C<sub>12</sub>H<sub>2</sub>6. Med 7 kolatomer blir det C<sub>7</sub>H<sub>16</sub> (heptan).",
+"p": [
+"Använder C<sub>n</sub>H<sub>2n+2</sub>",
+"26 väteatomer",
+"C<sub>7</sub>H<sub>16</sub>"
+]
+},
+{
+"id": "bk22",
+"l": "C",
+"t": "BOK",
+"ty": "open",
+"q": "Namnge alkanerna CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>3</sub>, CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub>, CH<sub>3</sub>C(CH<sub>3</sub>)<sub>2</sub>CH<sub>3</sub> och CH<sub>3</sub>CH<sub>2</sub>CH(CH<sub>2</sub>CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub>.",
+"m": "CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>3</sub> = 2-metylpropan (huvudkedjan har tre kol, metylgrupp på kol 2). CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub> = 2-metylbutan. CH<sub>3</sub>C(CH<sub>3</sub>)<sub>2</sub>CH<sub>3</sub> = 2,2-dimetylpropan. CH<sub>3</sub>CH<sub>2</sub>CH(CH<sub>2</sub>CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub> = 3-etylpentan.",
+"p": [
+"2-metylpropan",
+"2-metylbutan",
+"2,2-dimetylpropan",
+"3-etylpentan"
+]
+},
+{
+"id": "bk23",
+"l": "C",
+"t": "BOK",
+"ty": "open",
+"q": "Det finns fem kedjeisomerer av C<sub>6</sub>H<sub>14</sub>. Vilka är de?",
+"m": "Hexan (rak kedja), 2-metylpentan, 3-metylpentan, 2,2-dimetylbutan och 2,3-dimetylbutan. Alla har samma summaformel men olika struktur.",
+"p": [
+"Hexan",
+"2-metylpentan och 3-metylpentan",
+"2,2-dimetylbutan och 2,3-dimetylbutan"
+]
+},
+{
+"id": "bk24",
+"l": "C",
+"t": "BOK",
+"ty": "open",
+"q": "Vilken av isomererna av C<sub>4</sub>H<sub>10</sub> har lägst kokpunkt? Motivera.",
+"m": "C<sub>4</sub>H<sub>10</sub> finns som butan (rak kedja) och 2-metylpropan (grenad). 2-metylpropan har lägst kokpunkt (ungefär −12 °C mot −1 °C). Den grenade molekylen är mer kompakt och har mindre yta mot grannmolekylerna, så det blir färre van der Waals-bindningar, som bryts lättare.",
+"p": [
+"Butan och 2-metylpropan",
+"2-metylpropan har lägst kokpunkt",
+"Grenad molekyl: mindre kontaktyta och färre van der Waals-bindningar"
+]
+},
+{
+"id": "bk25",
+"l": "A",
+"t": "BOK",
+"ty": "open",
+"q": "Gasol kan vara propan, butan eller en blandning. Vilket är lämpligast i en gasolgrill som används utomhus i kallt vinterklimat? Motivera.",
+"m": "Propan är lämpligast. Gasolen förvaras som vätska i flaskan och måste förångas för att kunna brinna. Propan kokar vid −42 °C, men butan först vid −1 °C. En vinterdag under noll grader förångas butan nästan inte, så grillen får för lite gas. Propan har kortare kolkedja och därmed färre van der Waals-bindningar, så den förångas även i stark kyla. En blandning fungerar sämre än ren propan, eftersom butanen blir kvar i flaskan när det är kallt.",
+"p": [
+"Propan är lämpligast",
+"Propan kokar vid −42 °C, butan vid −1 °C",
+"Gasen måste förångas och butan förångas inte under 0 °C",
+"Förklarar med kedjelängd och van der Waals eller värderar blandningen"
+]
+},
+{
+"id": "bk26",
+"l": "E",
+"t": "BOK",
+"ty": "open",
+"q": "Namnge alkoholerna CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>OH, CH<sub>3</sub>CH(OH)CH<sub>2</sub>CH<sub>3</sub>, (CH<sub>3</sub>)<sub>3</sub>COH och ClCH<sub>2</sub>CH<sub>2</sub>OH.",
+"m": "CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>OH = 1-propanol. CH<sub>3</sub>CH(OH)CH<sub>2</sub>CH<sub>3</sub> = 2-butanol. (CH<sub>3</sub>)<sub>3</sub>COH = 2-metyl-2-propanol. ClCH<sub>2</sub>CH<sub>2</sub>OH = 2-kloretanol.",
+"p": [
+"1-propanol",
+"2-butanol",
+"2-metyl-2-propanol",
+"2-kloretanol"
+]
+},
+{
+"id": "bk27",
+"l": "C",
+"t": "BOK",
+"ty": "open",
+"q": "Skriv strukturen för metanol, 2-propanol och 3-metyl-2-pentanol.",
+"m": "Metanol: CH<sub>3</sub>OH, en kolatom med en OH-grupp. 2-propanol: CH<sub>3</sub>CH(OH)CH<sub>3</sub>, OH-gruppen på mittenkolet i en kedja med tre kol. 3-metyl-2-pentanol: CH<sub>3</sub>CH(OH)CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub>, en kedja med fem kol, OH på kol 2 och en metylgrupp på kol 3.",
+"p": [
+"Metanol CH<sub>3</sub>OH",
+"2-propanol: OH på mittenkolet av tre",
+"3-metyl-2-pentanol: fem kol, OH på kol 2, metyl på kol 3"
+]
+},
+{
+"id": "bk28",
+"l": "C",
+"t": "BOK",
+"ty": "open",
+"q": "Varför har etanol högre kokpunkt än etan?",
+"m": "Etanol har en OH-grupp, så etanolmolekylerna kan bilda vätebindningar med varandra. Etan är ett opolärt kolväte med bara van der Waals-bindningar mellan molekylerna. Vätebindningar är mycket starkare och kräver mer energi för att brytas, så etanol kokar vid 78 °C och etan vid −89 °C.",
+"p": [
+"Etanol har en OH-grupp",
+"Etanol bildar vätebindningar",
+"Etan har bara van der Waals-bindningar",
+"Starkare bindning kräver mer energi, alltså högre kokpunkt"
+]
+},
+{
+"id": "bk29",
+"l": "C",
+"t": "BOK",
+"ty": "open",
+"q": "Etanol och 1,2-etandiol är båda alkoholer besläktade med etan. Vad är skillnaden mellan dem, och vilken har högst kokpunkt?",
+"m": "Etanol har en OH-grupp, medan 1,2-etandiol har två, en på varje kolatom. 1,2-etandiol har högst kokpunkt (ungefär 197 °C mot 78 °C), eftersom två OH-grupper ger fler vätebindningar mellan molekylerna och det krävs mer energi för att bryta dem.",
+"p": [
+"Etanol har en OH-grupp, etandiol två",
+"1,2-etandiol har högst kokpunkt",
+"Fler OH-grupper ger fler vätebindningar"
+]
+},
+{
+"id": "bk30",
+"l": "E",
+"t": "BOK",
+"ty": "open",
+"q": "Namnge karboxylsyrorna HCOOH, CH<sub>3</sub>CH<sub>2</sub>COOH och CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>COOH.",
+"m": "HCOOH = metansyra (myrsyra). CH<sub>3</sub>CH<sub>2</sub>COOH = propansyra. CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>COOH = pentansyra. Kolet i karboxylgruppen räknas med i kedjan.",
+"p": [
+"Metansyra",
+"Propansyra",
+"Pentansyra",
+"Karboxylgruppens kol räknas med"
+]
+},
+{
+"id": "bk31",
+"l": "C",
+"t": "BOK",
+"ty": "open",
+"q": "Skriv strukturen för butansyra, 4-metylpentansyra, 2-hydroxipropansyra, 1,2-etandisyra och hexadekansyra.",
+"m": "Butansyra: CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>COOH. 4-metylpentansyra: (CH<sub>3</sub>)<sub>2</sub>CHCH<sub>2</sub>CH<sub>2</sub>COOH. 2-hydroxipropansyra (mjölksyra): CH<sub>3</sub>CH(OH)COOH. 1,2-etandisyra (oxalsyra): HOOC–COOH. Hexadekansyra (palmitinsyra): CH<sub>3</sub>(CH<sub>2</sub>)<sub>14</sub>COOH. Karboxylgruppens kol är alltid kol nummer 1.",
+"p": [
+"Butansyra CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>COOH",
+"4-metylpentansyra och 2-hydroxipropansyra rätt",
+"1,2-etandisyra HOOC–COOH",
+"Hexadekansyra: 16 kol"
+]
+},
+{
+"id": "bk32",
+"l": "E",
+"t": "BOK",
+"ty": "open",
+"q": "Sant eller falskt? a) Metansyra kallas myrsyra. b) Träsprit är ett annat namn på etanol. c) Vinäger innehåller ättiksyra. d) Smörsyra är en omättad fettsyra. e) En omättad fettsyra har lägre smält- och kokpunkt än en mättad med lika många kolatomer.",
+"m": "a) Sant. b) Falskt, träsprit är metanol. c) Sant, ättiksyra är etansyra. d) Falskt, smörsyra (butansyra) är mättad. e) Sant: dubbelbindningarna ger böjar i kedjan, så molekylerna packas sämre och får färre van der Waals-bindningar.",
+"p": [
+"a sant och c sant",
+"b falskt: träsprit är metanol",
+"d falskt: smörsyra är mättad",
+"e sant"
+]
+}
+]
