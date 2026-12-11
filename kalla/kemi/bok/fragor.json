@@ -61,12 +61,12 @@
 "t": "BOK",
 "ty": "open",
 "q": "Namnge MnO<sub>2</sub>, Cr<sub>2</sub>O<sub>3</sub>, Cu<sub>2</sub>O, Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> och SnCl<sub>4</sub> så att namnen inte kan förväxlas med någon annan förening.",
-"m": "Metallerna kan ha flera laddningar, så laddningen skrivs med romersk siffra: MnO<sub>2</sub> = mangan(IV)oxid, Cr<sub>2</sub>O<sub>3</sub> = krom(III)oxid, Cu<sub>2</sub>O = koppar(I)oxid, Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> = järn(III)sulfat, SnCl<sub>4</sub> = tenn(IV)klorid. Laddningen räknas fram så att föreningen blir oladdad, till exempel två O<sup>2−</sup> (4−) ger Mn^4+.",
+"m": "Bokens svar använder räkneprefix: MnO<sub>2</sub> = mangandioxid (brunsten), Cr<sub>2</sub>O<sub>3</sub> = dikromtrioxid, Cu<sub>2</sub>O = dikopparoxid, Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> = dijärntrisulfat och SnCl<sub>4</sub> = tenntetraklorid (KCr(SO<sub>4</sub>)<sub>2</sub> = kaliummonokromsulfat). Det går också att ange metallens laddning med romersk siffra: mangan(IV)oxid, krom(III)oxid, koppar(I)oxid, järn(III)sulfat och tenn(IV)klorid. Båda sätten gör att namnet inte kan förväxlas.<br><br><i>Bokens bedömning:</i> E: mangandioxid, dikromtrioxid, dikopparoxid. C: även dijärntrisulfat och tenntetraklorid. A: även kaliummonokromsulfat.",
 "p": [
-"Laddningen skrivs med romersk siffra",
-"Mangan(IV)oxid och krom(III)oxid",
-"Koppar(I)oxid",
-"Järn(III)sulfat och tenn(IV)klorid"
+"Mangandioxid eller mangan(IV)oxid",
+"Dikromtrioxid eller krom(III)oxid",
+"Dikopparoxid eller koppar(I)oxid",
+"Dijärntrisulfat eller järn(III)sulfat, och tenntetraklorid eller tenn(IV)klorid"
 ]
 },
 {
@@ -89,7 +89,7 @@
 "t": "BOK",
 "ty": "open",
 "q": "Formlerna Na<sub>2</sub>O och N<sub>2</sub>O liknar varandra. Räcker det att säga natriumoxid och kväveoxid, eller behövs dinatriumoxid och dikväveoxid? Motivera.",
-"m": "Det räcker att säga natriumoxid, men för N<sub>2</sub>O behövs det fullständiga namnet dikväveoxid. Natrium kan bara bilda Na<sup>+</sup>, så natrium och syre kan bara bilda Na<sub>2</sub>O och namnet kan inte missförstås. Kväve och syre är två icke-metaller som kan bilda många olika föreningar (NO, NO<sub>2</sub>, N<sub>2</sub>O med flera), så räkneprefixen behövs för att visa vilken det är.",
+"m": "Det räcker att säga natriumoxid, men för N<sub>2</sub>O behövs det fullständiga namnet dikväveoxid. Natrium kan bara bilda Na<sup>+</sup>, så natrium och syre kan bara bilda Na<sub>2</sub>O och namnet kan inte missförstås. Kväve och syre är två icke-metaller som kan bilda många olika föreningar (NO, NO<sub>2</sub>, N<sub>2</sub>O med flera), så räkneprefixen behövs för att visa vilken det är.<br><br><i>Bokens bedömning:</i> E: väljer b med motiveringen att det då inte går att missförstå. A: väljer d med motiveringen att natrium och syre bara bildar en stabil förening, medan kväve och syre kan bilda flera.",
 "p": [
 "Natriumoxid räcker, men dikväveoxid behövs",
 "Natrium bildar bara Na<sup>+</sup>, så bara en oxid är möjlig",
@@ -102,7 +102,7 @@
 "t": "BOK",
 "ty": "open",
 "q": "Natrium vill ge bort en elektron och syre vill ta upp två. Kan natrium och syre reagera med varandra? Vilken formel får i så fall ämnet?",
-"m": "Ja. Två natriumatomer ger bort var sin elektron, och syreatomen tar upp båda. Då bildas två Na<sup>+</sup> och en O<sup>2−</sup>, och laddningarna tar ut varandra. Formeln blir Na<sub>2</sub>O, natriumoxid.",
+"m": "Ja. Två natriumatomer ger bort var sin elektron, och syreatomen tar upp båda. Då bildas två Na<sup>+</sup> och en O<sup>2−</sup>, och laddningarna tar ut varandra. Formeln blir Na<sub>2</sub>O, natriumoxid.<br><br><i>Bokens bedömning:</i> E: ja, det enda som spelar roll är att det ena ämnet vill avge elektroner och det andra ta upp, antalet spelar ingen roll. C: anger dessutom formeln Na<sub>2</sub>O.",
 "p": [
 "Ja, de kan reagera",
 "Två natriumatomer ger en elektron var till en syreatom",
@@ -115,7 +115,7 @@
 "t": "BOK",
 "ty": "open",
 "q": "En elkabel med en kopparledare dras genom havsvatten, och vattnet får fungera som den andra ledaren. I kopparen leds strömmen av elektroner. Hur leds strömmen i havsvattnet?",
-"m": "Havsvatten innehåller lösta joner, främst Na<sup>+</sup> och Cl<sup>−</sup>. Där leds strömmen inte av fria elektroner utan av jonerna som rör sig. De positiva natriumjonerna vandrar mot den negativa polen och de negativa kloridjonerna mot den positiva polen. Jonerna rör sig alltså åt olika håll, och det är deras rörelse som är strömmen.",
+"m": "Havsvatten innehåller lösta joner, främst Na<sup>+</sup> och Cl<sup>−</sup>, men också till exempel K<sup>+</sup>. Där leds strömmen inte av fria elektroner utan av jonerna som rör sig. De positiva jonerna vandrar åt ena hållet (mot minuspolen) och de negativa åt andra hållet (mot pluspolen). Vattenmolekylerna står i princip stilla, och det är jonernas rörelse som är strömmen. Rita gärna en bild med plusjoner som rör sig åt höger och minusjoner åt vänster.<br><br><i>Bokens bedömning:</i> E: bilden visar joner som rör sig och att det är deras rörelse som är strömmen. C: positiva och negativa joner rör sig åt olika håll. A: natriumjoner och kloridjoner namnges, vattnet står stilla och fler sorters joner kan delta.",
 "p": [
 "Havsvattnet innehåller lösta joner (Na<sup>+</sup> och Cl<sup>−</sup>)",
 "Strömmen leds av joner som rör sig, inte av fria elektroner",
@@ -128,11 +128,11 @@
 "t": "BOK",
 "ty": "open",
 "q": "Kim har ett vitt pulver. Föreslå ett enkelt experiment som visar om det innehåller en jonförening, och vilket resultat du får om det gör det.",
-"m": "Lös pulvret i vatten och testa om lösningen leder ström, till exempel med en lampa eller en multimeter kopplad till två elektroder. Jämför gärna med rent vatten. Om det är en jonförening leder lösningen ström, eftersom jonerna kan röra sig fritt i lösningen. Fast pulver leder inte ström, så det måste lösas eller smältas.",
+"m": "Mät först om rent vatten leder ström, till exempel med en lampa eller en ledningsförmågemätare. Lös sedan pulvret i vattnet och mät igen. Om det är en jonförening leder lösningen ström bättre: lampan lyser eller mätvärdet ökar, eftersom jonerna kan röra sig fritt i lösningen. Fast pulver leder inte ström, så det måste lösas eller smältas.<br><br><i>Bokens bedömning:</i> E: lös ämnet i vatten och se om det leder ström. A: mät först på vattnet, lös ämnet och jämför om ledningsförmågan ökat.",
 "p": [
 "Lös pulvret i vatten (eller smält det)",
-"Testa om det leder ström",
-"Leder det ström finns det joner som kan röra sig"
+"Testa om det leder ström, gärna jämfört med rent vatten",
+"Leder det ström (lampan lyser eller värdet ökar) finns joner som kan röra sig"
 ]
 },
 {
@@ -153,7 +153,7 @@
 "t": "BOK",
 "ty": "open",
 "q": "Vätgas, H<sub>2</sub>, och kvävgas, N<sub>2</sub>, hålls ihop av kovalenta bindningar. Vad skiljer uppbyggnaden åt, och vilken är minst reaktiv? Varför?",
-"m": "I H<sub>2</sub> delar atomerna ett elektronpar, en enkelbindning. I N<sub>2</sub> delar atomerna tre elektronpar, en trippelbindning, eftersom varje kväveatom behöver tre elektroner till för att få ädelgasstruktur. Trippelbindningen är mycket stark och kräver mycket energi för att brytas, så kvävgas är minst reaktiv.",
+"m": "I H<sub>2</sub> delar atomerna ett elektronpar, en enkelbindning. I N<sub>2</sub> delar atomerna tre elektronpar, en trippelbindning, eftersom varje kväveatom behöver tre elektroner till för att få ädelgasstruktur. Trippelbindningen är mycket stark och kräver mycket energi för att brytas, så kvävgas är minst reaktiv.<br><br><i>Bokens bedömning:</i> C: förklarar att ju fler elektronpar som delas, desto starkare blir den kovalenta bindningen och desto mindre reaktiv blir ämnet.",
 "p": [
 "H<sub>2</sub> har en enkelbindning",
 "N<sub>2</sub> har en trippelbindning",
@@ -179,12 +179,12 @@
 "t": "BOK",
 "ty": "open",
 "q": "Koltetraklorid, CCl<sub>4</sub>, har fyra kloratomer bundna till en kolatom. Beskriv molekylens form och bindningar. Är den en dipol? Föreslå ett experiment som visar det.",
-"m": "Kolatomen sitter i mitten med fyra enkelbindningar till kloratomerna, och varje kloratom har tre fria elektronpar. Molekylen är tetraederformad. Bindningarna är polära kovalenta, eftersom klor är mer elektronegativt än kol. Men molekylen är symmetrisk, så polerna tar ut varandra och den är ingen dipol. Experiment: låt en tunn stråle av vätskan rinna förbi en elektriskt laddad stav (till exempel en gnuggad ballong). En dipol, som vatten, böjs mot staven, men koltetraklorid böjs inte.",
+"m": "Kolatomen sitter i mitten med fyra enkelbindningar till kloratomerna, och varje kloratom har tre fria elektronpar. Molekylen är tetraederformad. Bindningarna är kovalenta, närmare bestämt polära kovalenta, eftersom klor är mer elektronegativt än kol. Men molekylen är symmetrisk, så polerna tar ut varandra och den är ingen dipol. Experiment: låt en tunn stråle av vätskan rinna förbi ett elektriskt laddat föremål (till exempel en gnuggad plaststav). Böjs strålen inte är det ingen dipol. Ett annat sätt är att försöka lösa ett lättlösligt salt i vätskan: löser det sig inte är koltetraklorid ingen dipol.<br><br><i>Bokens bedömning:</i> E: tetraedrisk och kovalent bindning. C: polär kovalent bindning, ingen dipol eftersom den är symmetrisk, och ett fungerande experiment.",
 "p": [
 "Kol i mitten med fyra bindningar till klor, tetraederform",
 "Polära kovalenta bindningar",
 "Ingen dipol eftersom molekylen är symmetrisk",
-"Experiment med vätskestråle och laddad stav: en dipol böjs av"
+"Experiment med vätskestråle och laddat föremål eller med ett salt som inte löser sig"
 ]
 },
 {
@@ -193,11 +193,11 @@
 "t": "BOK",
 "ty": "open",
 "q": "Germaniumtetrahydrid, GeH<sub>4</sub>, är en giftig gas. Är det en molekylförening eller en jonförening, vilka bindningar finns inom molekylen, och varför är den en gas vid rumstemperatur?",
-"m": "Det är en molekylförening, eftersom germanium (halvmetall) och väte inte bildar joner. Inom molekylen finns kovalenta bindningar, nästan opolära eftersom germanium och väte har nästan samma elektronegativitet. Molekylen är symmetrisk (tetraeder, som metan) och opolär, så mellan molekylerna finns bara svaga van der Waals-bindningar. De bryts lätt, så ämnet är en gas vid rumstemperatur.",
+"m": "Det är en molekylförening. Det syns till exempel på att den är en gas, att den liknar CH<sub>4</sub> och att skillnaden i elektronegativitet mellan germanium och väte är liten. Inom molekylen finns kovalenta bindningar. Boken kallar dem polära kovalenta bindningar, precis som i metan, men eftersom skillnaden i elektronegativitet är under 0,5 räknas de enligt lärarens gräns som opolära, så båda svaren bör godtas om du motiverar. Molekylen är symmetrisk och ingen dipol, så mellan molekylerna finns bara svaga van der Waals-bindningar. Därför är kokpunkten låg och ämnet är en gas vid rumstemperatur.<br><br><i>Bokens bedömning:</i> E (a): molekylförening, motiverat. C (b): kovalenta bindningar med motivering. A (c): van der Waals-bindningar eftersom molekylerna är symmetriska och inga dipoler, svaga bindningar ger låg kokpunkt.",
 "p": [
-"Molekylförening",
-"Kovalenta (nästan opolära) bindningar inom molekylen",
-"Opolär molekyl med bara svaga van der Waals-bindningar mellan molekylerna, därför gas"
+"Molekylförening (gas, liknar CH<sub>4</sub> eller liten skillnad i elektronegativitet)",
+"Kovalenta bindningar inom molekylen",
+"Symmetrisk, ingen dipol: bara svaga van der Waals-bindningar, låg kokpunkt, därför gas"
 ]
 },
 {
@@ -219,7 +219,7 @@
 "t": "BOK",
 "ty": "open",
 "q": "Järn med lite kol är mjukt, stål (0,5–2 % kol) är hårdare men går att smida, och gjutjärn (över 2 % kol) är hårt men sprött. Förklara med kemiska bindningar varför kolhalten kan påverka materialet så.",
-"m": "I ren järnmetall sitter järnjonerna i lager i ett elektronmoln. Lagren kan glida mot varandra utan att bindningen bryts, så järnet är mjukt och formbart. Små kolatomer som sitter mellan järnjonerna gör att lagren inte glider lika lätt, så stålet blir hårdare men kan fortfarande formas. Blir kolhalten hög stör kolatomerna metallstrukturen så mycket att lagren nästan inte kan glida alls. Då spricker materialet i stället för att böjas, alltså blir det sprött. Det är alltså rimligt att kolhalten påverkar hårdhet, sprödhet och smidbarhet.",
+"m": "I ren järnmetall sitter järnjonerna i lager i ett elektronmoln. Lagren kan glida mot varandra utan att bindningen bryts, så järnet är mjukt och formbart. Små kolatomer som sitter mellan järnjonerna gör att lagren inte glider lika lätt, så stålet blir hårdare men kan fortfarande formas. Blir kolhalten hög stör kolatomerna metallstrukturen så mycket att lagren nästan inte kan glida alls. Då spricker materialet i stället för att böjas, alltså blir det sprött. Det är alltså rimligt att kolhalten påverkar hårdhet, sprödhet och smidbarhet.<br><br><i>Bokens bedömning:</i> E: en av förklaringarna (mjukt järn, hårdare stål, sprött gjutjärn). C: två av dem. A: alla tre.",
 "p": [
 "Metallbindning: lagren av metalljoner kan glida i elektronmolnet, därför formbart",
 "Kolatomer mellan järnjonerna hindrar lagren från att glida, därför hårdare",
@@ -246,11 +246,11 @@
 "t": "BOK",
 "ty": "open",
 "q": "Kan stål skyddas mot rost genom att täckas med tyg i stället för målarfärg? Motivera med ett kemiskt resonemang.",
-"m": "Nej. För att järn ska rosta behövs syre och vatten. Färg bildar ett tätt skikt som hindrar syre och vatten från att nå stålet. Tyg släpper igenom både luft och fukt och kan dessutom suga upp och hålla kvar vatten mot ytan, så rostningen kan till och med gå fortare.",
+"m": "Nej. Järn rostar när det reagerar med syre, och vatten gör att det går fortare. Fe<sub>2</sub>O<sub>3</sub> innehåller både järn och syre, så rosten bildas när järn reagerar med syre i luften. Tyg hindrar varken syre eller vatten från att nå stålet, och blött tyg håller dessutom kvar vatten mot ytan. Den andra sortens rost, FeOOH, innehåller väte, som kommer från vatten, och inte heller vattnet stoppas av tyget. Färg bildar däremot ett tätt skikt som stänger ute både syre och vatten.<br><br><i>Bokens bedömning:</i> E: nej, vatten kommer igenom tyget och järn rostar fortare när det är blött. C: Fe<sub>2</sub>O<sub>3</sub> bildas av järn och syre, och tyget hindrar inte syret. A: FeOOH innehåller väte från vatten, och tyget stoppar inte heller vattnet.",
 "p": [
 "Nej, tyg skyddar inte",
-"Rost kräver syre och vatten",
-"Färg är tät, men tyg släpper igenom luft och fukt (och håller kvar vatten)"
+"Rost bildas av järn och syre (och vatten)",
+"Tyget släpper igenom syre och vatten, men färg är tät"
 ]
 },
 {
@@ -312,7 +312,7 @@
 "t": "BOK",
 "ty": "open",
 "q": "Vilken av isomererna av C<sub>4</sub>H<sub>10</sub> har lägst kokpunkt? Motivera.",
-"m": "C<sub>4</sub>H<sub>10</sub> finns som butan (rak kedja) och 2-metylpropan (grenad). 2-metylpropan har lägst kokpunkt (ungefär −12 °C mot −1 °C). Den grenade molekylen är mer kompakt och har mindre yta mot grannmolekylerna, så det blir färre van der Waals-bindningar, som bryts lättare.",
+"m": "C<sub>4</sub>H<sub>10</sub> finns som butan (rak kedja) och 2-metylpropan (grenad). 2-metylpropan har lägst kokpunkt (ungefär −12 °C mot −1 °C). Den grenade molekylen är mer kompakt och har mindre yta mot grannmolekylerna, så det blir färre van der Waals-bindningar, som bryts lättare.<br><br><i>Bokens bedömning:</i> E: 2-metylpropan med motiveringen att den är \"mindre\". C: motiverar med mindre kontaktyta.",
 "p": [
 "Butan och 2-metylpropan",
 "2-metylpropan har lägst kokpunkt",
@@ -325,7 +325,7 @@
 "t": "BOK",
 "ty": "open",
 "q": "Gasol kan vara propan, butan eller en blandning. Vilket är lämpligast i en gasolgrill som används utomhus i kallt vinterklimat? Motivera.",
-"m": "Propan är lämpligast. Gasolen förvaras som vätska i flaskan och måste förångas för att kunna brinna. Propan kokar vid −42 °C, men butan först vid −1 °C. En vinterdag under noll grader förångas butan nästan inte, så grillen får för lite gas. Propan har kortare kolkedja och därmed färre van der Waals-bindningar, så den förångas även i stark kyla. En blandning fungerar sämre än ren propan, eftersom butanen blir kvar i flaskan när det är kallt.",
+"m": "Propan är lämpligast. Vid minusgrader är propan i gasform, medan butan är flytande eftersom den kokar först vid −1 °C (propan vid −42 °C). En flaska med butan skulle då ha lågt tryck, och det blir svårt att få ut någon gas till grillen. Propan har kortare kolkedja och färre van der Waals-bindningar mellan molekylerna, så den har lägre kokpunkt. En blandning fungerar sämre, eftersom butanen blir kvar i flaskan när det är kallt.<br><br><i>Bokens bedömning:</i> C: propan, med förklaringen att den är en gas. A: propan, motiverat utifrån kokpunkterna.",
 "p": [
 "Propan är lämpligast",
 "Propan kokar vid −42 °C, butan vid −1 °C",
@@ -366,7 +366,7 @@
 "t": "BOK",
 "ty": "open",
 "q": "Varför har etanol högre kokpunkt än etan?",
-"m": "Etanol har en OH-grupp, så etanolmolekylerna kan bilda vätebindningar med varandra. Etan är ett opolärt kolväte med bara van der Waals-bindningar mellan molekylerna. Vätebindningar är mycket starkare och kräver mer energi för att brytas, så etanol kokar vid 78 °C och etan vid −89 °C.",
+"m": "Etanol har en OH-grupp, så etanolmolekylerna kan bilda vätebindningar med varandra. Etan är ett opolärt kolväte med bara van der Waals-bindningar mellan molekylerna. Vätebindningar är mycket starkare och kräver mer energi för att brytas, så etanol kokar vid 78 °C och etan vid −89 °C.<br><br><i>Bokens bedömning:</i> E: anger att bindningarna mellan etanolmolekylerna är starkare än mellan etanmolekylerna. C: nämner antingen van der Waals i etan eller vätebindningar i etanol. A: nämner båda och att vätebindningarna är starkare.",
 "p": [
 "Etanol har en OH-grupp",
 "Etanol bildar vätebindningar",
@@ -380,11 +380,11 @@
 "t": "BOK",
 "ty": "open",
 "q": "Etanol och 1,2-etandiol är båda alkoholer besläktade med etan. Vad är skillnaden mellan dem, och vilken har högst kokpunkt?",
-"m": "Etanol har en OH-grupp, medan 1,2-etandiol har två, en på varje kolatom. 1,2-etandiol har högst kokpunkt (ungefär 197 °C mot 78 °C), eftersom två OH-grupper ger fler vätebindningar mellan molekylerna och det krävs mer energi för att bryta dem.",
+"m": "Etanol har en OH-grupp och är en envärd alkohol. 1,2-etandiol har två OH-grupper, en på varje kolatom, och är en tvåvärd alkohol. 1,2-etandiol har högst kokpunkt (ungefär 197 °C mot 78 °C), eftersom varje molekyl kan bilda fler vätebindningar och det krävs mer energi för att bryta dem.",
 "p": [
-"Etanol har en OH-grupp, etandiol två",
+"Etanol har en OH-grupp, etandiol två (envärd och tvåvärd alkohol)",
 "1,2-etandiol har högst kokpunkt",
-"Fler OH-grupper ger fler vätebindningar"
+"Fler OH-grupper ger fler vätebindningar per molekyl"
 ]
 },
 {
@@ -421,7 +421,7 @@
 "t": "BOK",
 "ty": "open",
 "q": "Sant eller falskt? a) Metansyra kallas myrsyra. b) Träsprit är ett annat namn på etanol. c) Vinäger innehåller ättiksyra. d) Smörsyra är en omättad fettsyra. e) En omättad fettsyra har lägre smält- och kokpunkt än en mättad med lika många kolatomer.",
-"m": "a) Sant. b) Falskt, träsprit är metanol. c) Sant, ättiksyra är etansyra. d) Falskt, smörsyra (butansyra) är mättad. e) Sant: dubbelbindningarna ger böjar i kedjan, så molekylerna packas sämre och får färre van der Waals-bindningar.",
+"m": "a) Sant. b) Falskt, träsprit är metanol. c) Sant, ättiksyra är etansyra. d) Falskt, smörsyra (butansyra) är mättad. e) Sant: dubbelbindningarna ger böjar i kedjan, så molekylerna packas sämre och får färre van der Waals-bindningar.<br><br><i>Bokens bedömning:</i> E: tre rätt. C: alla fem rätt.",
 "p": [
 "a sant och c sant",
 "b falskt: träsprit är metanol",
