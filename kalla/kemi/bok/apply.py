@@ -1,4 +1,4 @@
-# Bokens övningsuppgifter (Syntes Kemi 1, kapitel 4 och 6) som eget område, med egna formuleringar,
+# De bokuppgifter som arbetspaketet rekommenderar (Syntes Kemi 1, kapitel 4) som eget område, med egna formuleringar,
 # plus ett Läs-stycke om joner, formler och namn. Kan köras flera gånger. Kör efter tillampa/apply.py.
 import os, re, json
 D = os.path.dirname(os.path.abspath(__file__))
@@ -12,8 +12,9 @@ k = s.find('<h3>Namngivning av föreningar</h3>'); k = s.find('</ul>', k) + 5
 s = s[:k] + '\n        <!--BOK-LAS-START-->\n' + las + '\n        <!--BOK-LAS-END-->' + s[k:]
 if '.t-BOK{' not in s: s = s.replace('.t-JON{--c:var(--s-k)}', '.t-JON{--c:var(--s-k)}\n.t-BOK{--c:var(--s-h)}', 1)
 i = s.find('var SUBJ = ') + 11; sj, e = json.JSONDecoder().raw_decode(s[i:])
-if not any(t['id'] == 'BOK' for t in sj['topics']):
-    sj['topics'].append({'id': 'BOK', 'name': 'Bokens övningsuppgifter (kap. 4 och 6)', 'ref': 'övningsuppgifterna i kapitel 4 och 6 i Syntes Kemi 1', 'c': 'h'})
+sj['topics'] = [t for t in sj['topics'] if t['id'] != 'BOK']
+if True:
+    sj['topics'].append({'id': 'BOK', 'name': 'Rekommenderade bokuppgifter (kap. 4)', 'ref': 'de rekommenderade uppgifterna i kapitel 4 i Syntes Kemi 1 (arbetspaketets planering)', 'c': 'h'})
     s = s[:i] + json.dumps(sj, ensure_ascii=False) + s[i + e:]
 m = list(re.finditer(r'window\.Q = \(window\.Q \|\| \[\]\)\.concat\(', s))[-1]
 v, e = json.JSONDecoder().raw_decode(s[m.end():]); end = s.find(';', m.end() + e) + 1
