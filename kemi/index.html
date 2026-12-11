@@ -782,6 +782,50 @@ main p,main li{max-width:70ch}
 .kf .sb{stroke:var(--text);stroke-width:2} .kf .bgc{fill:var(--subtle)} .kf .sym{fill:var(--text)}
 @media (max-width:520px){.kfig figcaption::before{content:'Svep i sidled för att se hela bilden. ';color:var(--muted)}}
 /*KFIG-CSS-END*/
+/*PSP-CSS-START*/
+/* Periodiska systemet att ha bredvid sig: knapp nere till vänster, panel som inte täcker allt */
+.psp-fab{position:fixed;z-index:30;background:var(--base,var(--bg))!important;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));
+  display:inline-flex;align-items:center;gap:.5rem;min-width:48px;min-height:48px;padding:.55rem 1rem .55rem .7rem;
+  border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);font:inherit;font-size:.95rem;font-weight:650;
+  box-shadow:0 2px 8px rgba(0,0,0,.2);cursor:pointer}
+.psp-fab .psp-ico{display:grid;grid-template-columns:repeat(3,7px);gap:2px}
+.psp-fab .psp-ico i{display:block;width:7px;height:7px;border-radius:1px;background:var(--s-d)}
+.psp-fab .psp-ico i:nth-child(1),.psp-fab .psp-ico i:nth-child(4){background:var(--s-a)}
+.psp-fab .psp-ico i:nth-child(3),.psp-fab .psp-ico i:nth-child(6){background:var(--s-i)}
+html.psp-open .psp-fab{visibility:hidden}
+@media (max-width:640px){html.psp-open .help-fab{visibility:hidden}}
+@media (max-width:640px){.psp-fab .psp-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.psp-fab{padding:0;justify-content:center;width:48px}}
+.psp{position:fixed;z-index:60;display:flex;flex-direction:column;background:var(--base,var(--bg));color:var(--text);border:1px solid var(--line);
+  box-shadow:0 10px 40px -10px rgba(0,0,0,.45);
+  right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));width:min(620px,calc(100vw - 24px));max-height:calc(100vh - 24px);border-radius:12px}
+.psp[hidden]{display:none!important}
+.psp-head{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.6rem .75rem;border-bottom:1px solid var(--line)}
+.psp-head h2{margin:0;font-size:1rem;flex:1 1 auto}
+.psp-tog{display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;cursor:pointer}
+.psp-tog input{width:18px;height:18px;accent-color:var(--accent)}
+.psp-x{min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:6px;background:var(--subtle);color:var(--text);font-size:1.2rem;line-height:1;cursor:pointer}
+.psp-body{overflow:auto;padding:.6rem .75rem .75rem}
+.psp-grid{display:grid;grid-template-columns:repeat(18,minmax(28px,1fr));gap:2px;min-width:540px}
+.psp-el{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1/1;min-height:28px;padding:0;
+  border:1px solid var(--tile-line);border-radius:3px;background:var(--c,var(--subtle));color:var(--text);font:inherit;cursor:pointer;line-height:1}
+.psp-el b{font-size:.82rem;font-weight:700}
+.psp-el small{display:none;font-size:.6rem;margin-top:2px;color:var(--tile-sub);font-variant-numeric:tabular-nums}
+.psp.en .psp-el small{display:block}
+.psp.en .psp-el{background:var(--enc,var(--subtle))}
+.psp-el[aria-pressed="true"]{outline:2px solid var(--focus);outline-offset:1px}
+.psp-el.ph{cursor:default;font-size:.55rem;color:var(--muted)}
+.psp-gn{font-size:.6rem;color:var(--muted);text-align:center;align-self:end}
+.psp-info{min-height:1.5em;margin:.6rem 0 0;font-size:.92rem}
+.psp-scale{display:none;align-items:center;gap:.4rem;margin-top:.4rem;font-size:.78rem;color:var(--muted)}
+.psp.en .psp-scale{display:flex}
+.psp-scale span.bar{flex:0 1 180px;height:10px;border-radius:3px;background:linear-gradient(90deg,var(--en0),var(--en1))}
+:root{--en0:#e8f1ff;--en1:#1f5fd1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--en0:#1b2433;--en1:#4f8cff}}
+:root[data-theme="dark"]{--en0:#1b2433;--en1:#4f8cff}
+@media (max-width:640px){.psp-body{padding:.5rem 8px .6rem}.psp-grid{min-width:0;grid-template-columns:repeat(18,minmax(0,1fr));gap:1px}.psp-el{aspect-ratio:auto;min-height:26px;border-radius:2px}.psp.en .psp-el{min-height:34px}.psp-el b{font-size:.62rem}.psp-el small{font-size:.5rem}.psp-gn{font-size:.5rem}.psp-el.ph{font-size:.42rem}
+.psp{left:0;right:0;bottom:0;width:100%;max-height:62vh;border-radius:12px 12px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}}
+@media print{.psp,.psp-fab{display:none!important}}
+/*PSP-CSS-END*/
 </style>
 </head>
 <body>
@@ -1381,6 +1425,21 @@ main p,main li{max-width:70ch}
 </div>
 <p class="app statsnote muted small" id="stats-note">Sidan räknar hur många som öppnar den, men sparar inget om vem du är.</p>
 
+<!--PSP-HTML-START-->
+<button class="psp-fab" id="psp-fab" type="button" aria-controls="psp" aria-expanded="false" title="Periodiska systemet"><span class="psp-ico" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="psp-t">Periodiska systemet</span></button>
+<section class="psp" id="psp" hidden aria-labelledby="psp-h">
+  <div class="psp-head">
+    <h2 id="psp-h">Periodiska systemet</h2>
+    <label class="psp-tog"><input type="checkbox" id="psp-en"> Elektronegativitet</label>
+    <button class="psp-x" id="psp-x" type="button" aria-label="Stäng periodiska systemet">×</button>
+  </div>
+  <div class="psp-body">
+    <div class="psp-grid" id="psp-grid" role="group" aria-label="Grundämnenas beteckningar"></div>
+    <div class="psp-scale" aria-hidden="true">låg <span class="bar"></span> hög elektronegativitet (Paulingskalan)</div>
+    <p class="psp-info" id="psp-info" aria-live="polite">Tryck på en beteckning för atomnummer och atommassa.</p>
+  </div>
+</section>
+<!--PSP-HTML-END-->
 <button class="help-fab" id="help-fab" type="button" data-help-open aria-haspopup="dialog" title="Joels AI-hjälp och feedback" hidden>
   <svg class="help-fab-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/></g><g fill="currentColor"><circle cx="12" cy="12" r="2.1"/><circle cx="22" cy="12" r="1.5"/><circle cx="7" cy="20.66" r="1.5"/><circle cx="7" cy="3.34" r="1.5"/></g></svg>
   <span class="help-fab-text">Joels AI-hjälp och feedback</span>
@@ -5820,5 +5879,57 @@ if (location.hostname === STATS_HOST && !navigator.webdriver && typeof fetch ===
 }catch(err){/* counter unavailable */}
 })();
 /*BESOK-END*/</script>
+<script>
+/*PSP-JS-START*/
+(function () {
+  // Elektronegativitet enligt Paulingskalan (samma avrundade värden som i boken och genomgångarna). Ädelgaserna saknar värde.
+  var EN = {H:2.1,Li:1.0,Be:1.5,B:2.0,C:2.5,N:3.0,O:3.5,F:4.0,Na:0.9,Mg:1.2,Al:1.5,Si:1.8,P:2.1,S:2.5,Cl:3.0,
+    K:0.8,Ca:1.0,Sc:1.3,Ti:1.5,V:1.6,Cr:1.6,Mn:1.5,Fe:1.8,Co:1.8,Ni:1.8,Cu:1.9,Zn:1.6,Ga:1.6,Ge:1.8,As:2.0,Se:2.4,Br:2.8,
+    Rb:0.8,Sr:1.0,Y:1.2,Zr:1.4,Nb:1.6,Mo:1.8,Tc:1.9,Ru:2.2,Rh:2.2,Pd:2.2,Ag:1.9,Cd:1.7,In:1.7,Sn:1.8,Sb:1.9,Te:2.1,I:2.5,
+    Cs:0.7,Ba:0.9,La:1.1,Hf:1.3,Ta:1.5,W:1.7,Re:1.9,Os:2.2,Ir:2.2,Pt:2.2,Au:2.4,Hg:1.9,Tl:1.8,Pb:1.8,Bi:1.9,Po:2.0,At:2.2,
+    Fr:0.7,Ra:0.9,Ac:1.1};
+  var LS = 'kemi-psp-en', fab = document.getElementById('psp-fab'), box = document.getElementById('psp'),
+      grid = document.getElementById('psp-grid'), info = document.getElementById('psp-info'), tog = document.getElementById('psp-en');
+  var els = (window.PSE || []).filter(function (e) { return !e.fr; });
+  if (!fab || !box || !els.length) return;
+  function num(x) { return String(x).replace('.', ','); }
+  function mix(v) { var t = Math.max(0, Math.min(1, (v - 0.7) / 3.3)); return 'color-mix(in srgb, var(--en1) ' + Math.round(t * 100) + '%, var(--en0))'; }
+  var h = [];
+  for (var g = 1; g <= 18; g++) h.push('<span class="psp-gn" style="grid-column:' + g + ';grid-row:1" aria-hidden="true">' + g + '</span>');
+  els.forEach(function (e) {
+    var en = EN[e.s];
+    h.push('<button type="button" class="psp-el s-' + e.c + '" data-z="' + e.z + '" style="grid-column:' + e.g + ';grid-row:' + (e.p + 1) +
+      (en ? ';--enc:' + mix(en) : '') + '" aria-pressed="false" aria-label="' + e.s + (en ? ', elektronegativitet ' + num(en) : '') + '">' +
+      '<b>' + e.s + '</b><small>' + (en ? num(en.toFixed(1)) : '–') + '</small></button>');
+  });
+  h.push('<span class="psp-el ph" style="grid-column:3;grid-row:7" aria-hidden="true">La–Lu</span>');
+  h.push('<span class="psp-el ph" style="grid-column:3;grid-row:8" aria-hidden="true">Ac–Lr</span>');
+  grid.innerHTML = h.join('');
+  try { tog.checked = localStorage.getItem(LS) === '1'; } catch (e) {}
+  box.classList.toggle('en', tog.checked);
+  tog.addEventListener('change', function () {
+    box.classList.toggle('en', tog.checked);
+    try { localStorage.setItem(LS, tog.checked ? '1' : '0'); } catch (e) {}
+  });
+  grid.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.psp-el[data-z]'); if (!b) return;
+    var e = (window.PSE || []).filter(function (x) { return x.z === +b.dataset.z; })[0]; if (!e) return;
+    grid.querySelectorAll('[aria-pressed="true"]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+    b.setAttribute('aria-pressed', 'true');
+    var en = EN[e.s];
+    info.innerHTML = '<b>' + e.s + '</b> · atomnummer ' + e.z + ' · atommassa ' + num(e.m) + ' u · grupp ' + e.g + ', period ' + e.p +
+      ' · elektronegativitet ' + (en ? num(en.toFixed(1)) : 'saknas (ädelgas)');
+  });
+  function open(on) {
+    box.hidden = !on; fab.setAttribute('aria-expanded', on ? 'true' : 'false');
+    document.documentElement.classList.toggle('psp-open', on);
+    if (on) document.getElementById('psp-x').focus(); else fab.focus();
+  }
+  fab.addEventListener('click', function () { open(true); });
+  document.getElementById('psp-x').addEventListener('click', function () { open(false); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !box.hidden) open(false); });
+})();
+/*PSP-JS-END*/
+</script>
 </body>
 </html>

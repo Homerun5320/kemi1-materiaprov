@@ -1,0 +1,44 @@
+/*PSP-CSS-START*/
+/* Periodiska systemet att ha bredvid sig: knapp nere till vänster, panel som inte täcker allt */
+.psp-fab{position:fixed;z-index:30;background:var(--base,var(--bg))!important;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));
+  display:inline-flex;align-items:center;gap:.5rem;min-width:48px;min-height:48px;padding:.55rem 1rem .55rem .7rem;
+  border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);font:inherit;font-size:.95rem;font-weight:650;
+  box-shadow:0 2px 8px rgba(0,0,0,.2);cursor:pointer}
+.psp-fab .psp-ico{display:grid;grid-template-columns:repeat(3,7px);gap:2px}
+.psp-fab .psp-ico i{display:block;width:7px;height:7px;border-radius:1px;background:var(--s-d)}
+.psp-fab .psp-ico i:nth-child(1),.psp-fab .psp-ico i:nth-child(4){background:var(--s-a)}
+.psp-fab .psp-ico i:nth-child(3),.psp-fab .psp-ico i:nth-child(6){background:var(--s-i)}
+html.psp-open .psp-fab{visibility:hidden}
+@media (max-width:640px){html.psp-open .help-fab{visibility:hidden}}
+@media (max-width:640px){.psp-fab .psp-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.psp-fab{padding:0;justify-content:center;width:48px}}
+.psp{position:fixed;z-index:60;display:flex;flex-direction:column;background:var(--base,var(--bg));color:var(--text);border:1px solid var(--line);
+  box-shadow:0 10px 40px -10px rgba(0,0,0,.45);
+  right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));width:min(620px,calc(100vw - 24px));max-height:calc(100vh - 24px);border-radius:12px}
+.psp[hidden]{display:none!important}
+.psp-head{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.6rem .75rem;border-bottom:1px solid var(--line)}
+.psp-head h2{margin:0;font-size:1rem;flex:1 1 auto}
+.psp-tog{display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;cursor:pointer}
+.psp-tog input{width:18px;height:18px;accent-color:var(--accent)}
+.psp-x{min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:6px;background:var(--subtle);color:var(--text);font-size:1.2rem;line-height:1;cursor:pointer}
+.psp-body{overflow:auto;padding:.6rem .75rem .75rem}
+.psp-grid{display:grid;grid-template-columns:repeat(18,minmax(28px,1fr));gap:2px;min-width:540px}
+.psp-el{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1/1;min-height:28px;padding:0;
+  border:1px solid var(--tile-line);border-radius:3px;background:var(--c,var(--subtle));color:var(--text);font:inherit;cursor:pointer;line-height:1}
+.psp-el b{font-size:.82rem;font-weight:700}
+.psp-el small{display:none;font-size:.6rem;margin-top:2px;color:var(--tile-sub);font-variant-numeric:tabular-nums}
+.psp.en .psp-el small{display:block}
+.psp.en .psp-el{background:var(--enc,var(--subtle))}
+.psp-el[aria-pressed="true"]{outline:2px solid var(--focus);outline-offset:1px}
+.psp-el.ph{cursor:default;font-size:.55rem;color:var(--muted)}
+.psp-gn{font-size:.6rem;color:var(--muted);text-align:center;align-self:end}
+.psp-info{min-height:1.5em;margin:.6rem 0 0;font-size:.92rem}
+.psp-scale{display:none;align-items:center;gap:.4rem;margin-top:.4rem;font-size:.78rem;color:var(--muted)}
+.psp.en .psp-scale{display:flex}
+.psp-scale span.bar{flex:0 1 180px;height:10px;border-radius:3px;background:linear-gradient(90deg,var(--en0),var(--en1))}
+:root{--en0:#e8f1ff;--en1:#1f5fd1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--en0:#1b2433;--en1:#4f8cff}}
+:root[data-theme="dark"]{--en0:#1b2433;--en1:#4f8cff}
+@media (max-width:640px){.psp-body{padding:.5rem 8px .6rem}.psp-grid{min-width:0;grid-template-columns:repeat(18,minmax(0,1fr));gap:1px}.psp-el{aspect-ratio:auto;min-height:26px;border-radius:2px}.psp.en .psp-el{min-height:34px}.psp-el b{font-size:.62rem}.psp-el small{font-size:.5rem}.psp-gn{font-size:.5rem}.psp-el.ph{font-size:.42rem}
+.psp{left:0;right:0;bottom:0;width:100%;max-height:62vh;border-radius:12px 12px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}}
+@media print{.psp,.psp-fab{display:none!important}}
+/*PSP-CSS-END*/
