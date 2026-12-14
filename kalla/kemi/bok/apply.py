@@ -1,4 +1,4 @@
-# De bokuppgifter som arbetspaketet rekommenderar (Syntes Kemi 1, kapitel 4) som eget område, med egna formuleringar,
+# Bokuppgifter: de rekommenderade i kapitel 4 och övningsuppgifterna i kapitel 6 (Syntes Kemi 1) som eget område, med egna formuleringar,
 # plus ett Läs-stycke om joner, formler och namn. Kan köras flera gånger. Kör efter tillampa/apply.py.
 import os, re, json
 D = os.path.dirname(os.path.abspath(__file__))
@@ -14,7 +14,7 @@ if '.t-BOK{' not in s: s = s.replace('.t-JON{--c:var(--s-k)}', '.t-JON{--c:var(-
 i = s.find('var SUBJ = ') + 11; sj, e = json.JSONDecoder().raw_decode(s[i:])
 sj['topics'] = [t for t in sj['topics'] if t['id'] != 'BOK']
 if True:
-    sj['topics'].append({'id': 'BOK', 'name': 'Rekommenderade bokuppgifter (kap. 4)', 'ref': 'de rekommenderade uppgifterna i kapitel 4 i Syntes Kemi 1 (arbetspaketets planering)', 'c': 'h'})
+    sj['topics'].append({'id': 'BOK', 'name': 'Bokuppgifter (kap. 4 och 6)', 'ref': 'de rekommenderade uppgifterna i kapitel 4 och övningsuppgifterna i kapitel 6 (organisk kemi) i Syntes Kemi 1', 'c': 'h'})
     s = s[:i] + json.dumps(sj, ensure_ascii=False) + s[i + e:]
 m = list(re.finditer(r'window\.Q = \(window\.Q \|\| \[\]\)\.concat\(', s))[-1]
 v, e = json.JSONDecoder().raw_decode(s[m.end():]); end = s.find(';', m.end() + e) + 1

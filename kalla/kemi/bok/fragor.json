@@ -212,5 +212,181 @@
 "Rost bildas av järn och syre (och vatten)",
 "Tyget släpper igenom syre och vatten, men färg är tät"
 ]
+},
+{
+"id": "bk20",
+"l": "E",
+"t": "BOK",
+"ty": "open",
+"q": "Uppgift 6.30: Hur många kovalenta bindningar kan utgå från en kolatom, och varför binder kol och väte med kovalenta bindningar?",
+"m": "Kol har fyra valenselektroner och bildar fyra kovalenta bindningar. Kol och väte är icke-metaller med nästan samma elektronegativitet (2,5 och 2,1), så ingen av dem tar elektronerna från den andra. I stället delar de elektronpar, och bindningen blir kovalent (nästan opolär).",
+"p": [
+"Fyra bindningar (fyra valenselektroner)",
+"Liten skillnad i elektronegativitet",
+"De delar elektronpar i stället för att bilda joner"
+]
+},
+{
+"id": "bk21",
+"l": "E",
+"t": "BOK",
+"ty": "open",
+"q": "Uppgift 6.31–6.32: Hur många väteatomer finns i en alkan med 12 kolatomer? Vilken summaformel har en alkan med 7 kolatomer?",
+"m": "Alkaner har formeln C<sub>n</sub>H<sub>2n+2</sub>. Med 12 kolatomer blir det 2 · 12 + 2 = 26 väteatomer, C<sub>12</sub>H<sub>2</sub>6. Med 7 kolatomer blir det C<sub>7</sub>H<sub>16</sub> (heptan).",
+"p": [
+"Använder C<sub>n</sub>H<sub>2n+2</sub>",
+"26 väteatomer",
+"C<sub>7</sub>H<sub>16</sub>"
+]
+},
+{
+"id": "bk22",
+"l": "C",
+"t": "BOK",
+"ty": "open",
+"q": "Uppgift 6.33–6.34: Namnge alkanerna CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>3</sub>, CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub>, CH<sub>3</sub>C(CH<sub>3</sub>)<sub>2</sub>CH<sub>3</sub> och CH<sub>3</sub>CH<sub>2</sub>CH(CH<sub>2</sub>CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub>.",
+"m": "CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>3</sub> = 2-metylpropan (huvudkedjan har tre kol, metylgrupp på kol 2). CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub> = 2-metylbutan. CH<sub>3</sub>C(CH<sub>3</sub>)<sub>2</sub>CH<sub>3</sub> = 2,2-dimetylpropan. CH<sub>3</sub>CH<sub>2</sub>CH(CH<sub>2</sub>CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub> = 3-etylpentan.",
+"p": [
+"2-metylpropan",
+"2-metylbutan",
+"2,2-dimetylpropan",
+"3-etylpentan"
+]
+},
+{
+"id": "bk23",
+"l": "C",
+"t": "BOK",
+"ty": "open",
+"q": "Uppgift 6.36: Det finns fem kedjeisomerer av C<sub>6</sub>H<sub>14</sub>. Vilka är de?",
+"m": "Hexan (rak kedja), 2-metylpentan, 3-metylpentan, 2,2-dimetylbutan och 2,3-dimetylbutan. Alla har samma summaformel men olika struktur.",
+"p": [
+"Hexan",
+"2-metylpentan och 3-metylpentan",
+"2,2-dimetylbutan och 2,3-dimetylbutan"
+]
+},
+{
+"id": "bk24",
+"l": "C",
+"t": "BOK",
+"ty": "open",
+"q": "Uppgift 6.37: Vilken av isomererna av C<sub>4</sub>H<sub>10</sub> har lägst kokpunkt? Motivera.",
+"m": "C<sub>4</sub>H<sub>10</sub> finns som butan (rak kedja) och 2-metylpropan (grenad). 2-metylpropan har lägst kokpunkt (ungefär −12 °C mot −1 °C). Den grenade molekylen är mer kompakt och har mindre yta mot grannmolekylerna, så det blir färre van der Waals-bindningar, som bryts lättare.<br><br><i>Bokens bedömning:</i> E: 2-metylpropan med motiveringen att den är \"mindre\". C: motiverar med mindre kontaktyta.",
+"p": [
+"Butan och 2-metylpropan",
+"2-metylpropan har lägst kokpunkt",
+"Grenad molekyl: mindre kontaktyta och färre van der Waals-bindningar"
+]
+},
+{
+"id": "bk25",
+"l": "A",
+"t": "BOK",
+"ty": "open",
+"q": "Uppgift 6.38: Gasol kan vara propan, butan eller en blandning. Vilket är lämpligast i en gasolgrill som används utomhus i kallt vinterklimat? Motivera.",
+"m": "Propan är lämpligast. Vid minusgrader är propan i gasform, medan butan är flytande eftersom den kokar först vid −1 °C (propan vid −42 °C). En flaska med butan skulle då ha lågt tryck, och det blir svårt att få ut någon gas till grillen. Propan har kortare kolkedja och färre van der Waals-bindningar mellan molekylerna, så den har lägre kokpunkt. En blandning fungerar sämre, eftersom butanen blir kvar i flaskan när det är kallt.<br><br><i>Bokens bedömning:</i> C: propan, med förklaringen att den är en gas. A: propan, motiverat utifrån kokpunkterna.",
+"p": [
+"Propan är lämpligast",
+"Propan kokar vid −42 °C, butan vid −1 °C",
+"Gasen måste förångas och butan förångas inte under 0 °C",
+"Förklarar med kedjelängd och van der Waals eller värderar blandningen"
+]
+},
+{
+"id": "bk26",
+"l": "E",
+"t": "BOK",
+"ty": "open",
+"q": "Uppgift 6.40: Namnge alkoholerna CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>OH, CH<sub>3</sub>CH(OH)CH<sub>2</sub>CH<sub>3</sub>, (CH<sub>3</sub>)<sub>3</sub>COH och ClCH<sub>2</sub>CH<sub>2</sub>OH.",
+"m": "CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>OH = 1-propanol. CH<sub>3</sub>CH(OH)CH<sub>2</sub>CH<sub>3</sub> = 2-butanol. (CH<sub>3</sub>)<sub>3</sub>COH = 2-metyl-2-propanol. ClCH<sub>2</sub>CH<sub>2</sub>OH = 2-kloretanol.",
+"p": [
+"1-propanol",
+"2-butanol",
+"2-metyl-2-propanol",
+"2-kloretanol"
+]
+},
+{
+"id": "bk27",
+"l": "C",
+"t": "BOK",
+"ty": "open",
+"q": "Uppgift 6.41: Skriv strukturen för metanol, 2-propanol och 3-metyl-2-pentanol.",
+"m": "Metanol: CH<sub>3</sub>OH, en kolatom med en OH-grupp. 2-propanol: CH<sub>3</sub>CH(OH)CH<sub>3</sub>, OH-gruppen på mittenkolet i en kedja med tre kol. 3-metyl-2-pentanol: CH<sub>3</sub>CH(OH)CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub>, en kedja med fem kol, OH på kol 2 och en metylgrupp på kol 3.",
+"p": [
+"Metanol CH<sub>3</sub>OH",
+"2-propanol: OH på mittenkolet av tre",
+"3-metyl-2-pentanol: fem kol, OH på kol 2, metyl på kol 3"
+]
+},
+{
+"id": "bk28",
+"l": "C",
+"t": "BOK",
+"ty": "open",
+"q": "Uppgift 6.42: Varför har etanol högre kokpunkt än etan?",
+"m": "Etanol har en OH-grupp, så etanolmolekylerna kan bilda vätebindningar med varandra. Etan är ett opolärt kolväte med bara van der Waals-bindningar mellan molekylerna. Vätebindningar är mycket starkare och kräver mer energi för att brytas, så etanol kokar vid 78 °C och etan vid −89 °C.<br><br><i>Bokens bedömning:</i> E: anger att bindningarna mellan etanolmolekylerna är starkare än mellan etanmolekylerna. C: nämner antingen van der Waals i etan eller vätebindningar i etanol. A: nämner båda och att vätebindningarna är starkare.",
+"p": [
+"Etanol har en OH-grupp",
+"Etanol bildar vätebindningar",
+"Etan har bara van der Waals-bindningar",
+"Starkare bindning kräver mer energi, alltså högre kokpunkt"
+]
+},
+{
+"id": "bk29",
+"l": "C",
+"t": "BOK",
+"ty": "open",
+"q": "Uppgift 6.43: Etanol och 1,2-etandiol är båda alkoholer besläktade med etan. Vad är skillnaden mellan dem, och vilken har högst kokpunkt?",
+"m": "Etanol har en OH-grupp och är en envärd alkohol. 1,2-etandiol har två OH-grupper, en på varje kolatom, och är en tvåvärd alkohol. 1,2-etandiol har högst kokpunkt (ungefär 197 °C mot 78 °C), eftersom varje molekyl kan bilda fler vätebindningar och det krävs mer energi för att bryta dem.",
+"p": [
+"Etanol har en OH-grupp, etandiol två (envärd och tvåvärd alkohol)",
+"1,2-etandiol har högst kokpunkt",
+"Fler OH-grupper ger fler vätebindningar per molekyl"
+]
+},
+{
+"id": "bk30",
+"l": "E",
+"t": "BOK",
+"ty": "open",
+"q": "Uppgift 6.44: Namnge karboxylsyrorna HCOOH, CH<sub>3</sub>CH<sub>2</sub>COOH och CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>COOH.",
+"m": "HCOOH = metansyra (myrsyra). CH<sub>3</sub>CH<sub>2</sub>COOH = propansyra. CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>COOH = pentansyra. Kolet i karboxylgruppen räknas med i kedjan.",
+"p": [
+"Metansyra",
+"Propansyra",
+"Pentansyra",
+"Karboxylgruppens kol räknas med"
+]
+},
+{
+"id": "bk31",
+"l": "C",
+"t": "BOK",
+"ty": "open",
+"q": "Uppgift 6.45: Skriv strukturen för butansyra, 4-metylpentansyra, 2-hydroxipropansyra, 1,2-etandisyra och hexadekansyra.",
+"m": "Butansyra: CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>COOH. 4-metylpentansyra: (CH<sub>3</sub>)<sub>2</sub>CHCH<sub>2</sub>CH<sub>2</sub>COOH. 2-hydroxipropansyra (mjölksyra): CH<sub>3</sub>CH(OH)COOH. 1,2-etandisyra (oxalsyra): HOOC–COOH. Hexadekansyra (palmitinsyra): CH<sub>3</sub>(CH<sub>2</sub>)<sub>14</sub>COOH. Karboxylgruppens kol är alltid kol nummer 1.",
+"p": [
+"Butansyra CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>COOH",
+"4-metylpentansyra och 2-hydroxipropansyra rätt",
+"1,2-etandisyra HOOC–COOH",
+"Hexadekansyra: 16 kol"
+]
+},
+{
+"id": "bk32",
+"l": "E",
+"t": "BOK",
+"ty": "open",
+"q": "Uppgift 6.46: Sant eller falskt? a) Metansyra kallas myrsyra. b) Träsprit är ett annat namn på etanol. c) Vinäger innehåller ättiksyra. d) Smörsyra är en omättad fettsyra. e) En omättad fettsyra har lägre smält- och kokpunkt än en mättad med lika många kolatomer.",
+"m": "a) Sant. b) Falskt, träsprit är metanol. c) Sant, ättiksyra är etansyra. d) Falskt, smörsyra (butansyra) är mättad. e) Sant: dubbelbindningarna ger böjar i kedjan, så molekylerna packas sämre och får färre van der Waals-bindningar.<br><br><i>Bokens bedömning:</i> E: tre rätt. C: alla fem rätt.",
+"p": [
+"a sant och c sant",
+"b falskt: träsprit är metanol",
+"d falskt: smörsyra är mättad",
+"e sant"
+]
 }
 ]
