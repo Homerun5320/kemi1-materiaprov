@@ -70,16 +70,30 @@
 ]
 },
 {
-"id": "bk7",
-"l": "C",
+"id": "bk6",
+"l": "E",
 "t": "BOK",
 "ty": "open",
-"q": "Uppgift 4.34: Formlerna Na<sub>2</sub>O och N<sub>2</sub>O liknar varandra. Räcker det att säga natriumoxid och kväveoxid, eller behövs dinatriumoxid och dikväveoxid? Motivera.",
-"m": "Det räcker att säga natriumoxid, men för N<sub>2</sub>O behövs det fullständiga namnet dikväveoxid. Natrium kan bara bilda Na<sup>+</sup>, så natrium och syre kan bara bilda Na<sub>2</sub>O och namnet kan inte missförstås. Kväve och syre är två icke-metaller som kan bilda många olika föreningar (NO, NO<sub>2</sub>, N<sub>2</sub>O med flera), så räkneprefixen behövs för att visa vilken det är.<br><br><i>Bokens bedömning:</i> E: väljer b med motiveringen att det då inte går att missförstå. A: väljer d med motiveringen att natrium och syre bara bildar en stabil förening, medan kväve och syre kan bilda flera.",
+"q": "Uppgift 4.33: Skriv formeln för kvävedioxid, kromtrioxid, kopparsulfat och järndinitrat.",
+"m": "Kvävedioxid NO<sub>2</sub>, kromtrioxid CrO<sub>3</sub>, kopparsulfat CuSO<sub>4</sub> (koppar(II)sulfat) och järndinitrat Fe(NO<sub>3</sub>)<sub>2</sub>.",
 "p": [
-"Natriumoxid räcker, men dikväveoxid behövs",
-"Natrium bildar bara Na<sup>+</sup>, så bara en oxid är möjlig",
-"Kväve och syre (två icke-metaller) kan bilda flera olika föreningar"
+"NO<sub>2</sub>",
+"CrO<sub>3</sub>",
+"CuSO<sub>4</sub>",
+"Fe(NO<sub>3</sub>)<sub>2</sub>"
+]
+},
+{
+"id": "bk8",
+"l": "E",
+"t": "BOK",
+"ty": "open",
+"q": "Uppgift 4.35: Natrium vill ge bort en elektron och syre vill ta upp två. Kan natrium och syre reagera med varandra? Vilken formel får i så fall ämnet?",
+"m": "Ja. Två natriumatomer ger bort var sin elektron, och syreatomen tar upp båda. Då bildas två Na<sup>+</sup> och en O<sup>2−</sup>, och laddningarna tar ut varandra. Formeln blir Na<sub>2</sub>O, natriumoxid.<br><br><i>Bokens bedömning:</i> E: ja, det enda som spelar roll är att det ena ämnet vill avge elektroner och det andra ta upp, antalet spelar ingen roll. C: anger dessutom formeln Na<sub>2</sub>O.",
+"p": [
+"Ja, de kan reagera",
+"Två natriumatomer ger en elektron var till en syreatom",
+"Formeln blir Na<sub>2</sub>O"
 ]
 },
 {
@@ -174,6 +188,19 @@
 ]
 },
 {
+"id": "bk16",
+"l": "C",
+"t": "BOK",
+"ty": "open",
+"q": "Uppgift 4.43: Varför har metallen kalium lägre smältpunkt än metallen kalcium?",
+"m": "Kalium har en valenselektron per atom och kalcium två. Kalcium ger därför fler fria elektroner till elektronmolnet och bildar Ca<sup>2+</sup> som har högre laddning än K<sup>+</sup>. Metallbindningen blir starkare i kalcium, så det krävs mer energi för att smälta det.",
+"p": [
+"Kalium har en valenselektron, kalcium två",
+"Kalcium ger fler fria elektroner (och högre jonladdning)",
+"Starkare metallbindning ger högre smältpunkt"
+]
+},
+{
 "id": "bk17",
 "l": "A",
 "t": "BOK",
@@ -254,6 +281,20 @@
 ]
 },
 {
+"id": "bk33",
+"l": "C",
+"t": "BOK",
+"ty": "open",
+"q": "Uppgift 6.35: Rita kolskeletten för etan, butan, 2-metylhexan, 2,3,4-trimetylhexan och 3-etylpentan.",
+"m": "Etan: C–C. Butan: C–C–C–C. 2-metylhexan: en rak kedja med sex kol och en metylgrupp (ett kol) på kol 2. 2,3,4-trimetylhexan: en kedja med sex kol och en metylgrupp på vardera kol 2, 3 och 4. 3-etylpentan: en kedja med fem kol och en etylgrupp (två kol) på kol 3. Som förkortade formler: CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub> för 2-metylhexan och CH<sub>3</sub>CH<sub>2</sub>CH(CH<sub>2</sub>CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub> för 3-etylpentan. Tips: rita först huvudkedjan, numrera den och sätt sedan ut grenarna.<br><br><i>Bokens bedömning:</i> E: etan och butan rätt. C: även de grenade kolväten rätt.",
+"p": [
+"Etan C–C och butan C–C–C–C",
+"2-metylhexan: sex kol med metyl på kol 2",
+"2,3,4-trimetylhexan: sex kol med metyl på kol 2, 3 och 4",
+"3-etylpentan: fem kol med etylgrupp på kol 3"
+]
+},
+{
 "id": "bk23",
 "l": "C",
 "t": "BOK",
@@ -291,6 +332,20 @@
 "Propan kokar vid −42 °C, butan vid −1 °C",
 "Gasen måste förångas och butan förångas inte under 0 °C",
 "Förklarar med kedjelängd och van der Waals eller värderar blandningen"
+]
+},
+{
+"id": "bk34",
+"l": "A",
+"t": "BOK",
+"ty": "open",
+"q": "Uppgift 6.39: Namnge cykloalkanerna: a) en ring av fem kol med en metylgrupp, b) en ring av sex kol med en metylgrupp på kol 1 och en på kol 4, c) en ring av sex kol med en metylgrupp och, mittemot, en propylgrupp.",
+"m": "a) Metylcyklopentan. b) 1,4-dimetylcyklohexan. c) 1-metyl-4-propylcyklohexan. Ringen är stamkolvätet och får förstavelsen cyklo-. Sidogrupperna skrivs i bokstavsordning (metyl före propyl), och den som kommer först i bokstavsordningen får kol nummer 1.<br><br><i>Bokens bedömning:</i> E: rätt stamkolväte på alla deluppgifter. C: dessutom rätt sidogrupper. A: dessutom rätt numrering i bokstavsordning på c.",
+"p": [
+"Metylcyklopentan",
+"1,4-dimetylcyklohexan",
+"1-metyl-4-propylcyklohexan",
+"Sidogrupper i bokstavsordning och rätt numrering"
 ]
 },
 {
@@ -348,20 +403,6 @@
 ]
 },
 {
-"id": "bk30",
-"l": "E",
-"t": "BOK",
-"ty": "open",
-"q": "Uppgift 6.44: Namnge karboxylsyrorna HCOOH, CH<sub>3</sub>CH<sub>2</sub>COOH och CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>COOH.",
-"m": "HCOOH = metansyra (myrsyra). CH<sub>3</sub>CH<sub>2</sub>COOH = propansyra. CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>COOH = pentansyra. Kolet i karboxylgruppen räknas med i kedjan.",
-"p": [
-"Metansyra",
-"Propansyra",
-"Pentansyra",
-"Karboxylgruppens kol räknas med"
-]
-},
-{
 "id": "bk31",
 "l": "C",
 "t": "BOK",
@@ -373,20 +414,6 @@
 "4-metylpentansyra och 2-hydroxipropansyra rätt",
 "1,2-etandisyra HOOC–COOH",
 "Hexadekansyra: 16 kol"
-]
-},
-{
-"id": "bk32",
-"l": "E",
-"t": "BOK",
-"ty": "open",
-"q": "Uppgift 6.46: Sant eller falskt? a) Metansyra kallas myrsyra. b) Träsprit är ett annat namn på etanol. c) Vinäger innehåller ättiksyra. d) Smörsyra är en omättad fettsyra. e) En omättad fettsyra har lägre smält- och kokpunkt än en mättad med lika många kolatomer.",
-"m": "a) Sant. b) Falskt, träsprit är metanol. c) Sant, ättiksyra är etansyra. d) Falskt, smörsyra (butansyra) är mättad. e) Sant: dubbelbindningarna ger böjar i kedjan, så molekylerna packas sämre och får färre van der Waals-bindningar.<br><br><i>Bokens bedömning:</i> E: tre rätt. C: alla fem rätt.",
-"p": [
-"a sant och c sant",
-"b falskt: träsprit är metanol",
-"d falskt: smörsyra är mättad",
-"e sant"
 ]
 }
 ]
