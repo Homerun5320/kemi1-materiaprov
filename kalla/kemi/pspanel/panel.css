@@ -1,6 +1,6 @@
 /*PSP-CSS-START*/
-/* Periodiska systemet att ha bredvid sig: knapp nere till vänster, panel som inte täcker allt */
-.psp-fab{position:fixed;z-index:30;background:var(--base,var(--bg))!important;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));
+/* Periodiska systemet att ha bredvid sig: knapp ovanför AI-hjälpen, panel som inte täcker allt */
+.psp-fab{position:fixed;z-index:30;background:var(--base,var(--bg))!important;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 60px);
   display:inline-flex;align-items:center;gap:.5rem;min-width:48px;min-height:48px;padding:.55rem 1rem .55rem .7rem;
   border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);font:inherit;font-size:.95rem;font-weight:650;
   box-shadow:0 2px 8px rgba(0,0,0,.2);cursor:pointer}

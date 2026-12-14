@@ -751,6 +751,32 @@ main p,main li{max-width:70ch}
 .las{scroll-margin-top:6rem}
 /*UPPLAGG-END*/
 /*GLAS-END*/
+/*FB-CSS-START*/
+.fbk-fab{position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 60px);
+  display:inline-flex;align-items:center;gap:.45rem;min-height:48px;min-width:48px;padding:.55rem .95rem;border:1px solid var(--line,#8884);border-radius:6px;
+  background:var(--base,var(--bg,#fff));color:var(--text,inherit);font:inherit;font-size:.95rem;font-weight:650;box-shadow:0 2px 8px rgba(0,0,0,.2);cursor:pointer}
+.fbk-fab.solo{bottom:max(16px,env(safe-area-inset-bottom,0px))}
+.fbk-fab svg{flex:none}
+@media (max-width:640px){.fbk-fab{padding:0;justify-content:center}.fbk-fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+.fbk-dlg{width:min(520px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:0;border:1px solid var(--line,#8884);border-radius:12px;
+  background:var(--base,var(--bg,#fff));color:var(--text,inherit)}
+.fbk-dlg::backdrop{background:rgba(0,0,0,.45)}
+.fbk-in{display:flex;flex-direction:column;gap:.8rem;padding:1.1rem 1.1rem 1.2rem}
+.fbk-top{display:flex;align-items:center;gap:.6rem}.fbk-top h2{margin:0;font-size:1.15rem;flex:1}
+.fbk-x{min-width:40px;min-height:40px;border:1px solid var(--line,#8884);border-radius:6px;background:transparent;color:inherit;font-size:1.2rem;cursor:pointer}
+.fbk-dlg label{display:flex;flex-direction:column;gap:.3rem;font-weight:600;font-size:.95rem}
+.fbk-dlg select,.fbk-dlg textarea{font:inherit;font-weight:400;padding:.55rem .6rem;border:1px solid var(--line,#8884);border-radius:6px;background:var(--bg,#fff);color:inherit;width:100%;box-sizing:border-box}
+.fbk-dlg textarea{min-height:8rem;resize:vertical}
+.fbk-dlg .fbk-chk{flex-direction:row;align-items:center;gap:.5rem;font-weight:400}
+.fbk-dlg .fbk-chk input{width:18px;height:18px}
+.fbk-note{margin:0;font-size:.85rem;color:var(--muted,inherit);opacity:.9}
+.fbk-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.fbk-send{min-height:44px;padding:.5rem 1.2rem;border:1px solid var(--accent,#3b5bdb);border-radius:6px;background:var(--accent,#3b5bdb);color:var(--accent-ink,#fff);font:inherit;font-weight:650;cursor:pointer}
+.fbk-send:disabled{opacity:.6;cursor:default}
+.fbk-stat{margin:0;min-height:1.3em;font-size:.92rem}.fbk-stat.ok{color:var(--ok,#2b8a3e)}.fbk-stat.err{color:var(--bad,#c92a2a)}
+.fbk-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media print{.fbk-fab,.fbk-dlg{display:none!important}}
+/*FB-CSS-END*/
 </style>
 </head>
 <body>
@@ -4040,5 +4066,82 @@ if (location.hostname === STATS_HOST && !navigator.webdriver && typeof fetch ===
 }catch(err){/* counter unavailable */}
 })();
 /*BESOK-END*/</script>
+<!--FB-HTML-START-->
+<button class="fbk-fab" id="fbk-fab" type="button" aria-haspopup="dialog" title="Skicka feedback"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Feedback</span></button>
+<dialog class="fbk-dlg" id="fbk-dlg" aria-labelledby="fbk-h">
+  <form class="fbk-in" id="fbk-form" method="dialog" novalidate autocomplete="off">
+    <div class="fbk-top"><h2 id="fbk-h">Skicka feedback</h2><button class="fbk-x" type="button" id="fbk-x" aria-label="Stäng">×</button></div>
+    <label>Vad gäller det?
+      <select id="fbk-kind">
+        <option value="fel_fraga">Fel eller oklar fråga</option>
+        <option value="fel_svar">Fel i facit eller i ett svar</option>
+        <option value="saknas">Något saknas</option>
+        <option value="forslag" selected>Förslag</option>
+        <option value="annat">Annat</option>
+      </select>
+    </label>
+    <label>Meddelande
+      <textarea id="fbk-msg" maxlength="1000" lang="sv" spellcheck="true" required></textarea>
+    </label>
+    <label class="fbk-chk" id="fbk-qrow" hidden><input type="checkbox" id="fbk-q"> Det gäller frågan jag har öppen just nu</label>
+    <div class="fbk-hp" aria-hidden="true"><label>Lämna tomt <input type="text" id="fbk-hp" tabindex="-1"></label></div>
+    <p class="fbk-note">Skriv inte ditt namn eller något personligt. Bara typ, meddelande och sida skickas, anonymt.</p>
+    <div class="fbk-row"><button class="fbk-send" id="fbk-send" type="submit">Skicka</button></div>
+    <p class="fbk-stat" id="fbk-stat" role="status" aria-live="polite"></p>
+  </form>
+</dialog>
+<!--FB-HTML-END-->
+<script>
+/*FB-JS-START*/
+(function () {
+  var SIDA = 'historia';
+  var URL = 'https://ttmnwdwpzyjgxpmjgjma.supabase.co/rest/v1/feedback',
+      KEY = 'sb_publishable_f1MrtNzMPsBm8Y8ygff3Ug_7-Z7sMrR',
+      LEGACY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR0bW53ZHdwenlqZ3hwbWpnam1hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM0MzA4MDcsImV4cCI6MjEwOTAwNjgwN30.3wT85Khd_N88eOgukMq8c8JPMvd5xWBTEi-9RDfVXe8';
+  var g = function (id) { return document.getElementById(id); };
+  var fab = g('fbk-fab'), dlg = g('fbk-dlg'), form = g('fbk-form'), kind = g('fbk-kind'), msg = g('fbk-msg'),
+      qrow = g('fbk-qrow'), qbox = g('fbk-q'), hp = g('fbk-hp'), send = g('fbk-send'), stat = g('fbk-stat');
+  if (!fab || !dlg || typeof dlg.showModal !== 'function') { if (fab) fab.hidden = true; return; }
+  if (!g('help-fab')) fab.classList.add('solo');
+  var sent = 0, last = 0, busy = false, qid = null;
+  function curId() {
+    try { var it = typeof window.helpCurrentItem === 'function' ? window.helpCurrentItem() : null;
+      return it && it.id && /^[a-z0-9_-]{1,20}$/.test(String(it.id)) ? String(it.id) : null; } catch (e) { return null; }
+  }
+  function say(t, c) { stat.textContent = t; stat.className = 'fbk-stat' + (c ? ' ' + c : ''); }
+  fab.addEventListener('click', function () {
+    qid = curId(); qrow.hidden = !qid; qbox.checked = false; say('');
+    dlg.showModal(); msg.focus();
+  });
+  g('fbk-x').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', function () { fab.focus(); });
+  function post(legacy, body) {
+    var h = {'apikey': legacy ? LEGACY : KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal'};
+    if (legacy) h.Authorization = 'Bearer ' + LEGACY;
+    return fetch(URL, {method: 'POST', headers: h, body: body, mode: 'cors', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer'});
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var m = msg.value.replace(/\r\n?/g, '\n').trim();
+    if (hp.value) { say('Tack!', 'ok'); return; }
+    if (m.length < 3) { say('Skriv minst några ord.', 'err'); msg.focus(); return; }
+    if (sent >= 5) { say('Du har skickat många meddelanden nu. Tack! Ladda om sidan om du vill skicka fler.', 'err'); return; }
+    if (Date.now() - last < 20000) { say('Vänta några sekunder innan du skickar igen.', 'err'); return; }
+    busy = true; send.disabled = true; send.textContent = 'Skickar…';
+    var body = JSON.stringify({kind: kind.value, message: m.slice(0, 1000), question_id: (qid && qbox.checked) ? qid : null, sida: SIDA});
+    post(false, body).then(function (r) { return (r.status === 401 || r.status === 403) ? post(true, body) : r; })
+      .then(function (r) {
+        if (r.ok) { sent++; last = Date.now(); msg.value = ''; say('Tack! Ditt meddelande är skickat.', 'ok'); }
+        else return r.text().then(function (t) {
+          say(/too many/i.test(t) ? 'Det har kommit många meddelanden nyss. Försök igen om en stund.' : 'Det gick inte att skicka (felkod ' + r.status + '). Försök igen senare.', 'err');
+        });
+      }, function () { say('Ingen kontakt med servern. Meddelandet finns kvar, försök igen om en stund.', 'err'); })
+      .then(function () { busy = false; send.disabled = false; send.textContent = 'Skicka'; });
+  });
+})();
+/*FB-JS-END*/
+</script>
 </body>
 </html>

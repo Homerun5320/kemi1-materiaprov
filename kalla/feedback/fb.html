@@ -1,0 +1,25 @@
+<!--FB-HTML-START-->
+<button class="fbk-fab" id="fbk-fab" type="button" aria-haspopup="dialog" title="Skicka feedback"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Feedback</span></button>
+<dialog class="fbk-dlg" id="fbk-dlg" aria-labelledby="fbk-h">
+  <form class="fbk-in" id="fbk-form" method="dialog" novalidate autocomplete="off">
+    <div class="fbk-top"><h2 id="fbk-h">Skicka feedback</h2><button class="fbk-x" type="button" id="fbk-x" aria-label="Stäng">×</button></div>
+    <label>Vad gäller det?
+      <select id="fbk-kind">
+        <option value="fel_fraga">Fel eller oklar fråga</option>
+        <option value="fel_svar">Fel i facit eller i ett svar</option>
+        <option value="saknas">Något saknas</option>
+        <option value="forslag" selected>Förslag</option>
+        <option value="annat">Annat</option>
+      </select>
+    </label>
+    <label>Meddelande
+      <textarea id="fbk-msg" maxlength="1000" lang="sv" spellcheck="true" required></textarea>
+    </label>
+    <label class="fbk-chk" id="fbk-qrow" hidden><input type="checkbox" id="fbk-q"> Det gäller frågan jag har öppen just nu</label>
+    <div class="fbk-hp" aria-hidden="true"><label>Lämna tomt <input type="text" id="fbk-hp" tabindex="-1"></label></div>
+    <p class="fbk-note">Skriv inte ditt namn eller något personligt. Bara typ, meddelande och sida skickas, anonymt.</p>
+    <div class="fbk-row"><button class="fbk-send" id="fbk-send" type="submit">Skicka</button></div>
+    <p class="fbk-stat" id="fbk-stat" role="status" aria-live="polite"></p>
+  </form>
+</dialog>
+<!--FB-HTML-END-->
